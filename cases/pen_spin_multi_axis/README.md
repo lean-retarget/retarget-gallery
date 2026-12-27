@@ -8,8 +8,8 @@ The fingers of the right hand keep turning a pen about changing axes, about four
 
 | Robot | Successful runs | SR-Mean | SR-Max | AUC10 | Object error | Training |
 | --- | --- | ---: | ---: | ---: | --- | --- |
-| Wuji Hand 2.2 | 10 of 10 | 100 | 100 | 95.6 | 0.23 cm, 5.0° | 5000 iterations, 9 min |
 | Sharpa Wave | 10 of 10 | 100 | 100 | 97.2 | 0.16 cm, 3.6° | 5000 iterations, 8 min |
+| Wuji Hand 2.2 | 10 of 10 | 100 | 100 | 95.6 | 0.23 cm, 5.0° | 5000 iterations, 9 min |
 
 Settings: the defaults of LeanRetarget. One training with seed 42 per row.
 

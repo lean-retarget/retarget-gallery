@@ -7,10 +7,11 @@ Every case goes through the same recipe with the same default settings: kinemati
 <!-- cases -->
 | Case | Human and robot | Robot | Successful runs | AUC10 | Pipeline time |
 | --- | --- | --- | ---: | ---: | ---: |
-| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | ![Pen spinning](cases/pen_spin_multi_axis/preview.webp) | Wuji Hand 2.2, Sharpa Wave | 10/10<br>10/10 | 95.6<br>97.2 | 9 min<br>8 min |
+| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | ![Pen spinning](cases/pen_spin_multi_axis/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 97.2<br>95.6 | 8 min<br>9 min |
 | [Cutting with scissors](cases/scissors/README.md)<br><sub>ARCTIC (CVPR 2023)</sub> | ![Cutting with scissors](cases/scissors/preview.webp) | Sharpa Wave | 10/10 | 95.2 | 15 min |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | ![Driving a screw](cases/screwdriver/preview.webp) | Sharpa Wave | 10/10 | 96.4 | 6 min |
-| [Sharpening a pencil](cases/pencil_sharpener/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Sharpening a pencil](cases/pencil_sharpener/preview.webp) | Sharpa Wave | 10/10 | 98.9 | 6 min |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | ![Driving a screw](cases/screwdriver/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 96.4<br>96.0 | 6 min<br>7 min |
+| [Sharpening a pencil](cases/pencil_sharpener/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Sharpening a pencil](cases/pencil_sharpener/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 98.9<br>98.8 | 6 min<br>11 min |
+| [Playing a recorder](cases/flute/README.md)<br><sub>GigaHands (CVPR 2025)</sub> | ![Playing a recorder](cases/flute/preview.webp) | Sharpa Wave | 10/10 | 97.1 | 9 min |
 <!-- /cases -->
 
 "Successful runs" counts the runs in which the objects follow the demonstration in every frame (SR-Obj-Max). AUC10 is the tracking accuracy, 100 is perfect. "Pipeline time" is the time from the demonstration to the trained controller on one RTX 5090.

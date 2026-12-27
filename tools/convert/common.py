@@ -58,7 +58,7 @@ def build_yaml(path, *, dataset="clip", profile, sequence, hands, bodies, window
     content = dict(
         defaults=[f"/{dataset}/{dataset}_defaults@_global_", "_self_"], profile=profile, sequence=sequence,
         start=int(window[0]), end=int(window[1]), task=dict(hand_sides=list(hands)),
-        physical=dict(bodies={name: dict(source_id=name, **entry) for name, entry in bodies.items()},
+        physical=dict(bodies={name: {"source_id": name, **entry} for name, entry in bodies.items()},
                       roots=roots or list(bodies), joints=joints or {}, scoring_parts=scoring or roots or list(bodies),
                       excluded_source_ids=[], validation=dict(max_fk_position_m=.01, max_fk_rotation_deg=1.,
                                                               max_table_penetration_m=.01)),

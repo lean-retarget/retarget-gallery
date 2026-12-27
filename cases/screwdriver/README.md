@@ -9,6 +9,7 @@ The right hand picks up a screwdriver, stands it on its tip and turns it with th
 | Robot | Successful runs | SR-Mean | SR-Max | AUC10 | Object error | Training |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | Sharpa Wave | 10 of 10 | 100 | 100 | 96.4 | 0.40 cm, 2.9° | 4000 iterations, 6 min |
+| Wuji Hand 2.2 | 10 of 10 | 100 | 100 | 96.0 | 0.46 cm, 3.7° | 4000 iterations, 7 min |
 
 Settings: the defaults of LeanRetarget. One training with seed 42 per row.
 

@@ -32,17 +32,37 @@ CASES = {
         extra=dict(collision_overrides={"lamp": dict(threshold=.01, max_convex_hull=80), "bulb": dict(threshold=.03)})),
     "bottle_cap": dict(
         sequence="scene_01__A007/seq__c8881ca3dc9cacb8a200__2023-04-21-10-19-58", window=(691, 1876),
-        bodies={"cap": (["O02@0015@00013"], .012, 1.), "bottle": (["O02@0015@00014"], .2, 1.)},
-        note="The thread is not modeled: the cap lies loosely on the bottle.",
+        bodies={"cap": (["O02@0015@00013"], .012, 1.15), "bottle": (["O02@0015@00014"], .2, .97)},
+        note="The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",
         extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
     "lab_bottle": dict(
         sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(5688, 7473),
-        bodies={"cap": (["O02@0015@00022"], .012, 1.), "bottle": (["O02@0015@00023"], .2, 1.)},
-        note="The other objects on the table are left out. The thread is not modeled: the cap lies loosely on the bottle.",
+        bodies={"cap": (["O02@0015@00022"], .012, 1.15), "bottle": (["O02@0015@00023"], .2, .97)},
+        note="The other objects on the table are left out. The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",
         extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
     "handwriting": dict(
         sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1592, 2769),
         bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the paper, which is not an object here."),
+    "handwriting_grip": dict(
+        sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1840, 2769),
+        bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the paper, which is not an object here."),
+    "open_book": dict(
+        sequence="scene_02__A002/seq__4ad1acc8304e637ce76c__2023-04-17-15-42-47", window=(894, 1735),
+        bodies={"back": (["O02@0060@00001"], .3, 1.), "cover": (["O02@0060@00002"], .3, 1.)},
+        hinges=[("back", "cover")], note="The book has two rigid halves."),
+    "flower_vase": dict(
+        sequence="scene_02__A001/seq__379379a9898fec9a49dd__2023-04-15-19-14-26", window=(1530, 3875),
+        bodies={"flower": (["O02@0081@00001"], .02, 1.), "vase": (["O02@0080@00001"], .5, 1.)},
+        note="The flower is rigid.", extra=dict(collision_overrides={"vase": dict(threshold=.01, max_convex_hull=64)})),
+    "cut_pear": dict(
+        sequence="scene_01__A001/seq__e3cf9b2340d538131f4e__2023-04-27-19-23-39", window=(1204, 3285),
+        bodies={"knife": (["O02@0020@00002"], .1, 1.), "half_1": (["O02@0092@00001"], .09, 1.), "half_2": (["O02@0092@00002"], .09, 1.)},
+        note="The pear consists of two halves from the start, which the knife separates."),
+    "cut_paper": dict(
+        sequence="scene_02__A002/seq__e1fa69abb1738c8fea90__2023-04-17-14-54-52", window=(805, 3863),
+        bodies={"blade_1": (["O02@0035@00001"], .045, 1.), "blade_2": (["O02@0035@00002"], .045, 1.),
+                "paper_1": (["O02@0056@00001"], .02, 1.), "paper_2": (["O02@0056@00002"], .02, 1.)},
+        hinges=[("blade_1", "blade_2")], note="The paper is rigid and consists of two pieces from the start."),
 }
 
 
@@ -87,6 +107,9 @@ def main():
               "limits", joints[f"{child}_hinge"]["limits_rad"])
 
     hands = {side: {key: arrays[f"{side}_mano_{key}"] for key in ("quat", "trans", "shape")} for side in ("left", "right")}
+    # which objects of the recording are left out, and how far they move
+    used = {uid for objects, _, _ in spec["bodies"].values() for uid in objects}
+    print("left out:", {uid: f"{1000 * np.ptp(pose(uid)[0], axis=0).max():.0f} mm" for uid in order if uid not in used})
     origin = f"OakInk2 {spec['sequence']}, frames {spec['window'][0]}-{spec['window'][1]} at 120 Hz"
     write_clip(Path(os.environ["H2R_CLIP_ROOT"]) / case, hz=dataset.SOURCE_HZ, parts=parts, source=origin,
                hands={side: {f"mano_{key}": value for key, value in hand.items()} for side, hand in hands.items()},

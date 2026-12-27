@@ -18,7 +18,7 @@ def number(value, digits=1):
 
 
 def results(case):
-    return [json.loads(path.read_text()) for path in sorted(case.glob("results*.json"))]
+    return [json.loads(path.read_text()) for path in sorted(case.glob("results*.json"), key=lambda p: len(p.name))]
 
 
 def case_readme(case, info, runs):

@@ -88,7 +88,7 @@ def main():
     build_yaml(GALLERY / "cases" / args.case / "build.yaml", profile=args.case, sequence=args.case, hands=list(hands),
                bodies={"instrument": body(mesh, mass, "Nominal mass for its kind; inertia of the uniform solid mesh")},
                window=(0, len(position)), points=np.concatenate([*points, surface.reshape(-1, 3)]),
-               extra=dict(collision_overrides={"instrument": dict(threshold=.01, max_convex_hull=64)}),
+               extra=dict(collision_overrides={"instrument": dict(threshold=.005, max_convex_hull=128)}),
                evidence=dict(source=origin, table="Nominal floor 0.30 m below the lowest point; the instrument is held"))
 
 
