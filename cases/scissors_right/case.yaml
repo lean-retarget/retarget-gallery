@@ -1,0 +1,14 @@
+title: Cutting with scissors
+motion: The right hand picks up scissors from the table, puts its fingers through the handles, and opens and closes them.
+order: 2
+share: true
+camera: --azimuth -158 --elevation 0 --zoom 1.0 --colors bottom=C8102E top=C8102E
+results:  # of the training in the video
+  preview.webp: {pipeline_minutes: 16.9, auc10: 97.7, gpu: A800}
+settings: "the defaults of LeanRetarget, except for two fingertip weights of the kinematic retargeting (default 1): 0.1 for the little finger and 4 for the index finger"
+source:
+  name: REGRIND, from ARCTIC (CVPR 2023)
+  url: https://github.com/yunhaif/regrind
+  license: "MIT for REGRIND, which distributes this clip; ARCTIC itself is for non-commercial research"
+  converter: tools/convert/arctic.py
+notes: "The robot fingers are too thick to put four of them through the handle as the human does, so the little finger stays outside. The thumb, the middle and the ring finger go through the handles; the index finger stays at the opening. The clip is frames 25 to 185 of the ARCTIC recording s02/scissors_use_01, the ones that REGRIND uses. The left hand and the texture of the scissors were left out. The mass (88 g) is the one of REGRIND; the friction and the damping of the hinge are nominal values. Nothing is cut in the simulation."

@@ -1,0 +1,134 @@
+{
+  "format": "h2r-arctic-source-v1",
+  "dataset": "arctic",
+  "dataset_revision": "49f3eb4b7f01663172576357bb3d95695d7a7689",
+  "status": "reference_only",
+  "subject": "s02",
+  "sequence": "scissors_use_01",
+  "object": "scene",
+  "source_frame_range": [
+    25,
+    186
+  ],
+  "stop_exclusive": true,
+  "source_frame_count": 661,
+  "source_hz": 30.0,
+  "reference_hz": 30.0,
+  "duration_s": 5.333333333333333,
+  "speed": 1.0,
+  "time_basis": {
+    "source": "https://github.com/zc-alexfan/arctic/blob/49f3eb4b7f01663172576357bb3d95695d7a7689/common/viewer.py",
+    "mocap_source": "https://github.com/zc-alexfan/arctic/blob/49f3eb4b7f01663172576357bb3d95695d7a7689/scripts_data/mocap_viewer.py",
+    "kind": "dataset_authors_30hz_playback_convention",
+    "per_frame_timestamps_available": false
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "axis-angle poses without the mean hand pose; smplx transl (https://github.com/zc-alexfan/arctic/blob/49f3eb4b7f01663172576357bb3d95695d7a7689/common/body_models.py)"
+  },
+  "object_geometry": {
+    "part_order": [
+      "bottom",
+      "top"
+    ],
+    "source_ids": {
+      "bottom": "bottom",
+      "top": "top"
+    },
+    "mesh_unit_to_m": 0.001,
+    "articulated_object": "scissors",
+    "source": "https://github.com/zc-alexfan/arctic/blob/49f3eb4b7f01663172576357bb3d95695d7a7689/common/object_tensors.py"
+  },
+  "inputs": {
+    "object_motion": {
+      "path": "arctic:raw_seqs/s02/scissors_use_01.object.npy",
+      "sha256": "7e3db0731a5fe0584fc7975f86a11a5ff90d4cb90e1cd89da0284d21ab0a6b20"
+    },
+    "human_motion": {
+      "path": "arctic:raw_seqs/s02/scissors_use_01.mano.npy",
+      "sha256": "ce1186f125561f565b2f1536c7ff29dd623457642e2ceca027e8e68b3447b727"
+    },
+    "object_parameters": {
+      "path": "arctic:meta/object_vtemplates/scissors/object_params.json",
+      "sha256": "7c118aabe6ce0cc2a69d687c28bbfbce6b19394748d21530c08ff1ad58c7cdd2"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "fa0a71aad374b00b867cacbde96d08114a7e08397f49dd34adce463c4f492e15",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

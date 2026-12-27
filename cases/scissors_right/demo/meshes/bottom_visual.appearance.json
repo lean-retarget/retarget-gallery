@@ -1,0 +1,10 @@
+{
+  "format": "h2r-mesh-appearance-v1",
+  "source_mesh_sha256": "cf408c40f71472f47e75df0a626b6b8b6c8c761e899a6e51fcced2b7aace5c0c",
+  "mesh_sha256": "9d772132fb149630e0564d9bc07e8f14613770f480387eaff9d210e081837980",
+  "unit_to_m": 0.001,
+  "status": "untextured",
+  "has_source_material": false,
+  "has_vertex_colors": false,
+  "reason": "The texture of ARCTIC is not included"
+}

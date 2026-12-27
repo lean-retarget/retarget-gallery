@@ -1,0 +1,87 @@
+<mujoco model="h2r_human_demo">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" fusestatic="false" meshdir="." />
+  <option timestep="0.0033333333333333335" gravity="0 0 -9.8100000000000005" integrator="implicitfast" solver="Newton" iterations="20" ls_iterations="50" tolerance="1e-08" cone="elliptic" impratio="10.0">
+    <flag nativeccd="enable" multiccd="enable" />
+  </option>
+  <default>
+    <geom friction="1 0.0050000000000000001 0.0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" margin="0.0" gap="0.0" contype="1" conaffinity="1" density="0" />
+  </default>
+  <asset>
+    <mesh name="bottom_visual" file="meshes/bottom_visual.obj" />
+    <mesh name="bottom_collision_0" file="meshes/bottom_collision_000.obj" />
+    <mesh name="bottom_collision_1" file="meshes/bottom_collision_001.obj" />
+    <mesh name="bottom_collision_2" file="meshes/bottom_collision_002.obj" />
+    <mesh name="bottom_collision_3" file="meshes/bottom_collision_003.obj" />
+    <mesh name="bottom_collision_4" file="meshes/bottom_collision_004.obj" />
+    <mesh name="bottom_collision_5" file="meshes/bottom_collision_005.obj" />
+    <mesh name="bottom_collision_6" file="meshes/bottom_collision_006.obj" />
+    <mesh name="bottom_collision_7" file="meshes/bottom_collision_007.obj" />
+    <mesh name="bottom_collision_8" file="meshes/bottom_collision_008.obj" />
+    <mesh name="bottom_collision_9" file="meshes/bottom_collision_009.obj" />
+    <mesh name="bottom_collision_10" file="meshes/bottom_collision_010.obj" />
+    <mesh name="bottom_collision_11" file="meshes/bottom_collision_011.obj" />
+    <mesh name="bottom_collision_12" file="meshes/bottom_collision_012.obj" />
+    <mesh name="top_visual" file="meshes/top_visual.obj" />
+    <mesh name="top_collision_0" file="meshes/top_collision_000.obj" />
+    <mesh name="top_collision_1" file="meshes/top_collision_001.obj" />
+    <mesh name="top_collision_2" file="meshes/top_collision_002.obj" />
+    <mesh name="top_collision_3" file="meshes/top_collision_003.obj" />
+    <mesh name="top_collision_4" file="meshes/top_collision_004.obj" />
+    <mesh name="top_collision_5" file="meshes/top_collision_005.obj" />
+    <mesh name="top_collision_6" file="meshes/top_collision_006.obj" />
+    <mesh name="top_collision_7" file="meshes/top_collision_007.obj" />
+    <mesh name="top_collision_8" file="meshes/top_collision_008.obj" />
+    <mesh name="top_collision_9" file="meshes/top_collision_009.obj" />
+    <mesh name="top_collision_10" file="meshes/top_collision_010.obj" />
+    <mesh name="top_collision_11" file="meshes/top_collision_011.obj" />
+    <mesh name="top_collision_12" file="meshes/top_collision_012.obj" />
+    <mesh name="top_collision_13" file="meshes/top_collision_013.obj" />
+  </asset>
+  <worldbody>
+    <geom name="table" type="box" group="3" pos="0.16295000000000001 -0.081210000000000004 0.73999999999999999" size="0.16278000000000001 0.19770499999999999 0.01" rgba="0.55 0.48 0.40 1" />
+    <geom name="floor" type="plane" group="3" size="0 0 1" pos="0 0 0" rgba="0.62 0.62 0.60 1" />
+    <body name="object_bottom" pos="0.16319005191326141 -0.167214035987854 0.75625765323638916" quat="0.99300903888027603 -0.0058988999532084557 0.0090955585260334062 0.11753945080913111">
+      <freejoint name="object_bottom_free" />
+      <inertial pos="-0.033357100000000001 -0.0097906999999999994 0.0018970199999999999" mass="0.04614" quat="0.9980697035141598 0.052519667923019007 -0.0049044712651127153 0.032779529740718752" diaginertia="4.9502018226373589e-06 7.5874718067418513e-05 7.9688750109944143e-05" />
+      <geom name="bottom_visual" type="mesh" mesh="bottom_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_0" type="mesh" mesh="bottom_collision_0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_1" type="mesh" mesh="bottom_collision_1" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_2" type="mesh" mesh="bottom_collision_2" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_3" type="mesh" mesh="bottom_collision_3" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_4" type="mesh" mesh="bottom_collision_4" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_5" type="mesh" mesh="bottom_collision_5" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_6" type="mesh" mesh="bottom_collision_6" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_7" type="mesh" mesh="bottom_collision_7" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_8" type="mesh" mesh="bottom_collision_8" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_9" type="mesh" mesh="bottom_collision_9" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_10" type="mesh" mesh="bottom_collision_10" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_11" type="mesh" mesh="bottom_collision_11" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bottom_collision_12" type="mesh" mesh="bottom_collision_12" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <body name="object_top" pos="0 0 0" quat="1 0 0 0">
+        <joint name="object_hinge" type="hinge" axis="0 0 -1" pos="0 0 0" range="-0.050000000000000003 1.0893299999999999" limited="true" damping="0.001" frictionloss="0.01" armature="0.0" />
+        <inertial pos="-0.027220999999999999 0.016945000000000002 0.0029724899999999999" mass="0.04156" quat="0.99258354019529194 0.02952406260834943 0.023626923297696067 -0.11553360531016275" diaginertia="4.8121586020239852e-06 6.0570522560351691e-05 6.4532168837624299e-05" />
+        <geom name="top_visual" type="mesh" mesh="top_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_0" type="mesh" mesh="top_collision_0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_1" type="mesh" mesh="top_collision_1" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_2" type="mesh" mesh="top_collision_2" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_3" type="mesh" mesh="top_collision_3" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_4" type="mesh" mesh="top_collision_4" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_5" type="mesh" mesh="top_collision_5" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_6" type="mesh" mesh="top_collision_6" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_7" type="mesh" mesh="top_collision_7" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_8" type="mesh" mesh="top_collision_8" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_9" type="mesh" mesh="top_collision_9" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_10" type="mesh" mesh="top_collision_10" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_11" type="mesh" mesh="top_collision_11" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_12" type="mesh" mesh="top_collision_12" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+        <geom name="top_collision_13" type="mesh" mesh="top_collision_13" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="object_bottom" body2="object_top" />
+  </contact>
+  <keyframe>
+    <key name="reference_initial" qpos="0.16319005191326141 -0.167214035987854 0.75625765323638916 0.99300903888027603 -0.0058988999532084557 0.0090955585260334062 0.11753945080913111 0.76195454597473156" />
+  </keyframe>
+</mujoco>

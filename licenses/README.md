@@ -1,11 +1,12 @@
 # Licenses of the demonstrations
 
-The `demo/` directories, `preview*.webp` and `build.yaml` of a case are made from the data below and keep its license. All of them were changed: cut to a time window, resampled to 30 Hz, moved to a common table height, and completed with masses, collision shapes and a fitted MANO hand. The `case.yaml` and `build.yaml` of each case say what else was changed.
+The `demo/` directories, `preview*.webp` and `build.yaml` of a case are made from the data below and keep its license. All of them were changed: cut to a time window, resampled to 30 Hz, moved to a common table height, and completed with masses, collision shapes and, where the source has none, a fitted MANO hand. The `case.yaml` and `build.yaml` of each case say what else was changed.
 
 | Source | Cases | License | Creators |
 | --- | --- | --- | --- |
 | [TopoRetarget](https://github.com/wuji-technology/toporetarget) release v2026.10.23 | `pen_spin_multi_axis` | [MIT](toporetarget-MIT.txt) | Copyright 2026 Wuji Technology |
 | [REGRIND](https://github.com/yunhaif/regrind) at `1f38e160` | `screwdriver` | [MIT](regrind-MIT.txt) | The REGRIND authors |
+| [ARCTIC](https://arctic.is.tue.mpg.de), the clip that REGRIND distributes in `data/arctic_demo` | `scissors_right` | [MIT](regrind-MIT.txt) for REGRIND; ARCTIC has [its own terms](https://arctic.is.tue.mpg.de/license.html): non-commercial research, no redistribution | Fan et al., CVPR 2023 |
 
 The hand surfaces in the demonstrations were computed with [MANO](https://mano.is.tue.mpg.de/), which has its own license; the MANO model itself is not part of this repository.
 

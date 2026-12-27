@@ -1,0 +1,70 @@
+# @package _global_
+defaults:
+- /arctic/arctic_defaults@_global_
+- _self_
+subject: s02
+sequence: scissors_use_01
+profile: scissors_right
+start: 25
+end: 186
+scene:
+  table:
+    height_m: 0.95172
+    center_xy_m:
+    - 0.16295
+    - -0.08121
+    size_xy_m:
+    - 0.32556
+    - 0.39541
+hinge:
+  friction: 0.01
+  damping: 0.001
+  limits_rad:
+  - -0.05
+  - 1.08933
+  armature: 0.0
+evidence:
+  table: Lowest vertex of the first frame; area where the object rests, with a margin of 6 cm
+input:
+  physics_source: benchmark_nominal
+physical:
+  bodies:
+    bottom:
+      mass_kg: 0.04614
+      com_m:
+      - -0.0333571
+      - -0.0097907
+      - 0.00189702
+      inertia_kg_m2:
+      - - 5.26167e-06
+        - -4.59157e-06
+        - -9.60565e-07
+      - - -4.59157e-06
+        - 7.5618e-05
+        - -4.59773e-07
+      - - -9.60565e-07
+        - -4.59773e-07
+        - 7.9634e-05
+      provenance: benchmark_nominal
+      basis: Nominal mass, shared by volume; inertia of the uniform solid mesh
+    top:
+      mass_kg: 0.04156
+      com_m:
+      - -0.027221
+      - 0.016945
+      - 0.00297249
+      inertia_kg_m2:
+      - - 7.87695e-06
+        - 1.23469e-05
+        - 3.07066e-06
+      - - 1.23469e-05
+        - 5.76893e-05
+        - -9.35977e-07
+      - - 3.07066e-06
+        - -9.35977e-07
+        - 6.43486e-05
+      provenance: benchmark_nominal
+      basis: Nominal mass, shared by volume; inertia of the uniform solid mesh
+task:
+  hand_sides:
+  - right

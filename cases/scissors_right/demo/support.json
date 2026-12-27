@@ -1,0 +1,105 @@
+{
+  "format": "h2r-support-v2",
+  "scope": "final output endpoints",
+  "parameters": {
+    "enabled": true,
+    "detection": "endpoints",
+    "background_representation": "fixed_source_mesh",
+    "freeze_pose": "first_detected_endpoint",
+    "max_endpoint_translation_m": 0.005,
+    "max_endpoint_rotation_deg": 2.0,
+    "fixed_objects": {},
+    "sample_hz": 10.0,
+    "max_gap_m": 0.01,
+    "max_penetration_m": 0.002,
+    "min_upward_normal": 0.7,
+    "max_motion_m": 0.005,
+    "max_motion_deg": 2.0,
+    "decisions": [],
+    "replacements": {},
+    "rest_checks_enabled": false,
+    "rest_checks": []
+  },
+  "endpoint_frames": [
+    0,
+    160
+  ],
+  "endpoint_source_time_s": [
+    0.8333333333333334,
+    6.166666666666666
+  ],
+  "candidates": [
+    {
+      "supported_source_id": "bottom",
+      "supporting_source_id": "top",
+      "intervals": [
+        [
+          25,
+          26
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.8333333333333334,
+          "gap_m": 0.0015023324666167959,
+          "contact_points_m": [
+            [
+              0.17185406832235128,
+              -0.1721230775873233,
+              0.7586938854633342
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0015023324666167959,
+      "contact_center_m": [
+        0.17185406832235128,
+        -0.1721230775873233,
+        0.7586938854633342
+      ],
+      "contact_centers_m": [
+        [
+          0.17185406832235128,
+          -0.1721230775873233,
+          0.7586938854633342
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.17185406832235128,
+          -0.1721230775873233,
+          0.7586938854633342
+        ]
+      ],
+      "support_motion_m": 0.15287685878570298,
+      "support_motion_deg": 98.70472103469226,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    }
+  ],
+  "fixed_objects": [],
+  "endpoint_checks": [
+    {
+      "supported_source_id": "bottom",
+      "supporting_source_id": "top",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    }
+  ],
+  "retained_source_ids": [
+    "bottom",
+    "top"
+  ],
+  "decisions": [],
+  "replacements": {},
+  "unresolved": [],
+  "rest_checks_enabled": false,
+  "rest_checks_status": "disabled",
+  "rest_checks": []
+}
