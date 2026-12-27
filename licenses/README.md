@@ -11,4 +11,6 @@ The `demo/` directories, `preview*.webp` and `build.yaml` of a case are made fro
 
 The hand surfaces in the demonstrations were computed with [MANO](https://mano.is.tue.mpg.de/), which has its own license; the MANO model itself is not part of this repository.
 
+The camera and the lighting in `tools/render.py` follow [h2r-bench](https://github.com/DexRetargetBench/h2r-bench) ([Apache-2.0](Apache-2.0.txt)).
+
 The robot models: Sharpa Wave ([notice](sharpa-NOTICE.txt), [Apache-2.0](Apache-2.0.txt)) and Wuji Hand ([MIT](wuji-hand-MIT.txt)).

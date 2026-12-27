@@ -60,4 +60,4 @@ MANO models are needed only to build demonstrations and have [their own license]
 
 ## Licenses
 
-The code is under the [MIT license](LICENSE). Each demonstration keeps the license of its source: see [licenses](licenses/README.md).
+The code is under the [MIT NonCommercial license](LICENSE) (MITNC): free for noncommercial use. The demonstrations and the robot models keep the licenses of their sources, see [licenses](licenses/README.md).
