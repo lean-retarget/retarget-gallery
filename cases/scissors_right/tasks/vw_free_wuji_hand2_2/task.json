@@ -1,0 +1,15 @@
+{
+  "format": "h2r-task-v2",
+  "revision": 1,
+  "demo": {
+    "path": "demo",
+    "demo_id": "4daf99c7130fcf0f3e6adc01011246a855340ad7f88837f9e386edf6a9014d46"
+  },
+  "robot": {
+    "path": "robot",
+    "robot_id": "e3d05f682132eafacb67d2c40e08b05eb07515f244e86a9d19dde39459ea6277"
+  },
+  "scene_sha256": "e6a5f2f6641c8f0159c9bfbb6f8deede5816b5528372f8ed49a5b3b13f613cd9",
+  "compiled_sha256": "5ebfb88bfb35997b127848f42516ea0a13f4796e6ca18de14a393ba438db5245",
+  "task_id": "c9db4316a64dd6700af423629697df6d3dcdcad62670dfae95272e1dfd27aa5a"
+}

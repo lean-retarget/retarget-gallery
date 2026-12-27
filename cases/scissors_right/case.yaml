@@ -3,9 +3,9 @@ motion: The right hand picks up scissors from the table, puts its fingers throug
 order: 2
 share: true
 camera: --azimuth -158 --elevation 0 --zoom 1.0 --colors bottom=C8102E top=C8102E
-results:  # of the training in the video
-  preview.webp: {pipeline_minutes: 16.9, auc10: 97.7, gpu: A800}
-  preview-wuji.webp: {pipeline_minutes: 23.3, auc10: 96.8, gpu: A800}
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 6.7, auc10: 97.4}, converged: {minutes: 10.1, auc10: 97.7}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 6.3, auc10: 95.8}, converged: {minutes: 13.3, auc10: 97.3}}
 settings: "the defaults of LeanRetarget, except for two fingertip weights of the kinematic retargeting (default 1): 0.1 for the little finger and 4 for the index finger"
 source:
   name: REGRIND, from ARCTIC (CVPR 2023)
