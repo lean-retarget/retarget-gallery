@@ -1,0 +1,102 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: nut_twisting
+sequence: nut_twisting
+start: 0
+end: 1287
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    bolt:
+      source_id: bolt
+      mass_kg: 3.0
+      com_m:
+      - 0.0
+      - -0.047687
+      - 0.0
+      inertia_kg_m2:
+      - - 0.00782494
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0138839
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.0134581
+      provenance: benchmark_nominal
+      basis: 'Nominal: heavy enough to stand still, as in the recording; inertia of the uniform solid mesh'
+    nut:
+      source_id: nut
+      mass_kg: 0.077
+      com_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      inertia_kg_m2:
+      - - 1.57869e-05
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 2.26294e-05
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.57869e-05
+      provenance: benchmark_nominal
+      basis: Mass of the solid of the source in steel; inertia of a uniform hexagonal prism
+  roots:
+  - bolt
+  joints:
+    thread:
+      type: hinge
+      parent: bolt
+      child: nut
+      axis:
+      - -9.02703022e-19
+      - 1.0
+      - 3.11479804e-18
+      origin_m:
+      - 0.0
+      - 0.0410176873
+      - 6.9388939e-18
+      rest_pos_m:
+      - 9.34036176e-19
+      - 0.0820353746
+      - -1.81477696e-17
+      rest_quat_wxyz:
+      - 2.16840434e-19
+      - 0.0700368395
+      - 0.0
+      - -0.997544406
+      limits_rad:
+      - -0.202
+      - 27.233
+      friction: 0.00147
+      damping: 1.0e-05
+      armature: 0.0
+      provenance: benchmark_nominal
+      basis: Axis of the bolt; friction so that the released nut slows down as in the recording
+  scoring_parts:
+  - nut
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: -0.00344
+    center_xy_m:
+    - 0.27047
+    - -9.0e-05
+    size_xy_m:
+    - 0.50909
+    - 0.4927
+evidence:
+  source: DexHOI (revision 4bd1e189), subject_003/11_nut_twisting_black_nut_standard_grip, 0.57-7.00 s
+  table: Bottom of the support of the bolt

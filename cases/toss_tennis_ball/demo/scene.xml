@@ -1,0 +1,26 @@
+<mujoco model="h2r_human_demo">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" fusestatic="false" meshdir="." />
+  <option timestep="0.0033333333333333335" gravity="0 0 -9.8100000000000005" integrator="implicitfast" solver="Newton" iterations="20" ls_iterations="50" tolerance="1e-08" cone="elliptic" impratio="10.0">
+    <flag nativeccd="enable" multiccd="enable" />
+  </option>
+  <default>
+    <geom friction="1 0.0050000000000000001 0.0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" margin="0.0" gap="0.0" contype="1" conaffinity="1" density="0" />
+  </default>
+  <asset>
+    <mesh name="ball_visual" file="meshes/ball_visual.obj" />
+  </asset>
+  <worldbody>
+    <geom name="table" type="box" group="3" pos="0.020729999999999998 -0.21945999999999999 0.73999999999999999" size="0.34114499999999998 0.273675 0.01" rgba="0.55 0.48 0.40 1" />
+    <geom name="floor" type="plane" group="3" size="0 0 1" pos="0 0 0" rgba="0.62 0.62 0.60 1" />
+    <body name="object_ball" pos="-0.061623940497187529 -0.15668965556201314 0.78351709592601537" quat="0.49897414121910794 -0.037461422874908647 0.66934466977738849 0.54918044505557528">
+      <freejoint name="object_ball_free" />
+      <inertial pos="0 0 0" mass="0.058" quat="1 0 0 0" diaginertia="2.5998699999999999e-05 2.5998699999999999e-05 2.5998699999999999e-05" />
+      <geom name="ball_visual" type="mesh" mesh="ball_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+      <geom name="ball_collision_0" type="capsule" size="0.033500000000000002 0.0001" pos="0 0 0" quat="0.70710678118654757 -0.70710678118654746 0 0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+    </body>
+  </worldbody>
+  <contact />
+  <keyframe>
+    <key name="reference_initial" qpos="-0.061623940497187529 -0.15668965556201314 0.78351709592601537 0.49897414121910794 -0.037461422874908647 0.66934466977738849 0.54918044505557528" />
+  </keyframe>
+</mujoco>

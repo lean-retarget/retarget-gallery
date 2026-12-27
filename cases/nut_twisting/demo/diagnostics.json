@@ -1,0 +1,65 @@
+{
+  "validation": {
+    "frames_checked": 193,
+    "table_collision_check_enabled": false,
+    "max_table_penetration_m": null,
+    "worst_frame_idx": null,
+    "frame_clock": "output",
+    "worst_source_frame": null,
+    "max_fk_position_m": 2.667044363136841e-11,
+    "max_fk_rotation_deg": 1.5902773407317584e-13,
+    "free_step_check": {
+      "enabled": false,
+      "status": "disabled",
+      "steps": 0,
+      "finite": null
+    },
+    "passed": true,
+    "note": "Input reference frames, FK and free dynamics diagnostics; not controlled task success."
+  },
+  "raw_validation": {
+    "frames_checked": 1287,
+    "table_collision_check_enabled": false,
+    "max_table_penetration_m": null,
+    "worst_frame_idx": null,
+    "frame_clock": "native",
+    "worst_source_frame": null,
+    "max_fk_position_m": 2.6670332609065946e-11,
+    "max_fk_rotation_deg": 1.7811106216195694e-13,
+    "free_step_check": {
+      "enabled": false,
+      "status": "disabled",
+      "steps": 0,
+      "finite": null
+    },
+    "passed": true,
+    "note": "Input reference frames, FK and free dynamics diagnostics; not controlled task success."
+  },
+  "source_fk": {
+    "thread": {
+      "max_position_m": 2.667033260905855e-11,
+      "max_rotation_deg": 1.7175022991154804e-13,
+      "frames": 1287,
+      "reference_poses": "input_poses",
+      "passed": true
+    }
+  },
+  "processed_fk": {
+    "thread": {
+      "max_position_m": 2.667033260905855e-11,
+      "max_rotation_deg": 1.7175022991154804e-13,
+      "frames": 1287,
+      "reference_poses": "input_poses",
+      "passed": true
+    }
+  },
+  "output_fk": {
+    "thread": {
+      "max_position_m": 2.6670429753574765e-11,
+      "max_rotation_deg": 1.6538910980085936e-13,
+      "frames": 193,
+      "reference_poses": "input_poses",
+      "passed": true
+    }
+  }
+}

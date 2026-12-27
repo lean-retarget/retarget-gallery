@@ -1,0 +1,14 @@
+title: Twisting a nut
+motion: The fingers of the right hand flick a large nut on a bolt, about four turns one way and four turns back, in six seconds.
+order: 3.5
+share: true
+camera: --azimuth 120 --elevation -30 --zoom 1.25 --colors nut=C8102E bolt=8A8F98
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 5.7, auc10: 97.8}, converged: {minutes: 8.6, auc10: 97.9}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 6.4, auc10: 97.9}, converged: {minutes: 9.6, auc10: 98.0}}
+source:
+  name: DexHOI (2026)
+  url: https://dexhoi27.github.io
+  license: CC BY-NC 4.0
+  converter: tools/convert/dexhoi.py
+notes: "Recording subject_003/11_nut_twisting_black_nut_standard_grip. The simulation has no thread: the nut turns on a hinge at a fixed height, and the hand is moved by the travel of the real nut along the bolt (15 mm). The friction of the hinge lets the released nut slow down as in the recording. The mass (77 g) is the one of a steel nut of this size, the source does not give it. AUC10 measures how far the points of the nut are from where they should be; these ways are short when a nut turns, so the values are higher than those of the other cases."

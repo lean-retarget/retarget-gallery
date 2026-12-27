@@ -1,0 +1,47 @@
+<mujoco model="h2r_human_demo">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" fusestatic="false" meshdir="." />
+  <option timestep="0.0033333333333333335" gravity="0 0 -9.8100000000000005" integrator="implicitfast" solver="Newton" iterations="20" ls_iterations="50" tolerance="1e-08" cone="elliptic" impratio="10.0">
+    <flag nativeccd="enable" multiccd="enable" />
+  </option>
+  <default>
+    <geom friction="1 0.0050000000000000001 0.0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" margin="0.0" gap="0.0" contype="1" conaffinity="1" density="0" />
+  </default>
+  <asset>
+    <mesh name="bolt_visual" file="meshes/bolt_visual.obj" />
+    <mesh name="bolt_collision_0" file="meshes/bolt_collision_000.obj" />
+    <mesh name="bolt_collision_1" file="meshes/bolt_collision_001.obj" />
+    <mesh name="bolt_collision_2" file="meshes/bolt_collision_002.obj" />
+    <mesh name="bolt_collision_3" file="meshes/bolt_collision_003.obj" />
+    <mesh name="bolt_collision_4" file="meshes/bolt_collision_004.obj" />
+    <mesh name="bolt_collision_5" file="meshes/bolt_collision_005.obj" />
+    <mesh name="nut_visual" file="meshes/nut_visual.obj" />
+    <mesh name="nut_collision_0" file="meshes/nut_collision_000.obj" />
+  </asset>
+  <worldbody>
+    <geom name="table" type="box" group="3" pos="0.27046999999999999 -9.0000000000000006e-05 0.73999999999999999" size="0.25454500000000002 0.24635000000000001 0.01" rgba="0.55 0.48 0.40 1" />
+    <geom name="floor" type="plane" group="3" size="0 0 1" pos="0 0 0" rgba="0.62 0.62 0.60 1" />
+    <body name="object_bolt" pos="0.3114926344817544 -0.033507705692944471 0.85434982889719613" quat="0.70710568739354474 0.70710568739354474 0.0012437265385527136 0.0012437265385527134">
+      <freejoint name="object_bolt_free" />
+      <inertial pos="0 -0.047687 0" mass="3.0" quat="-0 0 0.70710678118654746 0.70710678118654757" diaginertia="0.0078249400000000007 0.013458100000000001 0.013883899999999999" />
+      <geom name="bolt_visual" type="mesh" mesh="bolt_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+      <geom name="bolt_collision_0" type="mesh" mesh="bolt_collision_0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bolt_collision_1" type="mesh" mesh="bolt_collision_1" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bolt_collision_2" type="mesh" mesh="bolt_collision_2" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bolt_collision_3" type="mesh" mesh="bolt_collision_3" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bolt_collision_4" type="mesh" mesh="bolt_collision_4" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="bolt_collision_5" type="mesh" mesh="bolt_collision_5" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <body name="object_nut" pos="9.3403617599999993e-19 0.082035374600000002 -1.8147769599999999e-17" quat="2.16840434e-19 0.070036839500000003 0 -0.99754440600000005">
+        <joint name="object_thread" type="hinge" axis="-9.0270302199999992e-19 1 3.1147980399999999e-18" pos="0 0.041017687300000001 6.9388939000000003e-18" range="-0.20200000000000001 27.233000000000001" limited="true" damping="1e-05" frictionloss="0.00147" armature="0.0" />
+        <inertial pos="0 0 0" mass="0.077" quat="-0 0 0.70710678118654746 0.70710678118654757" diaginertia="1.57869e-05 1.57869e-05 2.2629400000000001e-05" />
+        <geom name="nut_visual" type="mesh" mesh="nut_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+        <geom name="nut_collision_0" type="mesh" mesh="nut_collision_0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="object_bolt" body2="object_nut" />
+  </contact>
+  <keyframe>
+    <key name="reference_initial" qpos="0.3114926344817544 -0.033507705692944471 0.85434982889719613 0.70710568739354474 0.70710568739354474 0.0012437265385527136 0.0012437265385527134 1.0031353525619124e-10" />
+  </keyframe>
+</mujoco>

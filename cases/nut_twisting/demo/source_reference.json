@@ -1,0 +1,126 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "nut_twisting",
+  "object": "bolt",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    1287
+  ],
+  "source_frame_count": 1287,
+  "stop_exclusive": true,
+  "source_hz": 200.0,
+  "reference_hz": 200.0,
+  "speed": 1.0,
+  "duration_s": 6.43,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "MANO parameters of the source, moved to the frame of h2r-bench"
+  },
+  "object_geometry": {
+    "part_order": [
+      "bolt",
+      "nut"
+    ],
+    "source_ids": {
+      "bolt": "bolt",
+      "nut": "nut"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:nut_twisting/clip.json",
+      "sha256": "48737b77b3bd5d7dfa9b15a07576afed17e21cb4e8dd6e6c698317db10a242ef"
+    },
+    "clip.npz": {
+      "path": "clip:nut_twisting/clip.npz",
+      "sha256": "6464ab572560c0eb8a67530c339ce25b6ed8a616d322d8f5d57c8fafab7fda0c"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "d3b0fb6a93cd26b642fc16dd27aa34deb9aaa8f96b4e1e59c18da37795da1a7d",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

@@ -1,0 +1,124 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "toss_tennis_ball",
+  "object": "ball",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    1805
+  ],
+  "source_frame_count": 1805,
+  "stop_exclusive": true,
+  "source_hz": 200.0,
+  "reference_hz": 200.0,
+  "speed": 1.0,
+  "duration_s": 9.02,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "MANO parameters of the source, moved to the frame of h2r-bench"
+  },
+  "object_geometry": {
+    "part_order": [
+      "ball"
+    ],
+    "source_ids": {
+      "ball": "ball"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:toss_tennis_ball/clip.json",
+      "sha256": "80eb1200f5a23da15110ef27fc9cbb9cb23d18610ffff0d349ccb9bf00da7150"
+    },
+    "clip.npz": {
+      "path": "clip:toss_tennis_ball/clip.npz",
+      "sha256": "4adfd12b4e65fcc3d92173f61be9b078d34a4cab3b156dc22d71e8ff367a8252"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "67a0806849b02240bc664058b6d1953fe4bb98d23bc23bc9f258803d4b6fa04b",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

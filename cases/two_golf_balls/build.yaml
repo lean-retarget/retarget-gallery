@@ -1,0 +1,104 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: two_golf_balls
+sequence: two_golf_balls
+start: 0
+end: 1232
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    ball_a:
+      source_id: ball_a
+      mass_kg: 0.046
+      com_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      inertia_kg_m2:
+      - - 8.37505e-06
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 8.37505e-06
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 8.37505e-06
+      provenance: benchmark_nominal
+      basis: Mass of a regulation ball; inertia of the uniform solid ball
+      collision_primitive:
+        type: capsule
+        radius_m: 0.02135
+        half_length_m: 0.0001
+        pos_m:
+        - 0.0
+        - 0.0
+        - 0.0
+        quat_wxyz:
+        - 0.7071067811865476
+        - -0.7071067811865475
+        - 0.0
+        - 0.0
+        basis: Sphere, as a capsule of almost no length
+    ball_b:
+      source_id: ball_b
+      mass_kg: 0.046
+      com_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      inertia_kg_m2:
+      - - 8.37505e-06
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 8.37505e-06
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 8.37505e-06
+      provenance: benchmark_nominal
+      basis: Mass of a regulation ball; inertia of the uniform solid ball
+      collision_primitive:
+        type: capsule
+        radius_m: 0.02135
+        half_length_m: 0.0001
+        pos_m:
+        - 0.0
+        - 0.0
+        - 0.0
+        quat_wxyz:
+        - 0.7071067811865476
+        - -0.7071067811865475
+        - 0.0
+        - 0.0
+        basis: Sphere, as a capsule of almost no length
+  roots:
+  - ball_a
+  - ball_b
+  joints: {}
+  scoring_parts:
+  - ball_a
+  - ball_b
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: -0.00378
+    center_xy_m:
+    - 0.16413
+    - 0.07834
+    size_xy_m:
+    - 0.43093
+    - 0.47231
+evidence:
+  source: DexHOI (revision 4bd1e189), subject_008/05_in_hand_rotation_two_golf_balls, 2.86-9.02 s
+  table: Lowest point of the resting object
+  spin: Not in the source; estimated from rolling on the hand and on the other ball

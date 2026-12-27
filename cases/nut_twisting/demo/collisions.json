@@ -1,0 +1,949 @@
+{
+  "format": "h2r-collisions-v1",
+  "parameters": {
+    "enabled": false,
+    "sampling": "output_frames",
+    "group_by": "physical_object_id",
+    "exclude_same_object": true,
+    "include_fixed": true,
+    "max_penetration_m": 0.01
+  },
+  "backend": "mujoco",
+  "mujoco_version": "4.0.1",
+  "groups": {
+    "bolt": {
+      "body_names": [
+        "object_bolt",
+        "object_nut"
+      ],
+      "source_ids": [
+        "bolt",
+        "nut"
+      ],
+      "geom_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "missing_geometry": []
+    },
+    "world:table": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        0
+      ],
+      "missing_geometry": []
+    },
+    "world:floor": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        1
+      ],
+      "missing_geometry": []
+    }
+  },
+  "geom_mapping": [
+    {
+      "geom_id": 3,
+      "geom_name": "bolt_collision_0",
+      "body_name": "object_bolt",
+      "source_id": "bolt",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 4,
+      "geom_name": "bolt_collision_1",
+      "body_name": "object_bolt",
+      "source_id": "bolt",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 5,
+      "geom_name": "bolt_collision_2",
+      "body_name": "object_bolt",
+      "source_id": "bolt",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 6,
+      "geom_name": "bolt_collision_3",
+      "body_name": "object_bolt",
+      "source_id": "bolt",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 7,
+      "geom_name": "bolt_collision_4",
+      "body_name": "object_bolt",
+      "source_id": "bolt",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 8,
+      "geom_name": "bolt_collision_5",
+      "body_name": "object_bolt",
+      "source_id": "bolt",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 10,
+      "geom_name": "nut_collision_0",
+      "body_name": "object_nut",
+      "source_id": "nut",
+      "physical_object_id": "bolt"
+    },
+    {
+      "geom_id": 0,
+      "geom_name": "table",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:table"
+    },
+    {
+      "geom_id": 1,
+      "geom_name": "floor",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:floor"
+    }
+  ],
+  "distance_query": "mj_geomDistance(distmax=1e-6); retry native CCD zero with libccd on unchanged geometry",
+  "pairs": [
+    [
+      "bolt",
+      "world:table"
+    ],
+    [
+      "bolt",
+      "world:floor"
+    ],
+    [
+      "world:table",
+      "world:floor"
+    ]
+  ],
+  "frames_checked": 0,
+  "status": "disabled",
+  "worst": null,
+  "unresolved": [],
+  "passed": null,
+  "scope": "Every output frame; maximum local convex penetration. No between-frame or insertion conclusion.",
+  "arrays": {
+    "depth_m": {
+      "shape": [
+        193,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "query_valid": {
+      "shape": [
+        193,
+        3
+      ],
+      "dtype": "bool"
+    },
+    "exceeds": {
+      "shape": [
+        193,
+        3
+      ],
+      "dtype": "bool"
+    },
+    "worst_geom_ids": {
+      "shape": [
+        193,
+        3,
+        2
+      ],
+      "dtype": "int64"
+    },
+    "time_s": {
+      "shape": [
+        193
+      ],
+      "dtype": "float64"
+    },
+    "source_time_s": {
+      "shape": [
+        193
+      ],
+      "dtype": "float64"
+    }
+  },
+  "inputs": {
+    "mesh_files": {
+      "bolt_visual.obj": "63345b2d1c49790ec5701dd9a4bd944b95f6e232849912e532a739610f296790",
+      "bolt_collision_000.obj": "e0b0189fd1dc76ed7fc2aab7c95990f29aa6c6ecef926c89eb2db6df4e9e1d87",
+      "bolt_collision_001.obj": "3990c1b40e202757b089dfa98536c085d9bbcadce49c0fd756cc8e813b16076b",
+      "bolt_collision_002.obj": "b4623b1557ccbf5b7f41cd941e68296a0b4d854c277d2c9a67f0c7c59cecbc11",
+      "bolt_collision_003.obj": "ec7c8d476b4724850ae3a32b8186edc3999e3e42d937719af56364f86d705e83",
+      "bolt_collision_004.obj": "91665b3604e269bc0fd73fed15a1e29b6eef6dc360680c05363a73a43264a971",
+      "bolt_collision_005.obj": "ca6014bb3043f2446f7b1e3024e445f06ba876d99248bbc3905d9b1ec9bc091c",
+      "nut_visual.obj": "b1df8a4133b03a14b162955df1b8e079a6e4dedca2269547272843b4fd834498",
+      "nut_collision_000.obj": "7300374527ecf92d6814a093ddc74293997e1d356471c19fcb94861af2849432"
+    },
+    "compiled": {
+      "mujoco_version": "4.0.1",
+      "parts": {
+        "bolt": {
+          "mass_kg": 3.0,
+          "com_m": [
+            0.0,
+            -0.047687,
+            0.0
+          ],
+          "inertia_kg_m2": [
+            [
+              0.00782494,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0138839,
+              9.454659277707805e-20
+            ],
+            [
+              0.0,
+              9.454659277707805e-20,
+              0.0134581
+            ]
+          ]
+        },
+        "nut": {
+          "mass_kg": 0.077,
+          "com_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_kg_m2": [
+            [
+              1.57869e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.26294e-05,
+              1.519340209199527e-21
+            ],
+            [
+              0.0,
+              1.519340209199527e-21,
+              1.57869e-05
+            ]
+          ]
+        }
+      },
+      "geoms": {
+        "table": {
+          "type": 6,
+          "size": [
+            0.254545,
+            0.24635,
+            0.01
+          ],
+          "pos": [
+            0.27047,
+            -9e-05,
+            0.74
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "floor": {
+          "type": 0,
+          "size": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_visual": {
+          "type": 7,
+          "size": [
+            0.15174076833365818,
+            0.06499999761581438,
+            0.10000000149011638
+          ],
+          "pos": [
+            -1.5088889790185542e-20,
+            -0.04739076771376946,
+            7.190532138103632e-19
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_collision_0": {
+          "type": 7,
+          "size": [
+            0.03650286160919186,
+            0.05525177047896728,
+            0.06614800821995007
+          ],
+          "pos": [
+            -0.06464821390740622,
+            -0.05024849031263423,
+            -3.4884616528667734e-09
+          ],
+          "quat": [
+            0.999999999537589,
+            1.5280828327990208e-06,
+            4.6411655702273235e-11,
+            3.037247371976478e-05
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_collision_1": {
+          "type": 7,
+          "size": [
+            0.02334634430298125,
+            0.02403241551529754,
+            0.0552884754849905
+          ],
+          "pos": [
+            -0.004164805228425732,
+            -0.050235517274237716,
+            0.04280782613870489
+          ],
+          "quat": [
+            0.5000520461269339,
+            0.5000176230489687,
+            -0.4999533762262059,
+            0.4999769488733924
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_collision_2": {
+          "type": 7,
+          "size": [
+            0.022725310197327903,
+            0.024029022357360482,
+            0.055251919086381614
+          ],
+          "pos": [
+            -0.0041649416110406115,
+            -0.050250728321935854,
+            -0.04342365835208963
+          ],
+          "quat": [
+            0.4999995795566618,
+            0.4999914413724229,
+            -0.5000018078170004,
+            0.5000071711257976
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_collision_3": {
+          "type": 7,
+          "size": [
+            0.020129830858449178,
+            0.024156041213695446,
+            0.05679532400204564
+          ],
+          "pos": [
+            -0.00413764526769629,
+            -0.04939780086237858,
+            -0.0006131214566054617
+          ],
+          "quat": [
+            0.5003378205127258,
+            0.4995749086555827,
+            -0.5005517816461423,
+            0.4995346733683438
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_collision_4": {
+          "type": 7,
+          "size": [
+            0.016073205426099333,
+            0.016086662799711833,
+            0.04968394385914761
+          ],
+          "pos": [
+            1.3119245499120125e-05,
+            0.05582260251800669,
+            -7.340337602235221e-06
+          ],
+          "quat": [
+            0.6658546334783956,
+            0.6654724936575761,
+            -0.23865923906419007,
+            0.23838149019968452
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "bolt_collision_5": {
+          "type": 7,
+          "size": [
+            0.04066927930301533,
+            0.05524548603150901,
+            0.06614803000377178
+          ],
+          "pos": [
+            0.0604832974598762,
+            -0.05024525310463149,
+            5.844628159820055e-08
+          ],
+          "quat": [
+            0.9999999990285133,
+            -9.277804526995764e-07,
+            -3.8345057655679534e-07,
+            -4.4067742897205534e-05
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "nut_visual": {
+          "type": 7,
+          "size": [
+            0.013199999928474444,
+            0.026558110490441357,
+            0.023000000044703515
+          ],
+          "pos": [
+            -3.41963774695529e-20,
+            3.41963774695529e-20,
+            -8.891058142083755e-19
+          ],
+          "quat": [
+            0.707106781186548,
+            0.0,
+            0.0,
+            0.707106781186548
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "nut_collision_0": {
+          "type": 7,
+          "size": [
+            0.013199999928474444,
+            0.026558110490441357,
+            0.023000000044703515
+          ],
+          "pos": [
+            -5.471421802162259e-19,
+            -1.0258915879054237e-19,
+            -6.839277252702824e-19
+          ],
+          "quat": [
+            0.707106781186548,
+            0.0,
+            0.0,
+            0.707106781186548
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        }
+      },
+      "options": {
+        "timestep": 0.0033333333333333335,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "integrator": 3,
+        "solver": 2,
+        "iterations": 20,
+        "ls_iterations": 50,
+        "tolerance": 1e-08,
+        "cone": 1,
+        "impratio": 10.0,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "collision_rules": {
+        "floor": "static_plane",
+        "table": "static_box",
+        "excluded_body_pairs": [
+          [
+            "object_bolt",
+            "object_nut"
+          ]
+        ]
+      },
+      "structure": {
+        "bodies": {
+          "bolt": {
+            "source_id": "bolt",
+            "mass_kg": 3.0,
+            "com_m": [
+              0.0,
+              -0.047687,
+              0.0
+            ],
+            "inertia_kg_m2": [
+              [
+                0.00782494,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0138839,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0134581
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal: heavy enough to stand still, as in the recording; inertia of the uniform solid mesh"
+          },
+          "nut": {
+            "source_id": "nut",
+            "mass_kg": 0.077,
+            "com_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inertia_kg_m2": [
+              [
+                1.57869e-05,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.26294e-05,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.57869e-05
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass of the solid of the source in steel; inertia of a uniform hexagonal prism"
+          }
+        },
+        "roots": [
+          "bolt"
+        ],
+        "joints": {
+          "thread": {
+            "armature": 0.0,
+            "type": "hinge",
+            "parent": "bolt",
+            "child": "nut",
+            "axis": [
+              -9.02703022e-19,
+              1.0,
+              3.11479804e-18
+            ],
+            "origin_m": [
+              0.0,
+              0.0410176873,
+              6.9388939e-18
+            ],
+            "rest_pos_m": [
+              9.34036176e-19,
+              0.0820353746,
+              -1.81477696e-17
+            ],
+            "rest_quat_wxyz": [
+              2.16840434e-19,
+              0.0700368395,
+              0.0,
+              -0.997544406
+            ],
+            "limits_rad": [
+              -0.202,
+              27.233
+            ],
+            "friction": 0.00147,
+            "damping": 1e-05,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the bolt; friction so that the released nut slows down as in the recording"
+          }
+        },
+        "scoring_parts": [
+          "nut"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        },
+        "fixed_bodies": {}
+      },
+      "body_frames": {
+        "bolt": {
+          "pos_m": [
+            0.3114926344817544,
+            -0.03350770569294447,
+            0.8543498288971961
+          ],
+          "quat_wxyz": [
+            0.7071056873935447,
+            0.7071056873935447,
+            0.0012437265385527136,
+            0.0012437265385527134
+          ],
+          "parent": "world"
+        },
+        "nut": {
+          "pos_m": [
+            9.34036176e-19,
+            0.0820353746,
+            -1.81477696e-17
+          ],
+          "quat_wxyz": [
+            2.1684043391011512e-19,
+            0.07003683947096827,
+            0.0,
+            -0.997544405586497
+          ],
+          "parent": "object_bolt"
+        }
+      },
+      "joints": {
+        "thread": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -0.202,
+            27.233
+          ],
+          "axis": [
+            -9.02703022e-19,
+            1.0,
+            3.11479804e-18
+          ],
+          "origin_m": [
+            0.0,
+            0.0410176873,
+            6.9388939e-18
+          ],
+          "damping": 1e-05,
+          "friction": 0.00147,
+          "armature": 0.0,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        }
+      },
+      "roots": {
+        "bolt": {
+          "type": 0,
+          "damping": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "armature": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "source_window": [
+      0,
+      1287
+    ],
+    "reference_sha256": "f5635039c5a485f0c620aca95a874107fa7b928fd7050b7d420cd4cce2705d3a",
+    "quality_sha256": "41887955b33c06518219e33f2681f77b6026142dcb41f85d81058ce5e58b673b"
+  },
+  "array_sha256": "3a6a18e4f72dbf280db250129c8207f56b4f90666fc422685c014d2cd42b4f78"
+}

@@ -1,0 +1,2698 @@
+{
+  "environment": {
+    "table": {
+      "body": "world",
+      "pos_m": [
+        0.02073,
+        -0.21946,
+        0.74
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "box",
+      "size_m": [
+        0.68229,
+        0.54735,
+        0.02
+      ],
+      "collision_geoms": [
+        "table"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Authored finite tabletop",
+      "source_id": null,
+      "contact_role": "table"
+    },
+    "floor": {
+      "body": "world",
+      "pos_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "plane",
+      "collision_geoms": [
+        "floor"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Benchmark floor at z=0 below the common table height",
+      "source_id": null,
+      "contact_role": "environment"
+    }
+  },
+  "interaction_objects": {
+    "ball": {
+      "root": {
+        "part": "ball",
+        "body": "object_ball",
+        "joint": "object_ball_free",
+        "motion": "free"
+      },
+      "parts": {
+        "ball": "object_ball"
+      },
+      "joints": {}
+    }
+  },
+  "scoring_parts": [
+    "ball"
+  ],
+  "parts": {
+    "ball": {
+      "source_id": "ball",
+      "mass_kg": 0.058,
+      "com_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": [
+        [
+          2.59987e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.59987e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.59987e-05
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Mass of a regulation ball; inertia of the uniform solid ball",
+      "collision_primitive": {
+        "type": "capsule",
+        "radius_m": 0.0335,
+        "half_length_m": 0.0001,
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          0.7071067811865476,
+          -0.7071067811865475,
+          0.0,
+          0.0
+        ],
+        "basis": "Sphere, as a capsule of almost no length"
+      },
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    }
+  },
+  "resources": {
+    "ball": {
+      "visual": "meshes/ball_visual.obj",
+      "collision": [],
+      "collision_primitive": {
+        "type": "capsule",
+        "radius_m": 0.0335,
+        "half_length_m": 0.0001,
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          0.7071067811865476,
+          -0.7071067811865475,
+          0.0,
+          0.0
+        ],
+        "basis": "Sphere, as a capsule of almost no length"
+      }
+    }
+  },
+  "settings": {
+    "timestep_s": 0.0033333333333333335,
+    "nativeccd": true,
+    "multiccd": true,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 20,
+    "ls_iterations": 50,
+    "tolerance": 1e-08,
+    "cone": "elliptic",
+    "impratio": 10.0,
+    "contact": {
+      "condim": 4,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "collision": {
+      "recipe": "coacd_detailed_v1",
+      "seed": 1,
+      "threshold": 0.02,
+      "max_convex_hull": 24,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 3000,
+      "mcts_nodes": 40,
+      "mcts_iterations": 200,
+      "mcts_max_depth": 5,
+      "pca": false,
+      "merge": true,
+      "decimate": true,
+      "max_ch_vertex": 64,
+      "extrude": false,
+      "extrude_margin": 0.01,
+      "apx_mode": "ch"
+    }
+  },
+  "compiled": {
+    "mujoco_version": "4.0.1",
+    "parts": {
+      "ball": {
+        "mass_kg": 0.058,
+        "com_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inertia_kg_m2": [
+          [
+            2.59987e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.59987e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.59987e-05
+          ]
+        ]
+      }
+    },
+    "geoms": {
+      "table": {
+        "type": 6,
+        "size": [
+          0.341145,
+          0.273675,
+          0.01
+        ],
+        "pos": [
+          0.02073,
+          -0.21946,
+          0.74
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "floor": {
+        "type": 0,
+        "size": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "ball_visual": {
+        "type": 7,
+        "size": [
+          0.03350000083446503,
+          0.03350000083446503,
+          0.033500000834465034
+        ],
+        "pos": [
+          -2.607659298740638e-18,
+          3.176501454622869e-18,
+          4.878915540498341e-18
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "ball_collision_0": {
+        "type": 3,
+        "size": [
+          0.0335,
+          0.0001,
+          0.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.7071067811865476,
+          -0.7071067811865475,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      }
+    },
+    "options": {
+      "timestep": 0.0033333333333333335,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "integrator": 3,
+      "solver": 2,
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": 1,
+      "impratio": 10.0,
+      "disableflags": 0,
+      "enableflags": 0
+    },
+    "collision_rules": {
+      "floor": "static_plane",
+      "table": "static_box",
+      "excluded_body_pairs": []
+    },
+    "structure": {
+      "bodies": {
+        "ball": {
+          "source_id": "ball",
+          "mass_kg": 0.058,
+          "com_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_kg_m2": [
+            [
+              2.59987e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.59987e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.59987e-05
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Mass of a regulation ball; inertia of the uniform solid ball",
+          "collision_primitive": {
+            "type": "capsule",
+            "radius_m": 0.0335,
+            "half_length_m": 0.0001,
+            "pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quat_wxyz": [
+              0.7071067811865476,
+              -0.7071067811865475,
+              0.0,
+              0.0
+            ],
+            "basis": "Sphere, as a capsule of almost no length"
+          }
+        }
+      },
+      "roots": [
+        "ball"
+      ],
+      "joints": {},
+      "scoring_parts": [
+        "ball"
+      ],
+      "excluded_source_ids": [],
+      "validation": {
+        "max_fk_position_m": 0.01,
+        "max_fk_rotation_deg": 1.0,
+        "max_table_penetration_m": 0.01
+      },
+      "fixed_bodies": {}
+    },
+    "body_frames": {
+      "ball": {
+        "pos_m": [
+          -0.06162394049718753,
+          -0.15668965556201314,
+          0.7835170959260154
+        ],
+        "quat_wxyz": [
+          0.49897414121910794,
+          -0.03746142287490865,
+          0.6693446697773885,
+          0.5491804450555753
+        ],
+        "parent": "world"
+      }
+    },
+    "joints": {},
+    "roots": {
+      "ball": {
+        "type": 0,
+        "damping": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "friction": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "armature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "parameter_sources": {
+    "fields": {
+      "task.hand_sides": [
+        {
+          "layer": "common_default",
+          "file": "config.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "dataset_default",
+          "file": "clip/clip_defaults.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            "right"
+          ]
+        }
+      ],
+      "scene.timestep_s": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0033333333333333335
+        }
+      ],
+      "scene.nativeccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.multiccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.integrator": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "implicitfast"
+        }
+      ],
+      "scene.solver": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "Newton"
+        }
+      ],
+      "scene.iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 20
+        }
+      ],
+      "scene.ls_iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 50
+        }
+      ],
+      "scene.tolerance": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 1e-08
+        }
+      ],
+      "scene.cone": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "elliptic"
+        }
+      ],
+      "scene.impratio": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 10.0
+        }
+      ],
+      "scene.contact.condim": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 4
+        }
+      ],
+      "scene.contact.solref": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.02,
+            1.0
+          ]
+        }
+      ],
+      "scene.contact.solimp": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        }
+      ],
+      "scene.contact.margin_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.contact.gap_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.gravity_m_s2": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0,
+            -9.81
+          ]
+        }
+      ],
+      "scene.contact.friction": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            0.005,
+            0.0001
+          ]
+        }
+      ],
+      "scene.table.center_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            0.02073,
+            -0.21946
+          ]
+        }
+      ],
+      "scene.table.size_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            0.68229,
+            0.54735
+          ]
+        }
+      ],
+      "scene.table.height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": null
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": -0.00358
+        }
+      ],
+      "scene.table.thickness_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.table.top_height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.75
+        }
+      ],
+      "scene.floor": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.recipe": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "coacd_detailed_v1"
+        }
+      ],
+      "scene.collision.seed": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 1
+        }
+      ],
+      "scene.collision.threshold": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.collision.max_convex_hull": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 24
+        }
+      ],
+      "scene.collision.preprocess_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "auto"
+        }
+      ],
+      "scene.collision.preprocess_resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 50
+        }
+      ],
+      "scene.collision.resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 3000
+        }
+      ],
+      "scene.collision.mcts_nodes": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 40
+        }
+      ],
+      "scene.collision.mcts_iterations": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 200
+        }
+      ],
+      "scene.collision.mcts_max_depth": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 5
+        }
+      ],
+      "scene.collision.pca": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.merge": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.decimate": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.max_ch_vertex": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 64
+        }
+      ],
+      "scene.collision.extrude": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.extrude_margin": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "scene.collision.apx_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "ch"
+        }
+      ],
+      "quality.source_audit.window_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.15
+        }
+      ],
+      "quality.source_audit.mad_multiplier": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 8.0
+        }
+      ],
+      "quality.source_audit.translation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "quality.source_audit.translation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "quality.source_audit.translation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 120.0
+        }
+      ],
+      "quality.source_audit.translation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.source_audit.rotation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "quality.source_audit.rotation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1080.0
+        }
+      ],
+      "quality.source_audit.rotation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 50000.0
+        }
+      ],
+      "quality.source_audit.rotation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "quality.source_audit.reviews": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "quality.validity.quaternion_norm_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-05
+        }
+      ],
+      "quality.validity.rotation_matrix_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0001
+        }
+      ],
+      "quality.validity.transform_bottom_row_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.validity.mano_shape_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.output.pose.max_position_residual_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.output.pose.max_orientation_residual_rad": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.08726646259971647
+        }
+      ],
+      "quality.output.velocity.max_linear_residual_m_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.2
+        }
+      ],
+      "quality.output.velocity.max_angular_residual_rad_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1.7453292519943295
+        }
+      ],
+      "quality.admission.require_reliable_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.require_reliable_velocity": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.source_warnings_block": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.truncate_sigma": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "smoothing.max_rotation_window_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 90.0
+        }
+      ],
+      "smoothing.object.translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.object.rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.wrist_translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.global_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.joint_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.source_guard.translation_step_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "smoothing.source_guard.rotation_step_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "smoothing.source_guard.split_on_derivative_warning": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.validation.max_translation_change_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "smoothing.validation.max_rotation_change_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "smoothing.validation.changes_block_admission": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "support.detection": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "endpoints"
+        }
+      ],
+      "support.background_representation": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "fixed_source_mesh"
+        }
+      ],
+      "support.freeze_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "first_detected_endpoint"
+        }
+      ],
+      "support.max_endpoint_translation_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_endpoint_rotation_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.sample_hz": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 10.0
+        }
+      ],
+      "support.max_gap_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "support.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.002
+        }
+      ],
+      "support.min_upward_normal": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.7
+        }
+      ],
+      "support.max_motion_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_motion_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.decisions": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "support.rest_checks_enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.rest_checks": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "collision_check.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "collision_check.sampling": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "output_frames"
+        }
+      ],
+      "collision_check.group_by": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "physical_object_id"
+        }
+      ],
+      "collision_check.exclude_same_object": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.include_fixed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.bodies.ball.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": "ball"
+        }
+      ],
+      "physical.bodies.ball.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": 0.058
+        }
+      ],
+      "physical.bodies.ball.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.bodies.ball.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            [
+              2.59987e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.59987e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.59987e-05
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.ball.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.ball.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": "Mass of a regulation ball; inertia of the uniform solid ball"
+        }
+      ],
+      "physical.bodies.ball.collision_primitive.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": "capsule"
+        }
+      ],
+      "physical.bodies.ball.collision_primitive.radius_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": 0.0335
+        }
+      ],
+      "physical.bodies.ball.collision_primitive.half_length_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": 0.0001
+        }
+      ],
+      "physical.bodies.ball.collision_primitive.pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.bodies.ball.collision_primitive.quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.bodies.ball.collision_primitive.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": "Sphere, as a capsule of almost no length"
+        }
+      ],
+      "physical.roots": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            "ball"
+          ]
+        }
+      ],
+      "physical.scoring_parts": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": [
+            "ball"
+          ]
+        }
+      ],
+      "physical.excluded_source_ids": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": []
+        }
+      ],
+      "physical.validation.max_fk_position_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.validation.max_fk_rotation_deg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": 1.0
+        }
+      ],
+      "physical.validation.max_table_penetration_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/toss_tennis_ball.yaml",
+          "value": 0.01
+        }
+      ]
+    },
+    "evidence": {
+      "shared": {
+        "source": "benchmark_nominal",
+        "note": "Nominal rigid-body physics; not measured."
+      },
+      "source": "DexHOI (revision 4bd1e189), subject_002/02_tossing_and_catching_tennis_ball, 0.64-9.66 s",
+      "table": "Lowest point of the resting object"
+    }
+  },
+  "recipe": {
+    "format": "h2r-demo-v2",
+    "revision": 1,
+    "dataset": "clip",
+    "profile": "toss_tennis_ball",
+    "task": {
+      "hand_sides": [
+        "right"
+      ]
+    },
+    "sources": {
+      "clip.json": "80eb1200f5a23da15110ef27fc9cbb9cb23d18610ffff0d349ccb9bf00da7150",
+      "clip.npz": "4adfd12b4e65fcc3d92173f61be9b078d34a4cab3b156dc22d71e8ff367a8252",
+      "mesh_ball": "c47c3245c7fafa5f5e2ba78997741aa2a8227af582cca03a554a7d4bd7c1a163",
+      "mano_LEFT": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30",
+      "mano_RIGHT": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    },
+    "physical": {
+      "physics_source": "benchmark_nominal",
+      "physical": {
+        "bodies": {
+          "ball": {
+            "source_id": "ball",
+            "mass_kg": 0.058,
+            "com_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inertia_kg_m2": [
+              [
+                2.59987e-05,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.59987e-05,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.59987e-05
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass of a regulation ball; inertia of the uniform solid ball",
+            "collision_primitive": {
+              "type": "capsule",
+              "radius_m": 0.0335,
+              "half_length_m": 0.0001,
+              "pos_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quat_wxyz": [
+                0.7071067811865476,
+                -0.7071067811865475,
+                0.0,
+                0.0
+              ],
+              "basis": "Sphere, as a capsule of almost no length"
+            }
+          }
+        },
+        "roots": [
+          "ball"
+        ],
+        "joints": {},
+        "scoring_parts": [
+          "ball"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        }
+      },
+      "hinge": null
+    },
+    "scene": {
+      "timestep_s": 0.0033333333333333335,
+      "nativeccd": true,
+      "multiccd": true,
+      "integrator": "implicitfast",
+      "solver": "Newton",
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": "elliptic",
+      "impratio": 10.0,
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "gravity_m_s2": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "table": {
+        "center_xy_m": [
+          0.02073,
+          -0.21946
+        ],
+        "size_xy_m": [
+          0.68229,
+          0.54735
+        ],
+        "height_m": 0.75,
+        "thickness_m": 0.02,
+        "top_height_m": 0.75
+      },
+      "floor": true,
+      "supports": {},
+      "collision": {
+        "recipe": "coacd_detailed_v1",
+        "seed": 1,
+        "threshold": 0.02,
+        "max_convex_hull": 24,
+        "preprocess_mode": "auto",
+        "preprocess_resolution": 50,
+        "resolution": 3000,
+        "mcts_nodes": 40,
+        "mcts_iterations": 200,
+        "mcts_max_depth": 5,
+        "pca": false,
+        "merge": true,
+        "decimate": true,
+        "max_ch_vertex": 64,
+        "extrude": false,
+        "extrude_margin": 0.01,
+        "apx_mode": "ch"
+      }
+    },
+    "object_scales": {
+      "ball": 1.0
+    },
+    "sampling": {
+      "frequency_hz": 30.0
+    },
+    "source_frame_range": [
+      0,
+      1805
+    ],
+    "history": {
+      "fields": {
+        "task.hand_sides": [
+          {
+            "layer": "common_default",
+            "file": "config.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "dataset_default",
+            "file": "clip/clip_defaults.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              "right"
+            ]
+          }
+        ],
+        "scene.timestep_s": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0033333333333333335
+          }
+        ],
+        "scene.nativeccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.multiccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.integrator": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "implicitfast"
+          }
+        ],
+        "scene.solver": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "Newton"
+          }
+        ],
+        "scene.iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 20
+          }
+        ],
+        "scene.ls_iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 50
+          }
+        ],
+        "scene.tolerance": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 1e-08
+          }
+        ],
+        "scene.cone": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "elliptic"
+          }
+        ],
+        "scene.impratio": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 10.0
+          }
+        ],
+        "scene.contact.condim": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 4
+          }
+        ],
+        "scene.contact.solref": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.02,
+              1.0
+            ]
+          }
+        ],
+        "scene.contact.solimp": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.9,
+              0.95,
+              0.001,
+              0.5,
+              2.0
+            ]
+          }
+        ],
+        "scene.contact.margin_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.contact.gap_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.gravity_m_s2": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0,
+              -9.81
+            ]
+          }
+        ],
+        "scene.contact.friction": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              0.005,
+              0.0001
+            ]
+          }
+        ],
+        "scene.table.center_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              0.02073,
+              -0.21946
+            ]
+          }
+        ],
+        "scene.table.size_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              0.68229,
+              0.54735
+            ]
+          }
+        ],
+        "scene.table.height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": null
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": -0.00358
+          }
+        ],
+        "scene.table.thickness_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.table.top_height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.75
+          }
+        ],
+        "scene.floor": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.recipe": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "coacd_detailed_v1"
+          }
+        ],
+        "scene.collision.seed": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 1
+          }
+        ],
+        "scene.collision.threshold": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.collision.max_convex_hull": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 24
+          }
+        ],
+        "scene.collision.preprocess_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "auto"
+          }
+        ],
+        "scene.collision.preprocess_resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 50
+          }
+        ],
+        "scene.collision.resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 3000
+          }
+        ],
+        "scene.collision.mcts_nodes": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 40
+          }
+        ],
+        "scene.collision.mcts_iterations": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 200
+          }
+        ],
+        "scene.collision.mcts_max_depth": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 5
+          }
+        ],
+        "scene.collision.pca": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.merge": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.decimate": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.max_ch_vertex": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 64
+          }
+        ],
+        "scene.collision.extrude": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.extrude_margin": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "scene.collision.apx_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "ch"
+          }
+        ],
+        "quality.source_audit.window_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.15
+          }
+        ],
+        "quality.source_audit.mad_multiplier": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 8.0
+          }
+        ],
+        "quality.source_audit.translation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "quality.source_audit.translation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "quality.source_audit.translation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 120.0
+          }
+        ],
+        "quality.source_audit.translation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.source_audit.rotation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "quality.source_audit.rotation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1080.0
+          }
+        ],
+        "quality.source_audit.rotation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 50000.0
+          }
+        ],
+        "quality.source_audit.rotation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "quality.source_audit.reviews": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "quality.validity.quaternion_norm_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-05
+          }
+        ],
+        "quality.validity.rotation_matrix_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0001
+          }
+        ],
+        "quality.validity.transform_bottom_row_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.validity.mano_shape_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.output.pose.max_position_residual_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.output.pose.max_orientation_residual_rad": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.08726646259971647
+          }
+        ],
+        "quality.output.velocity.max_linear_residual_m_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.2
+          }
+        ],
+        "quality.output.velocity.max_angular_residual_rad_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1.7453292519943295
+          }
+        ],
+        "quality.admission.require_reliable_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.require_reliable_velocity": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.source_warnings_block": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.truncate_sigma": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "smoothing.max_rotation_window_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 90.0
+          }
+        ],
+        "smoothing.object.translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.object.rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.wrist_translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.global_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.joint_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.source_guard.translation_step_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "smoothing.source_guard.rotation_step_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "smoothing.source_guard.split_on_derivative_warning": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.validation.max_translation_change_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "smoothing.validation.max_rotation_change_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "smoothing.validation.changes_block_admission": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "support.detection": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "endpoints"
+          }
+        ],
+        "support.background_representation": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "fixed_source_mesh"
+          }
+        ],
+        "support.freeze_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "first_detected_endpoint"
+          }
+        ],
+        "support.max_endpoint_translation_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_endpoint_rotation_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.sample_hz": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 10.0
+          }
+        ],
+        "support.max_gap_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "support.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.002
+          }
+        ],
+        "support.min_upward_normal": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.7
+          }
+        ],
+        "support.max_motion_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_motion_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.decisions": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "support.rest_checks_enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.rest_checks": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "collision_check.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "collision_check.sampling": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "output_frames"
+          }
+        ],
+        "collision_check.group_by": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "physical_object_id"
+          }
+        ],
+        "collision_check.exclude_same_object": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.include_fixed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.bodies.ball.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": "ball"
+          }
+        ],
+        "physical.bodies.ball.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": 0.058
+          }
+        ],
+        "physical.bodies.ball.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.bodies.ball.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              [
+                2.59987e-05,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.59987e-05,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.59987e-05
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.ball.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.ball.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": "Mass of a regulation ball; inertia of the uniform solid ball"
+          }
+        ],
+        "physical.bodies.ball.collision_primitive.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": "capsule"
+          }
+        ],
+        "physical.bodies.ball.collision_primitive.radius_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": 0.0335
+          }
+        ],
+        "physical.bodies.ball.collision_primitive.half_length_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": 0.0001
+          }
+        ],
+        "physical.bodies.ball.collision_primitive.pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.bodies.ball.collision_primitive.quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              0.7071067811865476,
+              -0.7071067811865475,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.bodies.ball.collision_primitive.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": "Sphere, as a capsule of almost no length"
+          }
+        ],
+        "physical.roots": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              "ball"
+            ]
+          }
+        ],
+        "physical.scoring_parts": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": [
+              "ball"
+            ]
+          }
+        ],
+        "physical.excluded_source_ids": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": []
+          }
+        ],
+        "physical.validation.max_fk_position_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.validation.max_fk_rotation_deg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": 1.0
+          }
+        ],
+        "physical.validation.max_table_penetration_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/toss_tennis_ball.yaml",
+            "value": 0.01
+          }
+        ]
+      },
+      "evidence": {
+        "shared": {
+          "source": "benchmark_nominal",
+          "note": "Nominal rigid-body physics; not measured."
+        },
+        "source": "DexHOI (revision 4bd1e189), subject_002/02_tossing_and_catching_tennis_ball, 0.64-9.66 s",
+        "table": "Lowest point of the resting object"
+      }
+    },
+    "processing": {
+      "quality": {
+        "source_audit": {
+          "window_s": 0.15,
+          "mad_multiplier": 8.0,
+          "translation": {
+            "max_step": 0.03,
+            "max_speed": 3.0,
+            "max_acceleration": 120.0,
+            "residual_floor": 0.01
+          },
+          "rotation": {
+            "max_step": 30.0,
+            "max_speed": 1080.0,
+            "max_acceleration": 50000.0,
+            "residual_floor": 5.0
+          },
+          "reviews": []
+        },
+        "validity": {
+          "quaternion_norm_atol": 1e-05,
+          "rotation_matrix_atol": 0.0001,
+          "transform_bottom_row_atol": 1e-06,
+          "mano_shape_atol": 1e-06
+        },
+        "output": {
+          "pose": {
+            "max_position_residual_m": 0.01,
+            "max_orientation_residual_rad": 0.08726646259971647
+          },
+          "velocity": {
+            "max_linear_residual_m_s": 0.2,
+            "max_angular_residual_rad_s": 1.7453292519943295
+          },
+          "overrides": {}
+        },
+        "admission": {
+          "require_reliable_pose": false,
+          "require_reliable_velocity": false,
+          "source_warnings_block": false
+        }
+      },
+      "smoothing": {
+        "enabled": false,
+        "truncate_sigma": 3.0,
+        "max_rotation_window_deg": 90.0,
+        "object": {
+          "translation_sigma_s": 0.0167,
+          "rotation_sigma_s": 0.0167
+        },
+        "hand": {
+          "wrist_translation_sigma_s": 0.0167,
+          "global_rotation_sigma_s": 0.0167,
+          "joint_rotation_sigma_s": 0.0167
+        },
+        "source_guard": {
+          "translation_step_m": 0.03,
+          "rotation_step_deg": 30.0,
+          "split_on_derivative_warning": false
+        },
+        "validation": {
+          "max_translation_change_m": 0.01,
+          "max_rotation_change_deg": 5.0,
+          "changes_block_admission": false
+        }
+      },
+      "support": {
+        "enabled": true,
+        "detection": "endpoints",
+        "background_representation": "fixed_source_mesh",
+        "freeze_pose": "first_detected_endpoint",
+        "max_endpoint_translation_m": 0.005,
+        "max_endpoint_rotation_deg": 2.0,
+        "fixed_objects": {},
+        "sample_hz": 10.0,
+        "max_gap_m": 0.01,
+        "max_penetration_m": 0.002,
+        "min_upward_normal": 0.7,
+        "max_motion_m": 0.005,
+        "max_motion_deg": 2.0,
+        "decisions": [],
+        "replacements": {},
+        "rest_checks_enabled": false,
+        "rest_checks": []
+      },
+      "collision_overrides": {},
+      "collision_check": {
+        "enabled": false,
+        "sampling": "output_frames",
+        "group_by": "physical_object_id",
+        "exclude_same_object": true,
+        "include_fixed": true,
+        "max_penetration_m": 0.01
+      },
+      "appearance": {}
+    },
+    "scene_offset_m": 0.75358
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:toss_tennis_ball/clip.json",
+      "sha256": "80eb1200f5a23da15110ef27fc9cbb9cb23d18610ffff0d349ccb9bf00da7150"
+    },
+    "clip.npz": {
+      "path": "clip:toss_tennis_ball/clip.npz",
+      "sha256": "4adfd12b4e65fcc3d92173f61be9b078d34a4cab3b156dc22d71e8ff367a8252"
+    },
+    "mesh_ball": {
+      "path": "clip:toss_tennis_ball/meshes/ball.obj",
+      "sha256": "c47c3245c7fafa5f5e2ba78997741aa2a8227af582cca03a554a7d4bd7c1a163"
+    },
+    "mano_LEFT": {
+      "path": "mano:MANO_LEFT.pkl",
+      "sha256": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30"
+    },
+    "mano_RIGHT": {
+      "path": "mano:MANO_RIGHT.pkl",
+      "sha256": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    }
+  }
+}

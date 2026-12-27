@@ -1,0 +1,14 @@
+title: Tossing and catching a tennis ball
+motion: The right hand picks up a tennis ball from the table, tosses it into the air and catches it four times, and puts it back.
+order: 1.2
+share: true
+camera: --azimuth 180 --elevation -20 --zoom 1.35 --colors ball=C6D92B
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 7.1, auc10: 91.5}, converged: {minutes: 9.9, auc10: 92.4}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 18.6, auc10: 92.3}, converged: {minutes: 20.0, auc10: 92.4}}
+source:
+  name: DexHOI (2026)
+  url: https://dexhoi27.github.io
+  license: CC BY-NC 4.0
+  converter: tools/convert/dexhoi.py
+notes: "Recording subject_002/02_tossing_and_catching_tennis_ball. The mass (58 g) is the one of a regulation ball, the source does not give it."

@@ -1,0 +1,706 @@
+{
+  "format": "h2r-collisions-v1",
+  "parameters": {
+    "enabled": false,
+    "sampling": "output_frames",
+    "group_by": "physical_object_id",
+    "exclude_same_object": true,
+    "include_fixed": true,
+    "max_penetration_m": 0.01
+  },
+  "backend": "mujoco",
+  "mujoco_version": "4.0.1",
+  "groups": {
+    "ball_a": {
+      "body_names": [
+        "object_ball_a"
+      ],
+      "source_ids": [
+        "ball_a"
+      ],
+      "geom_ids": [
+        3
+      ],
+      "missing_geometry": []
+    },
+    "ball_b": {
+      "body_names": [
+        "object_ball_b"
+      ],
+      "source_ids": [
+        "ball_b"
+      ],
+      "geom_ids": [
+        5
+      ],
+      "missing_geometry": []
+    },
+    "world:table": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        0
+      ],
+      "missing_geometry": []
+    },
+    "world:floor": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        1
+      ],
+      "missing_geometry": []
+    }
+  },
+  "geom_mapping": [
+    {
+      "geom_id": 3,
+      "geom_name": "ball_a_collision_0",
+      "body_name": "object_ball_a",
+      "source_id": "ball_a",
+      "physical_object_id": "ball_a"
+    },
+    {
+      "geom_id": 5,
+      "geom_name": "ball_b_collision_0",
+      "body_name": "object_ball_b",
+      "source_id": "ball_b",
+      "physical_object_id": "ball_b"
+    },
+    {
+      "geom_id": 0,
+      "geom_name": "table",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:table"
+    },
+    {
+      "geom_id": 1,
+      "geom_name": "floor",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:floor"
+    }
+  ],
+  "distance_query": "mj_geomDistance(distmax=1e-6); retry native CCD zero with libccd on unchanged geometry",
+  "pairs": [
+    [
+      "ball_a",
+      "ball_b"
+    ],
+    [
+      "ball_a",
+      "world:table"
+    ],
+    [
+      "ball_a",
+      "world:floor"
+    ],
+    [
+      "ball_b",
+      "world:table"
+    ],
+    [
+      "ball_b",
+      "world:floor"
+    ],
+    [
+      "world:table",
+      "world:floor"
+    ]
+  ],
+  "frames_checked": 0,
+  "status": "disabled",
+  "worst": null,
+  "unresolved": [],
+  "passed": null,
+  "scope": "Every output frame; maximum local convex penetration. No between-frame or insertion conclusion.",
+  "arrays": {
+    "depth_m": {
+      "shape": [
+        185,
+        6
+      ],
+      "dtype": "float64"
+    },
+    "query_valid": {
+      "shape": [
+        185,
+        6
+      ],
+      "dtype": "bool"
+    },
+    "exceeds": {
+      "shape": [
+        185,
+        6
+      ],
+      "dtype": "bool"
+    },
+    "worst_geom_ids": {
+      "shape": [
+        185,
+        6,
+        2
+      ],
+      "dtype": "int64"
+    },
+    "time_s": {
+      "shape": [
+        185
+      ],
+      "dtype": "float64"
+    },
+    "source_time_s": {
+      "shape": [
+        185
+      ],
+      "dtype": "float64"
+    }
+  },
+  "inputs": {
+    "mesh_files": {
+      "ball_a_visual.obj": "f167671a35fb1cb00b6949be6780144af64d7b699128db3ea37d27608f7b9de0",
+      "ball_b_visual.obj": "1d88482a738cbed244fd46ce36d6e229a46d625b4fc211ef77284f0320af0392"
+    },
+    "compiled": {
+      "mujoco_version": "4.0.1",
+      "parts": {
+        "ball_a": {
+          "mass_kg": 0.046,
+          "com_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_kg_m2": [
+            [
+              8.37505e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.37505e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.37505e-06
+            ]
+          ]
+        },
+        "ball_b": {
+          "mass_kg": 0.046,
+          "com_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_kg_m2": [
+            [
+              8.37505e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.37505e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.37505e-06
+            ]
+          ]
+        }
+      },
+      "geoms": {
+        "table": {
+          "type": 6,
+          "size": [
+            0.215465,
+            0.236155,
+            0.01
+          ],
+          "pos": [
+            0.16413,
+            0.07834,
+            0.74
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "floor": {
+          "type": 0,
+          "size": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "ball_a_visual": {
+          "type": 7,
+          "size": [
+            0.021350000053644184,
+            0.021350000053644187,
+            0.02135000005364418
+          ],
+          "pos": [
+            -2.5292433579013295e-18,
+            -5.690479811137552e-18,
+            -4.756888913273768e-19
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "ball_a_collision_0": {
+          "type": 3,
+          "size": [
+            0.02135,
+            0.0001,
+            0.0
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "ball_b_visual": {
+          "type": 7,
+          "size": [
+            0.021350000053644184,
+            0.021350000053644187,
+            0.02135000005364418
+          ],
+          "pos": [
+            -2.5292433579013295e-18,
+            -5.690479811137552e-18,
+            -4.756888913273768e-19
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "ball_b_collision_0": {
+          "type": 3,
+          "size": [
+            0.02135,
+            0.0001,
+            0.0
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        }
+      },
+      "options": {
+        "timestep": 0.0033333333333333335,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "integrator": 3,
+        "solver": 2,
+        "iterations": 20,
+        "ls_iterations": 50,
+        "tolerance": 1e-08,
+        "cone": 1,
+        "impratio": 10.0,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "collision_rules": {
+        "floor": "static_plane",
+        "table": "static_box",
+        "excluded_body_pairs": []
+      },
+      "structure": {
+        "bodies": {
+          "ball_a": {
+            "source_id": "ball_a",
+            "mass_kg": 0.046,
+            "com_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inertia_kg_m2": [
+              [
+                8.37505e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.37505e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.37505e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass of a regulation ball; inertia of the uniform solid ball",
+            "collision_primitive": {
+              "type": "capsule",
+              "radius_m": 0.02135,
+              "half_length_m": 0.0001,
+              "pos_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quat_wxyz": [
+                0.7071067811865476,
+                -0.7071067811865475,
+                0.0,
+                0.0
+              ],
+              "basis": "Sphere, as a capsule of almost no length"
+            }
+          },
+          "ball_b": {
+            "source_id": "ball_b",
+            "mass_kg": 0.046,
+            "com_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inertia_kg_m2": [
+              [
+                8.37505e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.37505e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.37505e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass of a regulation ball; inertia of the uniform solid ball",
+            "collision_primitive": {
+              "type": "capsule",
+              "radius_m": 0.02135,
+              "half_length_m": 0.0001,
+              "pos_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quat_wxyz": [
+                0.7071067811865476,
+                -0.7071067811865475,
+                0.0,
+                0.0
+              ],
+              "basis": "Sphere, as a capsule of almost no length"
+            }
+          }
+        },
+        "roots": [
+          "ball_a",
+          "ball_b"
+        ],
+        "joints": {},
+        "scoring_parts": [
+          "ball_a",
+          "ball_b"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        },
+        "fixed_bodies": {}
+      },
+      "body_frames": {
+        "ball_a": {
+          "pos_m": [
+            0.17515595406741377,
+            0.06901030508688248,
+            0.8142055496851346
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "world"
+        },
+        "ball_b": {
+          "pos_m": [
+            0.1488904035422937,
+            0.036088052856283054,
+            0.824264316381873
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "world"
+        }
+      },
+      "joints": {},
+      "roots": {
+        "ball_a": {
+          "type": 0,
+          "damping": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "armature": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ball_b": {
+          "type": 0,
+          "damping": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "armature": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "source_window": [
+      0,
+      1232
+    ],
+    "reference_sha256": "4ed3cc1e30abf9457ec9c47836cd73763306cd30f567f84d4cc2bf4d76251964",
+    "quality_sha256": "6ad3fc89a42d5e74e9697ac873899cb485de92d04c80598a27d9f543b48bc17d"
+  },
+  "array_sha256": "590fbdd7336ac0923861aff655b3fc55c81d618b9c3779aaee32fbf34f968d2d"
+}

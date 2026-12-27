@@ -1,0 +1,126 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "two_golf_balls",
+  "object": "ball_a",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    1232
+  ],
+  "source_frame_count": 1232,
+  "stop_exclusive": true,
+  "source_hz": 200.0,
+  "reference_hz": 200.0,
+  "speed": 1.0,
+  "duration_s": 6.155,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "MANO parameters of the source, moved to the frame of h2r-bench"
+  },
+  "object_geometry": {
+    "part_order": [
+      "ball_a",
+      "ball_b"
+    ],
+    "source_ids": {
+      "ball_a": "ball_a",
+      "ball_b": "ball_b"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:two_golf_balls/clip.json",
+      "sha256": "258712a4ec758c2d7bb79d18695451203f4108cdb08a0b398315466cc35f32fc"
+    },
+    "clip.npz": {
+      "path": "clip:two_golf_balls/clip.npz",
+      "sha256": "dc5293dd8051b9c70e8a0a46427c4f6a16c114a24dadb886ff1faddeadf2b29d"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "d03f0228f8501bc640a3a2aa6634f37779915234b775d5100c7f1344bc6ea2fe",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}
