@@ -13,11 +13,21 @@ Every case goes through the same recipe with the same default settings: kinemati
 | [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | ![Driving a screw](cases/screwdriver/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 96.4<br>96.0 | 6 min<br>7 min |
 | [Sharpening a pencil](cases/pencil_sharpener/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Sharpening a pencil](cases/pencil_sharpener/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 98.9<br>98.8 | 6 min<br>11 min |
 | [Playing a recorder](cases/flute/README.md)<br><sub>GigaHands (CVPR 2025)</sub> | ![Playing a recorder](cases/flute/preview.webp) | Sharpa Wave | 10/10 | 97.1 | 9 min |
-| [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave | 10/10 | 94.0 | 10 min |
+| [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>0/10 | 94.0<br>51.5 | 10 min<br>37 min |
 | [Opening a bottle](cases/bottle_cap/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a bottle](cases/bottle_cap/preview.webp) | Sharpa Wave | 10/10 | 93.4 | 10 min |
+| [Stirring in a pot](cases/stir_fry/README.md)<br><sub>TACO (CVPR 2024)</sub> | ![Stirring in a pot](cases/stir_fry/preview.webp) | Sharpa Wave | 10/10 | 93.8 | 10 min |
 <!-- /cases -->
 
 "Successful runs" counts the runs in which the objects follow the demonstration in every frame (SR-Obj-Max). AUC10 is the tracking accuracy, 100 is perfect. "Pipeline time" is the time from the demonstration to the trained controller on one RTX 5090.
+
+## What did not work
+
+The same recipe does not solve everything. These are the attempts that failed, with the default settings unless noted:
+
+- **Opening the book with the Wuji hand**: 0 of 10 runs after the full 20,000 iterations. The same demonstration works with the Sharpa hand.
+- **Playing the recorder with the Wuji hand**: the hands never learned to hold it in the air; stopped after 18,000 iterations.
+- **Playing a ukulele** (GigaHands): the kinematic retargeting found no first frame without a collision, because the convex collision shapes fill the space where the palm lies around the neck.
+- **Good scores are not always success.** Our first light bulb passed every threshold of the benchmark in 10 of 10 runs, but stayed 2 cm above the socket, because the socket had no hole. Our first piano player also passed 10 of 10 and hit 10% of the notes. We changed the scene or the settings of these cases, as their pages say, and check what the robot actually did.
 
 ## Run a case
 
@@ -50,4 +60,4 @@ The tools use h2r-bench as it is; nothing in its checkout is changed. MANO model
 
 ## Licenses
 
-The code is under the [MIT license](LICENSE). Each demonstration keeps the license of its source, named in its case. The robot models keep the licenses of their makers: [Sharpa Wave](licenses/sharpa-NOTICE.txt) (Apache-2.0) and [Wuji Hand](licenses/wuji-hand-MIT.txt) (MIT). The texts are in `licenses/`.
+The code is under the [MIT license](LICENSE). Each demonstration keeps the license of its source, and some of them do not allow commercial use: see [licenses](licenses/README.md).

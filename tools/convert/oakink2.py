@@ -48,7 +48,7 @@ CASES = {
         sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1024, 3200),
         bodies={"pen": (["O02@0029@00001"], .012, 1.), "cap": (["O02@0029@00002"], .004, 1.2)},
         note="To slide over the pen without touching it, the cap is 20% larger.",
-        extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=64)})),
+        extra=dict(collision_overrides={"cap": dict(threshold=.02, max_convex_hull=20)})),
     "open_book": dict(
         sequence="scene_02__A002/seq__4ad1acc8304e637ce76c__2023-04-17-15-42-47", window=(894, 1735),
         bodies={"back": (["O02@0060@00001"], .3, 1.), "cover": (["O02@0060@00002"], .3, 1.)},
@@ -60,8 +60,9 @@ CASES = {
     "cut_pear": dict(
         sequence="scene_01__A001/seq__e3cf9b2340d538131f4e__2023-04-27-19-23-39", window=(1204, 3285),
         bodies={"knife": (["O02@0020@00002"], .1, 1.), "half_1": (["O02@0092@00001"], .09, 1.), "half_2": (["O02@0092@00002"], .09, 1.)},
-        supports={"board": ((.085, -.07), (.24, .22), .0245)},
-        note="The pear consists of two halves from the start, which the knife separates. It lies 25 mm above the table all the time, on a board that the source does not list; a box takes its place."),
+        shrink={"half_1": .94, "half_2": .94},
+        supports={"board": ((.085, -.07), (.24, .22), .0275)},
+        note="The pear consists of two halves from the start, which the knife separates. It lies 25 mm above the table all the time, on a board that the source does not list; a box takes its place. Each half is 6% smaller, so that their collision shapes do not overlap at the cut."),
     "cut_paper": dict(
         sequence="scene_02__A002/seq__e1fa69abb1738c8fea90__2023-04-17-14-54-52", window=(805, 3863),
         bodies={"blade_1": (["O02@0035@00001"], .045, 1.), "blade_2": (["O02@0035@00002"], .045, 1.),
@@ -107,6 +108,8 @@ def main():
         mesh = trimesh.util.concatenate(meshes)
         mesh.visual = trimesh.visual.ColorVisuals(mesh)
         mesh.apply_scale(scale)
+        center = mesh.bounds.mean(0)
+        mesh.vertices = center + (mesh.vertices - center) * spec.get("shrink", {}).get(name, 1.)  # about its own center
         parts[name] = (position, quat, mesh)
         solid = meshes[0].copy()
         solid.apply_scale(scale)
@@ -119,8 +122,9 @@ def main():
         solid, tool_mesh = (closed(m) for m in (pieces[name][index], parts[tool][2]))
         count, before = len(offset), solid.volume
         center = parts[tool][2].center_mass
+        widen = np.where(np.arange(3) == np.argmax(tool_mesh.extents), 1., clearance)  # not deeper, only wider
         for frame in np.linspace(count // 5, count - 1, 25).astype(int):
-            cutter = trimesh.Trimesh((tool_mesh.vertices - center) * clearance + center, tool_mesh.faces)
+            cutter = trimesh.Trimesh((tool_mesh.vertices - center) * widen + center, tool_mesh.faces)
             cutter.apply_transform(np.block([[relative[frame].as_matrix(), offset[frame][:, None]], [np.zeros(3), 1]]))
             solid = trimesh.boolean.difference([solid, cutter], engine="manifold")
         print(f"carved {name}: volume {1e6 * before:.0f} to {1e6 * solid.volume:.0f} cm3")
