@@ -2,6 +2,9 @@ title: Pen spinning
 motion: The fingers of the right hand keep turning a pen about changing axes, about four and a half turns in 12 seconds, without dropping it.
 order: 1
 share: true
+results:  # of the training in the video
+  preview.webp: {pipeline_minutes: 6.4, auc10: 97.3}
+  preview-wuji.webp: {pipeline_minutes: 9.1, auc10: 95.6}
 source:
   name: TopoRetarget (CoRL 2026)
   url: https://github.com/wuji-technology/toporetarget

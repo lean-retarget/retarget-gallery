@@ -5,13 +5,15 @@ Human demonstrations from other papers and datasets, retargeted to robot hands w
 Every case goes through the same recipe with the same default settings: kinematic retargeting, action retargeting, and reinforcement learning in simulation. What differs from the defaults is written in the case.
 
 <!-- cases -->
-| Case | Robot | Human and robot |
-| --- | --- | --- |
-| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) |
-| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) |
+| Case | Robot | Human and robot | Pipeline time | AUC10 |
+| --- | --- | --- | ---: | ---: |
+| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) | 6 min | 97.3 |
+| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) | 9 min | 95.6 |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) | 6 min | 96.4 |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 7 min | 96.0 |
 <!-- /cases -->
+
+Pipeline time is the time of `leanretarget run`, from the prepared task to the trained controller, on one RTX 5090, for the fastest of our trainings. AUC10 is the tracking accuracy of that controller in the simulation of [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench); 100 is perfect.
 
 ## Run a case
 
@@ -28,7 +30,7 @@ This trains the controller, evaluates it 10 times and writes a video to `runs/<c
 
 | File | Content |
 | --- | --- |
-| `case.yaml` | Title, source, license and camera |
+| `case.yaml` | Title, results, source, license and camera |
 | `train.sh` | Starts the case, with its settings if they are not the defaults |
 | `demo/` | The human demonstration: hands, objects and scene |
 | `build.yaml` | How `demo/` was built from the source: time window, masses, table |
@@ -38,7 +40,7 @@ This trains the controller, evaluates it 10 times and writes a video to `runs/<c
 
 1. Write a converter in `tools/convert/` that turns the source into a clip (`tools/clip_reader.py` describes the format) and a `build.yaml`. If the source has only hand landmarks, `tools/fit_mano.py` fits a MANO hand to them.
 2. Build and look at the demonstration: `tools/build_demo.py <case>`, then `tools/preview_demo.py cases/<case>/demo sheet.jpg`.
-3. Add `case.yaml` and `train.sh`, run it, add its video as `preview.webp`, and run `tools/update_readme.py`.
+3. Add `case.yaml` and `train.sh`, run it, add its video as `preview.webp` and its `results` to `case.yaml`, and run `tools/update_readme.py`.
 
 The tools use h2r-bench as it is; nothing in its checkout is changed. MANO models are needed only to build demonstrations and have [their own license](https://mano.is.tue.mpg.de/).
 

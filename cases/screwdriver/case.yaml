@@ -3,6 +3,9 @@ motion: The right hand picks up a screwdriver, stands it on its tip and turns it
 order: 3
 share: true
 camera: --azimuth 90 --elevation -20 --zoom 1.2 --colors screwdriver=C8102E
+results:  # of the training in the video
+  preview.webp: {pipeline_minutes: 5.7, auc10: 96.4}
+  preview-wuji.webp: {pipeline_minutes: 7.1, auc10: 96.0}
 source:
   name: REGRIND
   url: https://github.com/yunhaif/regrind

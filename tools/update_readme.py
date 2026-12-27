@@ -32,10 +32,12 @@ def main():
         videos = {video: robot for video, robot in VIDEOS.items() if (path.parent / video).exists()}
         case_readme(path.parent, info, videos)
         for position, (video, robot) in enumerate(videos.items()):
+            result = info["results"][video]
             rows.append(((info.get("order", 99), name, position),
                          f"| [{info['title']}](cases/{name}/README.md)<br><sub>{info['source']['name']}</sub> | {robot} | "
-                         f"![{info['title']} with the {robot}](cases/{name}/{video}) |"))
-    table = ["| Case | Robot | Human and robot |", "| --- | --- | --- |", *(row for _, row in sorted(rows))]
+                         f"![{info['title']} with the {robot}](cases/{name}/{video}) | "
+                         f"{result['pipeline_minutes']:.0f} min | {result['auc10']:.1f} |"))
+    table = ["| Case | Robot | Human and robot | Pipeline time | AUC10 |", "| --- | --- | --- | ---: | ---: |", *(row for _, row in sorted(rows))]
     readme = GALLERY / "README.md"
     head, rest = readme.read_text().split(START)
     readme.write_text(head + START + "\n" + "\n".join(table) + "\n" + END + rest.split(END)[1])
