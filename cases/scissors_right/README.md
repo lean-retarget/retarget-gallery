@@ -6,6 +6,10 @@ The right hand picks up scissors from the table, puts its fingers through the ha
 
 ![The human demonstration and the Sharpa Wave, side by side](preview.webp)
 
+## Wuji Hand 2.2
+
+![The human demonstration and the Wuji Hand 2.2, side by side](preview-wuji.webp)
+
 ## About
 
 Settings: the defaults of LeanRetarget, except for two fingertip weights of the kinematic retargeting (default 1): 0.1 for the little finger and 4 for the index finger.
