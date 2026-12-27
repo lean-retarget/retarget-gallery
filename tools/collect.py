@@ -18,7 +18,7 @@ def main():
     validation = next(out.glob("train/*/*-rl_train/training_logs/validation.jsonl")).read_text().splitlines()
     result = {
         "robot": group["robot_name"], "task_id": json.loads((out / "task/task.json").read_text())["task_id"],
-        "seeds": group["n_expected"], "successful": group["n_success"],
+        "training_seed": group["training_seed"], "seeds": group["n_expected"], "successful": group["n_success"],
         **{name: None if value(key) is None else round(value(key), 2) for name, key in METRICS.items()},
         "motion_s": round(group["sequences"][0]["resources"]["human_s"], 2),
         "iterations": json.loads(validation[-1])["iteration"], "controller_iteration": group["iteration"],

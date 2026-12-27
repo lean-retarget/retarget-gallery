@@ -4,6 +4,7 @@
 """
 
 import argparse
+from fnmatch import fnmatch
 import subprocess
 import tempfile
 
@@ -53,7 +54,7 @@ def main():
     parser.add_argument("--azimuth", type=float, default=90.)
     parser.add_argument("--elevation", type=float, default=-30.)
     parser.add_argument("--zoom", type=float, default=1.)
-    parser.add_argument("--colors", nargs="*", default=[], metavar="PART=RRGGBB", help="for objects without a texture")
+    parser.add_argument("--colors", nargs="*", default=[], metavar="PART=RRGGBB", help="for objects without a texture; PART may hold *")
     parser.add_argument("--ink", metavar="PART", help="show what this pen writes")
     parser.add_argument("--size", type=int, nargs=2, default=(640, 560))
     args = parser.parse_args()
@@ -87,16 +88,21 @@ def main():
         bodies = set(recording.task["semantics"]["body_names"])
         for geom in range(model.ngeom):
             name = model.body(model.geom_bodyid[geom]).name
+            if name in bodies:  # black gloves would be a silhouette
+                material = model.geom_matid[geom]
+                color = model.geom_rgba[geom] if material < 0 else model.mat_rgba[material]
+                if color[:3].max() < .25:
+                    color[:3] = [.38, .41, .46]
             if name in bodies and (not robot_visible or name.split("_")[0] in {"left", "right"} - set(sides)):
                 model.geom_group[geom] = HIDDEN
             elif model.geom(geom).name == "table" and low - table["pos_m"][2] > .2:
                 model.geom_group[geom] = HIDDEN  # only a nominal floor
         scene.option.geomgroup[HIDDEN] = 0
-        colors = dict(item.split("=") for item in args.colors)
         for geom, part in scene.object_geoms.items():
-            if part in colors:
-                model.geom_matid[geom] = -1
-                model.geom_rgba[geom] = [*(int(colors[part][i:i + 2], 16) / 255 for i in (0, 2, 4)), 1]
+            for pattern, color in (item.split("=") for item in args.colors):
+                if fnmatch(part, pattern):
+                    model.geom_matid[geom] = -1
+                    model.geom_rgba[geom] = [*(int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)), 1]
 
     arrays, _, _ = recording.load_seed(args.seed)
     fps = recording.frame_hz

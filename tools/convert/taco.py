@@ -47,7 +47,8 @@ def main():
     build_yaml(GALLERY / "cases" / args.case / "build.yaml", dataset="taco", profile=args.case, sequence=sequence,
                hands=["left", "right"], bodies=bodies, window=(0, len(arrays["time_s"])), points=np.concatenate(points),
                height=min(min(pair) for pair in lowest), margin=.05,
-               extra=dict(triplet=triplet, subject="v1", collision_check=dict(enabled=True)),
+               extra=dict(triplet=triplet, subject="v1", collision_check=dict(enabled=True, max_penetration_m=.015),
+                          collision_overrides={names[1]: dict(max_convex_hull=64)} if args.case == "stir_fry" else {}),
                evidence=dict(source=f"TACO v1 {triplet}/{sequence}", table="Lowest object point at the start and the end"))
 
 

@@ -1,6 +1,7 @@
 {
  "robot": "vw_free_wuji_hand2_2",
  "task_id": "0ee1f1215ce1a4666db6554df569d5546f6732e073f518d26f7b3ffd1eda2330",
+ "training_seed": 42,
  "seeds": 10,
  "successful": 10,
  "sr_mean": 100.0,
