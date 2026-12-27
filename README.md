@@ -13,7 +13,7 @@ Every case goes through the same recipe with the same default settings: kinemati
 | [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 7 min | 96.0 |
 <!-- /cases -->
 
-Pipeline time is the time of `leanretarget run`, from the prepared task to the trained controller, on one RTX 5090, for the fastest of our trainings. AUC10 is the tracking accuracy of that controller in the simulation of [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench); 100 is perfect.
+Pipeline time is the time of `leanretarget run`, from the prepared task to the trained controller, on one RTX 5090. AUC10 is the tracking accuracy of that controller in the simulation of [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench); 100 is perfect.
 
 ## Run a case
 
