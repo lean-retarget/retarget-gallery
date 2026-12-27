@@ -16,7 +16,7 @@ ORDER = [0, 13, 14, 15, 16, 1, 2, 3, 17, 4, 5, 6, 18, 10, 11, 12, 19, 7, 8, 9, 2
 PALM, TIPS = [0, 1, 5, 9, 13, 17], [4, 8, 12, 16, 20]
 
 
-def fit(model_dir, side, landmarks, capsules=(), *, iterations=500, penetration=0.003, offsets=0.002, threads=16):
+def fit(model_dir, side, landmarks, capsules=(), *, hz=50., iterations=500, penetration=0.003, offsets=0.002, threads=16):
     """`landmarks` (T,21,3) in metres; `capsules` are (centre (T,3), unit axis (T,3), half length, radius) of objects.
 
     Returns mano_quat (T,16,4), mano_trans (T,3), mano_shape (10,) in the h2r convention and a report in mm.
@@ -39,6 +39,7 @@ def fit(model_dir, side, landmarks, capsules=(), *, iterations=500, penetration=
     turn, pose = torch.zeros(count, 3, requires_grad=True), torch.zeros(count, 45, requires_grad=True)
     trans, shape = target[:, 0].clone().requires_grad_(True), torch.zeros(1, 10, requires_grad=True)
     offset = torch.zeros(6, 3, requires_grad=True)
+    rate = (hz / 50) ** 4  # the weights of the accelerations were chosen at 50 Hz
     solids = [(tensor(c), tensor(a), float(h), float(r)) for c, a, h, r in capsules]
 
     def surface():
@@ -59,8 +60,8 @@ def fit(model_dir, side, landmarks, capsules=(), *, iterations=500, penetration=
         error = (joints - goal) * 1000
         jerk = (joints[2:] - 2 * joints[1:-1] + joints[:-2]) * 1000
         bend = pose[2:] - 2 * pose[1:-1] + pose[:-2]
-        loss = ((torch.sqrt((error ** 2).sum(-1) + 4) - 2).mean() + .02 * (jerk ** 2).sum(-1).mean()
-                + 2 * (bend ** 2).sum(-1).mean() + .01 * (pose ** 2).sum(-1).mean() + .03 * (shape ** 2).sum()
+        loss = ((torch.sqrt((error ** 2).sum(-1) + 4) - 2).mean() + rate * .02 * (jerk ** 2).sum(-1).mean()
+                + rate * 2 * (bend ** 2).sum(-1).mean() + .01 * (pose ** 2).sum(-1).mean() + .03 * (shape ** 2).sum()
                 + offsets * ((offset * 1000) ** 2).sum(-1).mean())
         if step > iterations // 3:
             for centre, axis, half, radius in solids:

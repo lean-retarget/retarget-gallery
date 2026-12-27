@@ -1,0 +1,124 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "screwdriver",
+  "object": "screwdriver",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    271
+  ],
+  "source_frame_count": 271,
+  "stop_exclusive": true,
+  "source_hz": 30.0,
+  "reference_hz": 30.0,
+  "speed": 1.0,
+  "duration_s": 9.0,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "Fitted to 21 joint positions (tools/fit_mano.py); the source has no MANO parameters"
+  },
+  "object_geometry": {
+    "part_order": [
+      "screwdriver"
+    ],
+    "source_ids": {
+      "screwdriver": "screwdriver"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:screwdriver/clip.json",
+      "sha256": "cb299ac4ba349fcfe301af96af4b8400c56b046199dd86ef65b29db62e83f4dd"
+    },
+    "clip.npz": {
+      "path": "clip:screwdriver/clip.npz",
+      "sha256": "29d34b7d1189ba55514a809f344a00b401676872bf252a63ffb577ca301f2689"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "e200731064d33ffeb837ad27e100d7eb25aba38fbdbbed662803a45d3fcf1c87",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

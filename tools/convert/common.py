@@ -66,3 +66,40 @@ def build_yaml(path, *, dataset="clip", profile, sequence, hands, bodies, window
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("# @package _global_\n" + yaml.safe_dump(content, sort_keys=False, width=110))
+
+
+def fit_hinge(parent, child, *, parts, limits_margin=.2, friction=.01, damping=.001):
+    """The hinge that best explains how `child` moves relative to `parent`; both are (pos (T,3), quat wxyz (T,4)).
+
+    Returns the joint entry of build.yaml, the largest deviation from an exact hinge (m, deg), and the child poses
+    projected onto the hinge.
+    """
+    turn = [Rotation.from_quat(quat, scalar_first=True) for _, quat in (parent, child)]
+    relative, position = turn[0].inv() * turn[1], turn[0].inv().apply(child[0] - parent[0])
+    rest = relative[0]
+    change = (rest.inv() * relative)
+    vectors = change.as_rotvec()
+    axis = np.linalg.svd(vectors[np.linalg.norm(vectors, axis=1) > .3], full_matrices=False)[2][0]
+    angle = np.unwrap(vectors @ axis)
+    if angle[np.argmax(np.abs(angle))] < 0:
+        axis, angle = -axis, -angle
+    # position(t) = pivot_in_parent - relative(t) * pivot_in_child, solved for both pivots
+    count = len(position)
+    system = np.zeros((3 * count, 6))
+    system[:, :3], system[:, 3:] = np.tile(np.eye(3), (count, 1)), -relative.as_matrix().reshape(-1, 3)
+    pivots = np.linalg.lstsq(system, position.ravel(), rcond=None)[0]
+    pivot = pivots[3:]
+    exact = rest * Rotation.from_rotvec(angle[:, None] * axis)
+    place = pivots[:3] - exact.apply(np.tile(pivot, (count, 1)))
+    rest_position = pivots[:3] - rest.apply(pivot)
+    deviation = (float(np.linalg.norm(place - position, axis=1).max()),
+                 float(np.degrees((exact.inv() * relative).magnitude().max())))
+    number = lambda x: [float(f"{v:.9g}") + 0. for v in x]  # noqa: E731
+    unit = lambda x: number(np.asarray(x) / np.linalg.norm(x))  # noqa: E731
+    joint = dict(type="hinge", parent=parts[0], child=parts[1], axis=unit(axis), origin_m=number(pivot),
+                 rest_pos_m=number(rest_position), rest_quat_wxyz=unit(rest.as_quat(scalar_first=True)),
+                 limits_rad=[round(float(angle.min() - limits_margin), 3), round(float(angle.max() + limits_margin), 3)],
+                 friction=friction, damping=damping, armature=0., provenance="benchmark_nominal",
+                 basis="Axis and pivot fitted to the recorded motion; nominal friction and damping")
+    projected = (turn[0].apply(place) + parent[0], (turn[0] * exact).as_quat(scalar_first=True))
+    return joint, deviation, projected

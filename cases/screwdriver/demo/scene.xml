@@ -1,0 +1,53 @@
+<mujoco model="h2r_human_demo">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" fusestatic="false" meshdir="." />
+  <option timestep="0.0033333333333333335" gravity="0 0 -9.8100000000000005" integrator="implicitfast" solver="Newton" iterations="20" ls_iterations="50" tolerance="1e-08" cone="elliptic" impratio="10.0">
+    <flag nativeccd="enable" multiccd="enable" />
+  </option>
+  <default>
+    <geom friction="1 0.0050000000000000001 0.0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" margin="0.0" gap="0.0" contype="1" conaffinity="1" density="0" />
+  </default>
+  <asset>
+    <mesh name="screwdriver_visual" file="meshes/screwdriver_visual.obj" />
+    <mesh name="screwdriver_collision_0" file="meshes/screwdriver_collision_000.obj" />
+    <mesh name="screwdriver_collision_1" file="meshes/screwdriver_collision_001.obj" />
+    <mesh name="screwdriver_collision_2" file="meshes/screwdriver_collision_002.obj" />
+    <mesh name="screwdriver_collision_3" file="meshes/screwdriver_collision_003.obj" />
+    <mesh name="screwdriver_collision_4" file="meshes/screwdriver_collision_004.obj" />
+    <mesh name="screwdriver_collision_5" file="meshes/screwdriver_collision_005.obj" />
+    <mesh name="screwdriver_collision_6" file="meshes/screwdriver_collision_006.obj" />
+    <mesh name="screwdriver_collision_7" file="meshes/screwdriver_collision_007.obj" />
+    <mesh name="screwdriver_collision_8" file="meshes/screwdriver_collision_008.obj" />
+    <mesh name="screwdriver_collision_9" file="meshes/screwdriver_collision_009.obj" />
+    <mesh name="screwdriver_collision_10" file="meshes/screwdriver_collision_010.obj" />
+    <mesh name="screwdriver_collision_11" file="meshes/screwdriver_collision_011.obj" />
+    <mesh name="screwdriver_collision_12" file="meshes/screwdriver_collision_012.obj" />
+    <mesh name="screwdriver_collision_13" file="meshes/screwdriver_collision_013.obj" />
+  </asset>
+  <worldbody>
+    <geom name="table" type="box" group="3" pos="-0.035020000000000003 -0.071599999999999997 0.73999999999999999" size="0.21371499999999999 0.24729499999999999 0.01" rgba="0.55 0.48 0.40 1" />
+    <geom name="floor" type="plane" group="3" size="0 0 1" pos="0 0 0" rgba="0.62 0.62 0.60 1" />
+    <body name="object_screwdriver" pos="-0.11607102892920997 -0.071663395799470772 0.77138618449769081" quat="0.34372300083617868 0.0035609055094569511 0.043515272974219803 -0.93805556320833383">
+      <freejoint name="object_screwdriver_free" />
+      <inertial pos="4.3875200000000003e-05 0.053439300000000002 -0.000277075" mass="0.1233" quat="0.0050878762823591975 -0.7070866363220597 0.70709089461277497 -0.0050068957844272973" diaginertia="1.2426697975366663e-05 0.00016619096371283399 0.00016636903831179932" />
+      <geom name="screwdriver_visual" type="mesh" mesh="screwdriver_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_0" type="mesh" mesh="screwdriver_collision_0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_1" type="mesh" mesh="screwdriver_collision_1" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_2" type="mesh" mesh="screwdriver_collision_2" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_3" type="mesh" mesh="screwdriver_collision_3" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_4" type="mesh" mesh="screwdriver_collision_4" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_5" type="mesh" mesh="screwdriver_collision_5" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_6" type="mesh" mesh="screwdriver_collision_6" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_7" type="mesh" mesh="screwdriver_collision_7" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_8" type="mesh" mesh="screwdriver_collision_8" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_9" type="mesh" mesh="screwdriver_collision_9" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_10" type="mesh" mesh="screwdriver_collision_10" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_11" type="mesh" mesh="screwdriver_collision_11" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_12" type="mesh" mesh="screwdriver_collision_12" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="screwdriver_collision_13" type="mesh" mesh="screwdriver_collision_13" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+    </body>
+  </worldbody>
+  <contact />
+  <keyframe>
+    <key name="reference_initial" qpos="-0.11607102892920997 -0.071663395799470772 0.77138618449769081 0.34372300083617868 0.0035609055094569511 0.043515272974219803 -0.93805556320833383" />
+  </keyframe>
+</mujoco>

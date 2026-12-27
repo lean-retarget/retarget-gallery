@@ -1,0 +1,11 @@
+title: Driving a screw
+motion: The right hand picks up a screwdriver, stands it on its tip and turns it with the fingers, regrasping the handle again and again.
+order: 3
+share: true
+camera: --azimuth 90 --elevation -20 --zoom 1.2 --colors screwdriver=C8102E
+source:
+  name: REGRIND
+  url: https://github.com/yunhaif/regrind
+  license: MIT
+  converter: tools/convert/regrind.py
+notes: The source has 21 joint positions and no MANO parameters; the hand was fitted to them (mean fingertip error 0.8 mm). The mass (123 g) is the one of the source. There is no screw in the simulation, the tip stands on the table.

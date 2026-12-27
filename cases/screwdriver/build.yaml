@@ -1,0 +1,58 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: screwdriver
+sequence: screwdriver
+start: 0
+end: 271
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    screwdriver:
+      source_id: screwdriver
+      mass_kg: 0.1233
+      com_m:
+      - 4.38752e-05
+      - 0.0534393
+      - -0.000277075
+      inertia_kg_m2:
+      - - 0.000166191
+        - -7.99975e-10
+        - -2.54199e-09
+      - - -7.99975e-10
+        - 1.24267e-05
+        - -1.76362e-08
+      - - -2.54199e-09
+        - -1.76362e-08
+        - 0.000166369
+      provenance: benchmark_nominal
+      basis: Mass from the URDF of the source; inertia of the uniform solid mesh
+  roots:
+  - screwdriver
+  joints: {}
+  scoring_parts:
+  - screwdriver
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: 0.0122
+    center_xy_m:
+    - -0.03502
+    - -0.0716
+    size_xy_m:
+    - 0.42743
+    - 0.49459
+evidence:
+  source: REGRIND 1f38e160, data/zed_mocap_demo/screwdriver
+  mano_fit:
+    mean: 0.78
+    p95: 2.51
+    max: 4.94
+  table: Lowest point of the screwdriver

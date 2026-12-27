@@ -1,0 +1,109 @@
+"""Household and lab skills from OakInk2 (Zhan et al., CVPR 2024), license CC BY-SA 4.0.
+
+    H2R_OAKINK2_ROOT=... H2R_MANO_ROOT=... H2R_CLIP_ROOT=... python tools/convert/oakink2.py pencil_sharpener
+
+Download the dataset as described in docs/datasets/oakink2.md of h2r-bench. CASES lists the time windows (frames at
+120 Hz) and how the recorded objects become bodies: some are joined, some turn on a passive hinge.
+"""
+
+import argparse
+import os
+from pathlib import Path
+
+import numpy as np
+from scipy.spatial.transform import Rotation
+import trimesh
+
+from common import GALLERY, body, build_yaml, fit_hinge, write_clip
+from h2r_bench.preprocess.oakink2 import dataset
+from h2r_bench.preprocess.oakink2.assets import load_mesh, mesh_path
+from h2r_io import mano
+
+# bodies: name -> (recorded objects, mass in kg, uniform scale); the first object carries the others
+CASES = {
+    "pencil_sharpener": dict(
+        sequence="scene_02__A005/seq__59d85ed79373889d9390__2023-04-20-09-49-59", window=(1801, 2541),
+        bodies={"sharpener": (["O02@0044@00001", "O02@0029@00007"], .35, 1.), "crank": (["O02@0044@00002"], .03, 1.)},
+        hinges=[("sharpener", "crank")], note="The pencil is fixed in the sharpener."),
+    "light_bulb": dict(
+        sequence="scene_02__A008/seq__d447873bf1bc844be9a1__2023-04-23-09-35-30", window=(1545, 3711),
+        bodies={"bulb": (["O02@0028@00001"], .06, 1.), "lamp": (["O02@0045@00001", "O02@0045@00002"], 1.5, 1.)},
+        note="The lamp is one rigid body. The thread is not modeled.", penetration=.03,
+        extra=dict(collision_overrides={"lamp": dict(threshold=.01, max_convex_hull=80), "bulb": dict(threshold=.03)})),
+    "bottle_cap": dict(
+        sequence="scene_01__A007/seq__c8881ca3dc9cacb8a200__2023-04-21-10-19-58", window=(691, 1876),
+        bodies={"cap": (["O02@0015@00013"], .012, 1.), "bottle": (["O02@0015@00014"], .2, 1.)},
+        note="The thread is not modeled: the cap lies loosely on the bottle.",
+        extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
+    "lab_bottle": dict(
+        sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(5688, 7473),
+        bodies={"cap": (["O02@0015@00022"], .012, 1.), "bottle": (["O02@0015@00023"], .2, 1.)},
+        note="The other objects on the table are left out. The thread is not modeled: the cap lies loosely on the bottle.",
+        extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
+    "handwriting": dict(
+        sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1592, 2769),
+        bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the paper, which is not an object here."),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("case", choices=CASES)
+    case = parser.parse_args().case
+    spec, root = CASES[case], os.environ["H2R_OAKINK2_ROOT"]
+    reference, arrays = dataset.read_sequence(root, spec["sequence"], *spec["window"])
+    order = reference["object_geometry"]["part_order"]
+    pose = lambda uid: (arrays["part_pos_m"][:, order.index(uid)], arrays["part_quat_wxyz"][:, order.index(uid)])  # noqa: E731
+
+    parts, bodies = {}, {}
+    for name, (objects, mass, scale) in spec["bodies"].items():
+        position, quat = pose(objects[0])
+        turn = Rotation.from_quat(quat, scalar_first=True)
+        meshes = []
+        for uid in objects:
+            mesh = load_mesh(mesh_path(root, uid)).process()
+            if uid != objects[0]:  # joined at the median relative pose
+                other = pose(uid)
+                relative = turn.inv() * Rotation.from_quat(other[1], scalar_first=True)
+                offset = turn.inv().apply(other[0] - position)
+                mean = relative.mean()
+                moved = np.degrees((mean.inv() * relative).magnitude())
+                print(f"{uid} joined to {objects[0]}: moves {1000 * np.linalg.norm(offset - np.median(offset, 0), axis=1).max():.1f} mm,"
+                      f" {moved.max():.1f} deg in the recording")
+                mesh.apply_transform(np.block([[mean.as_matrix(), np.median(offset, 0)[:, None]], [np.zeros(3), 1]]))
+            meshes.append(mesh)
+        mesh = trimesh.util.concatenate(meshes)
+        mesh.visual = trimesh.visual.ColorVisuals(mesh)
+        mesh.apply_scale(scale)
+        parts[name] = (position, quat, mesh)
+        solid = meshes[0].copy()
+        solid.apply_scale(scale)
+        bodies[name] = body(solid, mass, "Nominal mass for its kind; inertia of the uniform solid mesh")
+    joints = {}
+    for parent, child in spec.get("hinges", []):
+        joints[f"{child}_hinge"], deviation, projected = fit_hinge(parts[parent][:2], parts[child][:2], parts=(parent, child))
+        parts[child] = (*projected, parts[child][2])
+        print(f"hinge {parent}-{child}: deviates {1000 * deviation[0]:.1f} mm, {deviation[1]:.1f} deg from the recording; "
+              "limits", joints[f"{child}_hinge"]["limits_rad"])
+
+    hands = {side: {key: arrays[f"{side}_mano_{key}"] for key in ("quat", "trans", "shape")} for side in ("left", "right")}
+    origin = f"OakInk2 {spec['sequence']}, frames {spec['window'][0]}-{spec['window'][1]} at 120 Hz"
+    write_clip(Path(os.environ["H2R_CLIP_ROOT"]) / case, hz=dataset.SOURCE_HZ, parts=parts, source=origin,
+               hands={side: {f"mano_{key}": value for key, value in hand.items()} for side, hand in hands.items()},
+               hand_source="16 wxyz rotations with a flat mean; wrist translation")
+    points = [position[::10] for position, _, _ in parts.values()]
+    start = [Rotation.from_quat(quat[0], scalar_first=True).apply(mesh.vertices) + position[0] for position, quat, mesh in parts.values()]
+    print("lowest points at the start (mm):", {name: round(1000 * float(p[:, 2].min()), 1) for name, p in zip(parts, start)})
+    for hand in hands.values():
+        points.append(mano.decode(os.environ["H2R_MANO_ROOT"], "left", hand["quat"][::30], hand["trans"][::30],
+                                  hand["shape"])["vertices_m"].reshape(-1, 3))
+    children = {child for _, child in spec.get("hinges", [])}
+    build_yaml(GALLERY / "cases" / case / "build.yaml", profile=case, sequence=case, hands=["left", "right"], bodies=bodies,
+               window=(0, len(arrays["time_s"])), points=np.concatenate(points + start), height=spec.get("table", 0.),
+               margin=.05, joints=joints, roots=[name for name in bodies if name not in children], scoring=list(bodies),
+               extra=dict(collision_check=dict(enabled=True, max_penetration_m=spec.get("penetration", .01)), **spec.get("extra", {})),
+               evidence=dict(source=origin, note=spec["note"], table="Table top at the source's height 0"))
+
+
+if __name__ == "__main__":
+    main()

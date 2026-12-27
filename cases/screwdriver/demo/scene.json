@@ -1,0 +1,3099 @@
+{
+  "environment": {
+    "table": {
+      "body": "world",
+      "pos_m": [
+        -0.03502,
+        -0.0716,
+        0.74
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "box",
+      "size_m": [
+        0.42743,
+        0.49459,
+        0.02
+      ],
+      "collision_geoms": [
+        "table"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Authored finite tabletop",
+      "source_id": null,
+      "contact_role": "table"
+    },
+    "floor": {
+      "body": "world",
+      "pos_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "plane",
+      "collision_geoms": [
+        "floor"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Benchmark floor at z=0 below the common table height",
+      "source_id": null,
+      "contact_role": "environment"
+    }
+  },
+  "interaction_objects": {
+    "screwdriver": {
+      "root": {
+        "part": "screwdriver",
+        "body": "object_screwdriver",
+        "joint": "object_screwdriver_free",
+        "motion": "free"
+      },
+      "parts": {
+        "screwdriver": "object_screwdriver"
+      },
+      "joints": {}
+    }
+  },
+  "scoring_parts": [
+    "screwdriver"
+  ],
+  "parts": {
+    "screwdriver": {
+      "source_id": "screwdriver",
+      "mass_kg": 0.1233,
+      "com_m": [
+        4.38752e-05,
+        0.0534393,
+        -0.000277075
+      ],
+      "inertia_kg_m2": [
+        [
+          0.000166191,
+          -7.99975e-10,
+          -2.54199e-09
+        ],
+        [
+          -7.99975e-10,
+          1.24267e-05,
+          -1.76362e-08
+        ],
+        [
+          -2.54199e-09,
+          -1.76362e-08,
+          0.000166369
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Mass from the URDF of the source; inertia of the uniform solid mesh",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    }
+  },
+  "resources": {
+    "screwdriver": {
+      "visual": "meshes/screwdriver_visual.obj",
+      "collision": [
+        "meshes/screwdriver_collision_000.obj",
+        "meshes/screwdriver_collision_001.obj",
+        "meshes/screwdriver_collision_002.obj",
+        "meshes/screwdriver_collision_003.obj",
+        "meshes/screwdriver_collision_004.obj",
+        "meshes/screwdriver_collision_005.obj",
+        "meshes/screwdriver_collision_006.obj",
+        "meshes/screwdriver_collision_007.obj",
+        "meshes/screwdriver_collision_008.obj",
+        "meshes/screwdriver_collision_009.obj",
+        "meshes/screwdriver_collision_010.obj",
+        "meshes/screwdriver_collision_011.obj",
+        "meshes/screwdriver_collision_012.obj",
+        "meshes/screwdriver_collision_013.obj"
+      ]
+    }
+  },
+  "settings": {
+    "timestep_s": 0.0033333333333333335,
+    "nativeccd": true,
+    "multiccd": true,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 20,
+    "ls_iterations": 50,
+    "tolerance": 1e-08,
+    "cone": "elliptic",
+    "impratio": 10.0,
+    "contact": {
+      "condim": 4,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "collision": {
+      "recipe": "coacd_detailed_v1",
+      "seed": 1,
+      "threshold": 0.02,
+      "max_convex_hull": 24,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 3000,
+      "mcts_nodes": 40,
+      "mcts_iterations": 200,
+      "mcts_max_depth": 5,
+      "pca": false,
+      "merge": true,
+      "decimate": true,
+      "max_ch_vertex": 64,
+      "extrude": false,
+      "extrude_margin": 0.01,
+      "apx_mode": "ch"
+    }
+  },
+  "compiled": {
+    "mujoco_version": "4.0.1",
+    "parts": {
+      "screwdriver": {
+        "mass_kg": 0.1233,
+        "com_m": [
+          4.38752e-05,
+          0.0534393,
+          -0.000277075
+        ],
+        "inertia_kg_m2": [
+          [
+            0.00016619099999999991,
+            -7.999750000054379e-10,
+            -2.541990000000392e-09
+          ],
+          [
+            -7.999750000054379e-10,
+            1.2426700000000006e-05,
+            -1.7636200000003578e-08
+          ],
+          [
+            -2.541990000000714e-09,
+            -1.763620000000358e-08,
+            0.00016636899999999998
+          ]
+        ]
+      }
+    },
+    "geoms": {
+      "table": {
+        "type": 6,
+        "size": [
+          0.213715,
+          0.247295,
+          0.01
+        ],
+        "pos": [
+          -0.03502,
+          -0.0716,
+          0.74
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "floor": {
+        "type": 0,
+        "size": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_visual": {
+        "type": 7,
+        "size": [
+          0.016575047235046634,
+          0.016530780943188415,
+          0.1532902648822843
+        ],
+        "pos": [
+          4.5731894129844694e-05,
+          0.05270909215935524,
+          -0.00023614628851037698
+        ],
+        "quat": [
+          0.4964386732891121,
+          0.4968842456231664,
+          -0.5036805133135885,
+          0.5029519168097538
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_0": {
+        "type": 7,
+        "size": [
+          0.002477767235505799,
+          0.011602656295359096,
+          0.011536899483267072
+        ],
+        "pos": [
+          5.628398871706452e-05,
+          0.10381160958082129,
+          -0.0002503632397242788
+        ],
+        "quat": [
+          0.7010620623701294,
+          -0.09644711029284528,
+          -0.09785372553634786,
+          0.6997389427637701
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_1": {
+        "type": 7,
+        "size": [
+          0.002142969287805041,
+          0.011272225878056728,
+          0.011347676326747783
+        ],
+        "pos": [
+          4.960611946160189e-05,
+          0.0950903847881561,
+          -0.00023909991701618867
+        ],
+        "quat": [
+          0.5046376928683024,
+          0.495204624814027,
+          0.49528697218120754,
+          0.5047811344403933
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_2": {
+        "type": 7,
+        "size": [
+          0.008909372815663176,
+          0.011387875009222885,
+          0.01649234174232208
+        ],
+        "pos": [
+          -3.805714455854645e-05,
+          0.028899534591192395,
+          0.006965519218143767
+        ],
+        "quat": [
+          -0.012343963087642629,
+          0.7062049177674878,
+          -0.012736814346695546,
+          0.707785288245389
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_3": {
+        "type": 7,
+        "size": [
+          0.00398477986448593,
+          0.0046968472893256005,
+          0.05019838863938022
+        ],
+        "pos": [
+          6.504600683008987e-05,
+          0.15647549266102156,
+          -0.0003339941797052922
+        ],
+        "quat": [
+          0.7030528115996894,
+          0.7023890559065383,
+          0.0782065496837516,
+          -0.0790575349416984
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_4": {
+        "type": 7,
+        "size": [
+          0.007214214581835243,
+          0.01345280277293908,
+          0.01369860455424571
+        ],
+        "pos": [
+          4.1534046593365646e-05,
+          0.007374364640205328,
+          -0.0002835450915773346
+        ],
+        "quat": [
+          0.5034323032341796,
+          0.49581715765482404,
+          0.49771400722505266,
+          0.5029930707747411
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_5": {
+        "type": 7,
+        "size": [
+          0.005058086389226849,
+          0.009937244586439485,
+          0.01007118177780661
+        ],
+        "pos": [
+          3.50279797522376e-05,
+          0.08819985390586935,
+          -0.00023988663329593777
+        ],
+        "quat": [
+          0.5019000322145365,
+          0.49780473717268897,
+          0.498080460830177,
+          0.502197825414127
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_6": {
+        "type": 7,
+        "size": [
+          0.006899402264293758,
+          0.011222536205726183,
+          0.012481758702726942
+        ],
+        "pos": [
+          4.1696763271458815e-05,
+          0.07627026168230594,
+          -0.0002478087856267294
+        ],
+        "quat": [
+          0.5026634980840776,
+          0.4971696060737724,
+          0.4985720383854473,
+          0.5015752316756794
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_7": {
+        "type": 7,
+        "size": [
+          0.004764052423950217,
+          0.008970779349403296,
+          0.016076566833079953
+        ],
+        "pos": [
+          3.7893330772325936e-05,
+          0.022144004546963587,
+          -0.007233068656968197
+        ],
+        "quat": [
+          0.49043077611915986,
+          0.5085536732615263,
+          0.49159725292882195,
+          0.5091001435476186
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_8": {
+        "type": 7,
+        "size": [
+          0.0066695176063256735,
+          0.013513532708830364,
+          0.014130520250029185
+        ],
+        "pos": [
+          7.674827467540984e-05,
+          0.06359220589808876,
+          -0.0003017063987984089
+        ],
+        "quat": [
+          0.5077087173088423,
+          0.49142692927319737,
+          0.4901831874332327,
+          0.510344858219935
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_9": {
+        "type": 7,
+        "size": [
+          0.002778793484701978,
+          0.006840940677956132,
+          0.014377416857096242
+        ],
+        "pos": [
+          5.4214584321389966e-05,
+          0.015120730398057619,
+          0.0075615504978229445
+        ],
+        "quat": [
+          0.5061161931859985,
+          0.49377837023956306,
+          0.5055269617119877,
+          0.4944409075518763
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_10": {
+        "type": 7,
+        "size": [
+          0.0027496801878673445,
+          0.006866381957905019,
+          0.014433953766682162
+        ],
+        "pos": [
+          5.683252842392213e-05,
+          0.015121433390762672,
+          -0.008113848064206763
+        ],
+        "quat": [
+          0.49320219350070293,
+          0.506623565541478,
+          0.49362654989718757,
+          0.5063763308061874
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_11": {
+        "type": 7,
+        "size": [
+          0.009250054291570824,
+          0.016888179408043238,
+          0.01750084236917486
+        ],
+        "pos": [
+          6.921086854188588e-05,
+          0.04190951901267108,
+          -0.007207361958525801
+        ],
+        "quat": [
+          0.5017430457801718,
+          0.4973214953674828,
+          -0.5423032389345331,
+          0.4547883500022897
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_12": {
+        "type": 7,
+        "size": [
+          0.0023709252542847142,
+          0.011667849917960296,
+          0.012899116077087616
+        ],
+        "pos": [
+          1.9001222042989907e-05,
+          0.09935329927614536,
+          -9.837942202500785e-05
+        ],
+        "quat": [
+          0.7061005791881515,
+          0.0009570867097558765,
+          -0.00019139563838550306,
+          0.7081108807403668
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "screwdriver_collision_13": {
+        "type": 7,
+        "size": [
+          0.00850063009318626,
+          0.010760000114929027,
+          0.01650172587021708
+        ],
+        "pos": [
+          7.993881312124981e-05,
+          0.048089946515911676,
+          0.006559063144286721
+        ],
+        "quat": [
+          0.06830803521387968,
+          0.7034529086026649,
+          0.061950869747407655,
+          0.7047340685969525
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      }
+    },
+    "options": {
+      "timestep": 0.0033333333333333335,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "integrator": 3,
+      "solver": 2,
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": 1,
+      "impratio": 10.0,
+      "disableflags": 0,
+      "enableflags": 0
+    },
+    "collision_rules": {
+      "floor": "static_plane",
+      "table": "static_box",
+      "excluded_body_pairs": []
+    },
+    "structure": {
+      "bodies": {
+        "screwdriver": {
+          "source_id": "screwdriver",
+          "mass_kg": 0.1233,
+          "com_m": [
+            4.38752e-05,
+            0.0534393,
+            -0.000277075
+          ],
+          "inertia_kg_m2": [
+            [
+              0.000166191,
+              -7.99975e-10,
+              -2.54199e-09
+            ],
+            [
+              -7.99975e-10,
+              1.24267e-05,
+              -1.76362e-08
+            ],
+            [
+              -2.54199e-09,
+              -1.76362e-08,
+              0.000166369
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Mass from the URDF of the source; inertia of the uniform solid mesh"
+        }
+      },
+      "roots": [
+        "screwdriver"
+      ],
+      "joints": {},
+      "scoring_parts": [
+        "screwdriver"
+      ],
+      "excluded_source_ids": [],
+      "validation": {
+        "max_fk_position_m": 0.01,
+        "max_fk_rotation_deg": 1.0,
+        "max_table_penetration_m": 0.01
+      },
+      "fixed_bodies": {}
+    },
+    "body_frames": {
+      "screwdriver": {
+        "pos_m": [
+          -0.11607102892920997,
+          -0.07166339579947077,
+          0.7713861844976908
+        ],
+        "quat_wxyz": [
+          0.3437230008361787,
+          0.003560905509456951,
+          0.0435152729742198,
+          -0.9380555632083338
+        ],
+        "parent": "world"
+      }
+    },
+    "joints": {},
+    "roots": {
+      "screwdriver": {
+        "type": 0,
+        "damping": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "friction": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "armature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "parameter_sources": {
+    "fields": {
+      "task.hand_sides": [
+        {
+          "layer": "common_default",
+          "file": "config.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "dataset_default",
+          "file": "clip/clip_defaults.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            "right"
+          ]
+        }
+      ],
+      "scene.timestep_s": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0033333333333333335
+        }
+      ],
+      "scene.nativeccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.multiccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.integrator": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "implicitfast"
+        }
+      ],
+      "scene.solver": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "Newton"
+        }
+      ],
+      "scene.iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 20
+        }
+      ],
+      "scene.ls_iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 50
+        }
+      ],
+      "scene.tolerance": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 1e-08
+        }
+      ],
+      "scene.cone": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "elliptic"
+        }
+      ],
+      "scene.impratio": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 10.0
+        }
+      ],
+      "scene.contact.condim": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 4
+        }
+      ],
+      "scene.contact.solref": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.02,
+            1.0
+          ]
+        }
+      ],
+      "scene.contact.solimp": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        }
+      ],
+      "scene.contact.margin_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.contact.gap_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.gravity_m_s2": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0,
+            -9.81
+          ]
+        }
+      ],
+      "scene.contact.friction": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            0.005,
+            0.0001
+          ]
+        }
+      ],
+      "scene.table.center_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            -0.03502,
+            -0.0716
+          ]
+        }
+      ],
+      "scene.table.size_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            0.42743,
+            0.49459
+          ]
+        }
+      ],
+      "scene.table.height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": null
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": 0.0122
+        }
+      ],
+      "scene.table.thickness_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.table.top_height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.75
+        }
+      ],
+      "scene.floor": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.recipe": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "coacd_detailed_v1"
+        }
+      ],
+      "scene.collision.seed": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 1
+        }
+      ],
+      "scene.collision.threshold": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.collision.max_convex_hull": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 24
+        }
+      ],
+      "scene.collision.preprocess_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "auto"
+        }
+      ],
+      "scene.collision.preprocess_resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 50
+        }
+      ],
+      "scene.collision.resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 3000
+        }
+      ],
+      "scene.collision.mcts_nodes": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 40
+        }
+      ],
+      "scene.collision.mcts_iterations": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 200
+        }
+      ],
+      "scene.collision.mcts_max_depth": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 5
+        }
+      ],
+      "scene.collision.pca": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.merge": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.decimate": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.max_ch_vertex": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 64
+        }
+      ],
+      "scene.collision.extrude": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.extrude_margin": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "scene.collision.apx_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "ch"
+        }
+      ],
+      "quality.source_audit.window_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.15
+        }
+      ],
+      "quality.source_audit.mad_multiplier": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 8.0
+        }
+      ],
+      "quality.source_audit.translation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "quality.source_audit.translation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "quality.source_audit.translation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 120.0
+        }
+      ],
+      "quality.source_audit.translation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.source_audit.rotation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "quality.source_audit.rotation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1080.0
+        }
+      ],
+      "quality.source_audit.rotation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 50000.0
+        }
+      ],
+      "quality.source_audit.rotation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "quality.source_audit.reviews": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "quality.validity.quaternion_norm_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-05
+        }
+      ],
+      "quality.validity.rotation_matrix_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0001
+        }
+      ],
+      "quality.validity.transform_bottom_row_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.validity.mano_shape_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.output.pose.max_position_residual_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.output.pose.max_orientation_residual_rad": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.08726646259971647
+        }
+      ],
+      "quality.output.velocity.max_linear_residual_m_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.2
+        }
+      ],
+      "quality.output.velocity.max_angular_residual_rad_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1.7453292519943295
+        }
+      ],
+      "quality.admission.require_reliable_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.require_reliable_velocity": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.source_warnings_block": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.truncate_sigma": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "smoothing.max_rotation_window_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 90.0
+        }
+      ],
+      "smoothing.object.translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.object.rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.wrist_translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.global_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.joint_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.source_guard.translation_step_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "smoothing.source_guard.rotation_step_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "smoothing.source_guard.split_on_derivative_warning": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.validation.max_translation_change_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "smoothing.validation.max_rotation_change_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "smoothing.validation.changes_block_admission": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "support.detection": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "endpoints"
+        }
+      ],
+      "support.background_representation": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "fixed_source_mesh"
+        }
+      ],
+      "support.freeze_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "first_detected_endpoint"
+        }
+      ],
+      "support.max_endpoint_translation_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_endpoint_rotation_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.sample_hz": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 10.0
+        }
+      ],
+      "support.max_gap_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "support.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.002
+        }
+      ],
+      "support.min_upward_normal": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.7
+        }
+      ],
+      "support.max_motion_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_motion_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.decisions": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "support.rest_checks_enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.rest_checks": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "collision_check.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "collision_check.sampling": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "output_frames"
+        }
+      ],
+      "collision_check.group_by": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "physical_object_id"
+        }
+      ],
+      "collision_check.exclude_same_object": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.include_fixed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.bodies.screwdriver.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": "screwdriver"
+        }
+      ],
+      "physical.bodies.screwdriver.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": 0.1233
+        }
+      ],
+      "physical.bodies.screwdriver.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            4.38752e-05,
+            0.0534393,
+            -0.000277075
+          ]
+        }
+      ],
+      "physical.bodies.screwdriver.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            [
+              0.000166191,
+              -7.99975e-10,
+              -2.54199e-09
+            ],
+            [
+              -7.99975e-10,
+              1.24267e-05,
+              -1.76362e-08
+            ],
+            [
+              -2.54199e-09,
+              -1.76362e-08,
+              0.000166369
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.screwdriver.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.screwdriver.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": "Mass from the URDF of the source; inertia of the uniform solid mesh"
+        }
+      ],
+      "physical.roots": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            "screwdriver"
+          ]
+        }
+      ],
+      "physical.scoring_parts": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": [
+            "screwdriver"
+          ]
+        }
+      ],
+      "physical.excluded_source_ids": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": []
+        }
+      ],
+      "physical.validation.max_fk_position_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.validation.max_fk_rotation_deg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": 1.0
+        }
+      ],
+      "physical.validation.max_table_penetration_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/screwdriver.yaml",
+          "value": 0.01
+        }
+      ]
+    },
+    "evidence": {
+      "shared": {
+        "source": "benchmark_nominal",
+        "note": "Nominal rigid-body physics; not measured."
+      },
+      "source": "REGRIND 1f38e160, data/zed_mocap_demo/screwdriver",
+      "mano_fit": {
+        "mean": 0.78,
+        "p95": 2.51,
+        "max": 4.94
+      },
+      "table": "Lowest point of the screwdriver"
+    }
+  },
+  "recipe": {
+    "format": "h2r-demo-v2",
+    "revision": 1,
+    "dataset": "clip",
+    "profile": "screwdriver",
+    "task": {
+      "hand_sides": [
+        "right"
+      ]
+    },
+    "sources": {
+      "clip.json": "cb299ac4ba349fcfe301af96af4b8400c56b046199dd86ef65b29db62e83f4dd",
+      "clip.npz": "29d34b7d1189ba55514a809f344a00b401676872bf252a63ffb577ca301f2689",
+      "mesh_screwdriver": "b5d788b7f4fa4793a051a89db3fc588508afcc3d2324c979199ff3e07ba31c2d",
+      "mano_LEFT": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30",
+      "mano_RIGHT": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    },
+    "physical": {
+      "physics_source": "benchmark_nominal",
+      "physical": {
+        "bodies": {
+          "screwdriver": {
+            "source_id": "screwdriver",
+            "mass_kg": 0.1233,
+            "com_m": [
+              4.38752e-05,
+              0.0534393,
+              -0.000277075
+            ],
+            "inertia_kg_m2": [
+              [
+                0.000166191,
+                -7.99975e-10,
+                -2.54199e-09
+              ],
+              [
+                -7.99975e-10,
+                1.24267e-05,
+                -1.76362e-08
+              ],
+              [
+                -2.54199e-09,
+                -1.76362e-08,
+                0.000166369
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass from the URDF of the source; inertia of the uniform solid mesh"
+          }
+        },
+        "roots": [
+          "screwdriver"
+        ],
+        "joints": {},
+        "scoring_parts": [
+          "screwdriver"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        }
+      },
+      "hinge": null
+    },
+    "scene": {
+      "timestep_s": 0.0033333333333333335,
+      "nativeccd": true,
+      "multiccd": true,
+      "integrator": "implicitfast",
+      "solver": "Newton",
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": "elliptic",
+      "impratio": 10.0,
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "gravity_m_s2": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "table": {
+        "center_xy_m": [
+          -0.03502,
+          -0.0716
+        ],
+        "size_xy_m": [
+          0.42743,
+          0.49459
+        ],
+        "height_m": 0.75,
+        "thickness_m": 0.02,
+        "top_height_m": 0.75
+      },
+      "floor": true,
+      "supports": {},
+      "collision": {
+        "recipe": "coacd_detailed_v1",
+        "seed": 1,
+        "threshold": 0.02,
+        "max_convex_hull": 24,
+        "preprocess_mode": "auto",
+        "preprocess_resolution": 50,
+        "resolution": 3000,
+        "mcts_nodes": 40,
+        "mcts_iterations": 200,
+        "mcts_max_depth": 5,
+        "pca": false,
+        "merge": true,
+        "decimate": true,
+        "max_ch_vertex": 64,
+        "extrude": false,
+        "extrude_margin": 0.01,
+        "apx_mode": "ch"
+      }
+    },
+    "object_scales": {
+      "screwdriver": 1.0
+    },
+    "sampling": {
+      "frequency_hz": 30.0
+    },
+    "source_frame_range": [
+      0,
+      271
+    ],
+    "history": {
+      "fields": {
+        "task.hand_sides": [
+          {
+            "layer": "common_default",
+            "file": "config.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "dataset_default",
+            "file": "clip/clip_defaults.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              "right"
+            ]
+          }
+        ],
+        "scene.timestep_s": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0033333333333333335
+          }
+        ],
+        "scene.nativeccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.multiccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.integrator": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "implicitfast"
+          }
+        ],
+        "scene.solver": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "Newton"
+          }
+        ],
+        "scene.iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 20
+          }
+        ],
+        "scene.ls_iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 50
+          }
+        ],
+        "scene.tolerance": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 1e-08
+          }
+        ],
+        "scene.cone": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "elliptic"
+          }
+        ],
+        "scene.impratio": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 10.0
+          }
+        ],
+        "scene.contact.condim": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 4
+          }
+        ],
+        "scene.contact.solref": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.02,
+              1.0
+            ]
+          }
+        ],
+        "scene.contact.solimp": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.9,
+              0.95,
+              0.001,
+              0.5,
+              2.0
+            ]
+          }
+        ],
+        "scene.contact.margin_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.contact.gap_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.gravity_m_s2": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0,
+              -9.81
+            ]
+          }
+        ],
+        "scene.contact.friction": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              0.005,
+              0.0001
+            ]
+          }
+        ],
+        "scene.table.center_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              -0.03502,
+              -0.0716
+            ]
+          }
+        ],
+        "scene.table.size_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              0.42743,
+              0.49459
+            ]
+          }
+        ],
+        "scene.table.height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": null
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": 0.0122
+          }
+        ],
+        "scene.table.thickness_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.table.top_height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.75
+          }
+        ],
+        "scene.floor": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.recipe": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "coacd_detailed_v1"
+          }
+        ],
+        "scene.collision.seed": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 1
+          }
+        ],
+        "scene.collision.threshold": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.collision.max_convex_hull": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 24
+          }
+        ],
+        "scene.collision.preprocess_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "auto"
+          }
+        ],
+        "scene.collision.preprocess_resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 50
+          }
+        ],
+        "scene.collision.resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 3000
+          }
+        ],
+        "scene.collision.mcts_nodes": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 40
+          }
+        ],
+        "scene.collision.mcts_iterations": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 200
+          }
+        ],
+        "scene.collision.mcts_max_depth": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 5
+          }
+        ],
+        "scene.collision.pca": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.merge": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.decimate": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.max_ch_vertex": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 64
+          }
+        ],
+        "scene.collision.extrude": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.extrude_margin": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "scene.collision.apx_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "ch"
+          }
+        ],
+        "quality.source_audit.window_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.15
+          }
+        ],
+        "quality.source_audit.mad_multiplier": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 8.0
+          }
+        ],
+        "quality.source_audit.translation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "quality.source_audit.translation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "quality.source_audit.translation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 120.0
+          }
+        ],
+        "quality.source_audit.translation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.source_audit.rotation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "quality.source_audit.rotation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1080.0
+          }
+        ],
+        "quality.source_audit.rotation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 50000.0
+          }
+        ],
+        "quality.source_audit.rotation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "quality.source_audit.reviews": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "quality.validity.quaternion_norm_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-05
+          }
+        ],
+        "quality.validity.rotation_matrix_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0001
+          }
+        ],
+        "quality.validity.transform_bottom_row_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.validity.mano_shape_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.output.pose.max_position_residual_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.output.pose.max_orientation_residual_rad": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.08726646259971647
+          }
+        ],
+        "quality.output.velocity.max_linear_residual_m_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.2
+          }
+        ],
+        "quality.output.velocity.max_angular_residual_rad_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1.7453292519943295
+          }
+        ],
+        "quality.admission.require_reliable_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.require_reliable_velocity": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.source_warnings_block": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.truncate_sigma": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "smoothing.max_rotation_window_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 90.0
+          }
+        ],
+        "smoothing.object.translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.object.rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.wrist_translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.global_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.joint_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.source_guard.translation_step_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "smoothing.source_guard.rotation_step_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "smoothing.source_guard.split_on_derivative_warning": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.validation.max_translation_change_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "smoothing.validation.max_rotation_change_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "smoothing.validation.changes_block_admission": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "support.detection": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "endpoints"
+          }
+        ],
+        "support.background_representation": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "fixed_source_mesh"
+          }
+        ],
+        "support.freeze_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "first_detected_endpoint"
+          }
+        ],
+        "support.max_endpoint_translation_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_endpoint_rotation_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.sample_hz": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 10.0
+          }
+        ],
+        "support.max_gap_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "support.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.002
+          }
+        ],
+        "support.min_upward_normal": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.7
+          }
+        ],
+        "support.max_motion_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_motion_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.decisions": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "support.rest_checks_enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.rest_checks": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "collision_check.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "collision_check.sampling": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "output_frames"
+          }
+        ],
+        "collision_check.group_by": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "physical_object_id"
+          }
+        ],
+        "collision_check.exclude_same_object": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.include_fixed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.bodies.screwdriver.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": "screwdriver"
+          }
+        ],
+        "physical.bodies.screwdriver.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": 0.1233
+          }
+        ],
+        "physical.bodies.screwdriver.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              4.38752e-05,
+              0.0534393,
+              -0.000277075
+            ]
+          }
+        ],
+        "physical.bodies.screwdriver.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              [
+                0.000166191,
+                -7.99975e-10,
+                -2.54199e-09
+              ],
+              [
+                -7.99975e-10,
+                1.24267e-05,
+                -1.76362e-08
+              ],
+              [
+                -2.54199e-09,
+                -1.76362e-08,
+                0.000166369
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.screwdriver.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.screwdriver.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": "Mass from the URDF of the source; inertia of the uniform solid mesh"
+          }
+        ],
+        "physical.roots": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              "screwdriver"
+            ]
+          }
+        ],
+        "physical.scoring_parts": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": [
+              "screwdriver"
+            ]
+          }
+        ],
+        "physical.excluded_source_ids": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": []
+          }
+        ],
+        "physical.validation.max_fk_position_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.validation.max_fk_rotation_deg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": 1.0
+          }
+        ],
+        "physical.validation.max_table_penetration_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/screwdriver.yaml",
+            "value": 0.01
+          }
+        ]
+      },
+      "evidence": {
+        "shared": {
+          "source": "benchmark_nominal",
+          "note": "Nominal rigid-body physics; not measured."
+        },
+        "source": "REGRIND 1f38e160, data/zed_mocap_demo/screwdriver",
+        "mano_fit": {
+          "mean": 0.78,
+          "p95": 2.51,
+          "max": 4.94
+        },
+        "table": "Lowest point of the screwdriver"
+      }
+    },
+    "processing": {
+      "quality": {
+        "source_audit": {
+          "window_s": 0.15,
+          "mad_multiplier": 8.0,
+          "translation": {
+            "max_step": 0.03,
+            "max_speed": 3.0,
+            "max_acceleration": 120.0,
+            "residual_floor": 0.01
+          },
+          "rotation": {
+            "max_step": 30.0,
+            "max_speed": 1080.0,
+            "max_acceleration": 50000.0,
+            "residual_floor": 5.0
+          },
+          "reviews": []
+        },
+        "validity": {
+          "quaternion_norm_atol": 1e-05,
+          "rotation_matrix_atol": 0.0001,
+          "transform_bottom_row_atol": 1e-06,
+          "mano_shape_atol": 1e-06
+        },
+        "output": {
+          "pose": {
+            "max_position_residual_m": 0.01,
+            "max_orientation_residual_rad": 0.08726646259971647
+          },
+          "velocity": {
+            "max_linear_residual_m_s": 0.2,
+            "max_angular_residual_rad_s": 1.7453292519943295
+          },
+          "overrides": {}
+        },
+        "admission": {
+          "require_reliable_pose": false,
+          "require_reliable_velocity": false,
+          "source_warnings_block": false
+        }
+      },
+      "smoothing": {
+        "enabled": false,
+        "truncate_sigma": 3.0,
+        "max_rotation_window_deg": 90.0,
+        "object": {
+          "translation_sigma_s": 0.0167,
+          "rotation_sigma_s": 0.0167
+        },
+        "hand": {
+          "wrist_translation_sigma_s": 0.0167,
+          "global_rotation_sigma_s": 0.0167,
+          "joint_rotation_sigma_s": 0.0167
+        },
+        "source_guard": {
+          "translation_step_m": 0.03,
+          "rotation_step_deg": 30.0,
+          "split_on_derivative_warning": false
+        },
+        "validation": {
+          "max_translation_change_m": 0.01,
+          "max_rotation_change_deg": 5.0,
+          "changes_block_admission": false
+        }
+      },
+      "support": {
+        "enabled": true,
+        "detection": "endpoints",
+        "background_representation": "fixed_source_mesh",
+        "freeze_pose": "first_detected_endpoint",
+        "max_endpoint_translation_m": 0.005,
+        "max_endpoint_rotation_deg": 2.0,
+        "fixed_objects": {},
+        "sample_hz": 10.0,
+        "max_gap_m": 0.01,
+        "max_penetration_m": 0.002,
+        "min_upward_normal": 0.7,
+        "max_motion_m": 0.005,
+        "max_motion_deg": 2.0,
+        "decisions": [],
+        "replacements": {},
+        "rest_checks_enabled": false,
+        "rest_checks": []
+      },
+      "collision_overrides": {},
+      "collision_check": {
+        "enabled": false,
+        "sampling": "output_frames",
+        "group_by": "physical_object_id",
+        "exclude_same_object": true,
+        "include_fixed": true,
+        "max_penetration_m": 0.01
+      },
+      "appearance": {}
+    },
+    "scene_offset_m": 0.7378
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:screwdriver/clip.json",
+      "sha256": "cb299ac4ba349fcfe301af96af4b8400c56b046199dd86ef65b29db62e83f4dd"
+    },
+    "clip.npz": {
+      "path": "clip:screwdriver/clip.npz",
+      "sha256": "29d34b7d1189ba55514a809f344a00b401676872bf252a63ffb577ca301f2689"
+    },
+    "mesh_screwdriver": {
+      "path": "clip:screwdriver/meshes/screwdriver.obj",
+      "sha256": "b5d788b7f4fa4793a051a89db3fc588508afcc3d2324c979199ff3e07ba31c2d"
+    },
+    "mano_LEFT": {
+      "path": "mano:MANO_LEFT.pkl",
+      "sha256": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30"
+    },
+    "mano_RIGHT": {
+      "path": "mano:MANO_RIGHT.pkl",
+      "sha256": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    }
+  }
+}

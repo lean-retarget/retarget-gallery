@@ -44,21 +44,19 @@ def case_readme(case, info, runs):
 
 
 def main():
-    rows, order = [], {}
+    rows = []
     for path in GALLERY.glob("cases/*/case.yaml"):
         info, runs = yaml.safe_load(path.read_text()), results(path.parent)
         if not runs:
             continue
         case_readme(path.parent, info, runs)
-        order[path.parent] = (info.get("order", 99), path.parent.name)
-        name, main_run = path.parent.name, runs[0]
+        name = path.parent.name
         robots = ", ".join(ROBOTS[r["robot"]] for r in runs)
-        rows.append((order[path.parent], f"| [{info['title']}](cases/{name}/README.md)<br><sub>{info['source']['name']}</sub> | "
+        rows.append(((info.get("order", 99), name), f"| [{info['title']}](cases/{name}/README.md)<br><sub>{info['source']['name']}</sub> | "
                      f"![{info['title']}](cases/{name}/preview.webp) | {robots} | "
                      + "<br>".join(f"{r['successful']}/{r['seeds']}" for r in runs) + " | "
                      + "<br>".join(number(r["auc10"]) for r in runs) + " | "
                      + "<br>".join(f"{r['pipeline_minutes']:.0f} min" for r in runs) + " |"))
-        del main_run
     table = ["| Case | Human and robot | Robot | Successful runs | AUC10 | Pipeline time |", "| --- | --- | --- | ---: | ---: | ---: |"]
     table += [row for _, row in sorted(rows)]
     readme = GALLERY / "README.md"
