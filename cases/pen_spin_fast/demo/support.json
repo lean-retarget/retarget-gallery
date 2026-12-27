@@ -1,0 +1,43 @@
+{
+  "format": "h2r-support-v2",
+  "scope": "final output endpoints",
+  "parameters": {
+    "enabled": true,
+    "detection": "endpoints",
+    "background_representation": "fixed_source_mesh",
+    "freeze_pose": "first_detected_endpoint",
+    "max_endpoint_translation_m": 0.005,
+    "max_endpoint_rotation_deg": 2.0,
+    "fixed_objects": {},
+    "sample_hz": 10.0,
+    "max_gap_m": 0.01,
+    "max_penetration_m": 0.002,
+    "min_upward_normal": 0.7,
+    "max_motion_m": 0.005,
+    "max_motion_deg": 2.0,
+    "decisions": [],
+    "replacements": {},
+    "rest_checks_enabled": false,
+    "rest_checks": []
+  },
+  "endpoint_frames": [
+    0,
+    149
+  ],
+  "endpoint_source_time_s": [
+    0.0,
+    4.966666666666667
+  ],
+  "candidates": [],
+  "fixed_objects": [],
+  "endpoint_checks": [],
+  "retained_source_ids": [
+    "pen"
+  ],
+  "decisions": [],
+  "replacements": {},
+  "unresolved": [],
+  "rest_checks_enabled": false,
+  "rest_checks_status": "disabled",
+  "rest_checks": []
+}

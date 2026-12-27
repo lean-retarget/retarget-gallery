@@ -1,0 +1,14 @@
+title: Fast pen spinning
+motion: The right hand picks up a long pen from the table and spins it around the thumb and between the fingers, about three and a half turns in five seconds.
+order: 1.1
+share: true
+camera: --azimuth 0 --elevation -25 --zoom 1.1 --colors pen=C8102E
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 7.1, auc10: 91.2}, converged: {minutes: 8.5, auc10: 92.0}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 26.9, auc10: 93.0}, converged: {minutes: 30.3, auc10: 93.3}}
+source:
+  name: DexHOI (2026)
+  url: https://dexhoi27.github.io
+  license: CC BY-NC 4.0
+  converter: tools/convert/dexhoi.py
+notes: "Seconds 1.08 to 6.08 of the recording subject_012/16_pen_spinning; the recording goes on for 12 seconds. The pen turns up to 38 degrees from one control step to the next. It looks the same from every side, so the source does not know how it rolls about its own axis; the reference has no roll. The mass (20 g) is nominal, the source does not give it. The time that the Wuji hand needs varies a lot from training to training."

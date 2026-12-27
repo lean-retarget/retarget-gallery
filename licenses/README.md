@@ -7,7 +7,7 @@ The `demo/` directories, `preview*.webp` and `build.yaml` of a case are made fro
 | [TopoRetarget](https://github.com/wuji-technology/toporetarget) release v2026.10.23 | `pen_spin_multi_axis` | [MIT](toporetarget-MIT.txt) | Copyright 2026 Wuji Technology |
 | [REGRIND](https://github.com/yunhaif/regrind) at `1f38e160` | `screwdriver` | [MIT](regrind-MIT.txt) | The REGRIND authors, CoRL 2026 |
 | [DexTaG](https://github.com/UMass-Embodied-AGI/DexTaG), `dextag_trajectories.zip` | `marker_pen`, `hammer` | [MIT](dextag-MIT.txt) | Yang et al., 2026 |
-| [DexHOI](https://dexhoi27.github.io), the public samples of the project page (`static/atlas`) | `toss_tennis_ball`, `two_golf_balls`, `nut_twisting` | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): attribution, noncommercial | Leiyao Cui, Lifang Liang, Lecheng Ruan and Zihang Zhao, [arXiv 2611.39826](https://arxiv.org/abs/2611.39826), 2026 |
+| [DexHOI](https://dexhoi27.github.io), the public samples of the project page (`static/atlas`) | `pen_spin_fast`, `toss_tennis_ball`, `two_golf_balls`, `nut_twisting` | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): attribution, noncommercial | Leiyao Cui, Lifang Liang, Lecheng Ruan and Zihang Zhao, [arXiv 2611.39826](https://arxiv.org/abs/2611.39826), 2026 |
 | [ARCTIC](https://arctic.is.tue.mpg.de), the clip that REGRIND distributes in `data/arctic_demo` | `scissors_right` | [MIT](regrind-MIT.txt) for REGRIND; ARCTIC has [its own terms](https://arctic.is.tue.mpg.de/license.html): non-commercial research, no redistribution | Fan et al., CVPR 2023 |
 
 The hand surfaces in the demonstrations were computed with [MANO](https://mano.is.tue.mpg.de/), which has its own license; the MANO model itself is not part of this repository.
