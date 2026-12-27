@@ -1,0 +1,9595 @@
+{
+  "mujoco_version": "4.0.1",
+  "joint_order": [
+    "left_wrist_joint",
+    "left_thumb_CMC_FE",
+    "left_thumb_CMC_AA",
+    "left_thumb_MCP_FE",
+    "left_thumb_MCP_AA",
+    "left_thumb_IP",
+    "left_index_MCP_FE",
+    "left_index_MCP_AA",
+    "left_index_PIP",
+    "left_index_DIP",
+    "left_middle_MCP_FE",
+    "left_middle_MCP_AA",
+    "left_middle_PIP",
+    "left_middle_DIP",
+    "left_ring_MCP_FE",
+    "left_ring_MCP_AA",
+    "left_ring_PIP",
+    "left_ring_DIP",
+    "left_pinky_CMC",
+    "left_pinky_MCP_FE",
+    "left_pinky_MCP_AA",
+    "left_pinky_PIP",
+    "left_pinky_DIP",
+    "right_wrist_joint",
+    "right_thumb_CMC_FE",
+    "right_thumb_CMC_AA",
+    "right_thumb_MCP_FE",
+    "right_thumb_MCP_AA",
+    "right_thumb_IP",
+    "right_index_MCP_FE",
+    "right_index_MCP_AA",
+    "right_index_PIP",
+    "right_index_DIP",
+    "right_middle_MCP_FE",
+    "right_middle_MCP_AA",
+    "right_middle_PIP",
+    "right_middle_DIP",
+    "right_ring_MCP_FE",
+    "right_ring_MCP_AA",
+    "right_ring_PIP",
+    "right_ring_DIP",
+    "right_pinky_CMC",
+    "right_pinky_MCP_FE",
+    "right_pinky_MCP_AA",
+    "right_pinky_PIP",
+    "right_pinky_DIP"
+  ],
+  "actuator_order": [
+    "left_thumb_CMC_FE_ctrl",
+    "left_thumb_CMC_AA_ctrl",
+    "left_thumb_MCP_FE_ctrl",
+    "left_thumb_MCP_AA_ctrl",
+    "left_thumb_IP_ctrl",
+    "left_index_MCP_FE_ctrl",
+    "left_index_MCP_AA_ctrl",
+    "left_index_PIP_ctrl",
+    "left_index_DIP_ctrl",
+    "left_middle_MCP_FE_ctrl",
+    "left_middle_MCP_AA_ctrl",
+    "left_middle_PIP_ctrl",
+    "left_middle_DIP_ctrl",
+    "left_ring_MCP_FE_ctrl",
+    "left_ring_MCP_AA_ctrl",
+    "left_ring_PIP_ctrl",
+    "left_ring_DIP_ctrl",
+    "left_pinky_CMC_ctrl",
+    "left_pinky_MCP_FE_ctrl",
+    "left_pinky_MCP_AA_ctrl",
+    "left_pinky_PIP_ctrl",
+    "left_pinky_DIP_ctrl",
+    "right_thumb_CMC_FE_ctrl",
+    "right_thumb_CMC_AA_ctrl",
+    "right_thumb_MCP_FE_ctrl",
+    "right_thumb_MCP_AA_ctrl",
+    "right_thumb_IP_ctrl",
+    "right_index_MCP_FE_ctrl",
+    "right_index_MCP_AA_ctrl",
+    "right_index_PIP_ctrl",
+    "right_index_DIP_ctrl",
+    "right_middle_MCP_FE_ctrl",
+    "right_middle_MCP_AA_ctrl",
+    "right_middle_PIP_ctrl",
+    "right_middle_DIP_ctrl",
+    "right_ring_MCP_FE_ctrl",
+    "right_ring_MCP_AA_ctrl",
+    "right_ring_PIP_ctrl",
+    "right_ring_DIP_ctrl",
+    "right_pinky_CMC_ctrl",
+    "right_pinky_MCP_FE_ctrl",
+    "right_pinky_MCP_AA_ctrl",
+    "right_pinky_PIP_ctrl",
+    "right_pinky_DIP_ctrl"
+  ],
+  "joints": {
+    "left_wrist_joint": {
+      "unit": "pose_wxyz",
+      "body": "left_wrist_carriage",
+      "type": 0,
+      "servo": {
+        "body": "left_wrist_carriage",
+        "kp_translation": 300.0,
+        "kd_translation": 62.432587644594705,
+        "kp_rotation": 20.0,
+        "kd_rotation": 4.071396908064857
+      },
+      "dof_M0": [
+        3.24819,
+        3.24819,
+        3.24819,
+        0.21054023093725238,
+        0.20950505775684294,
+        0.20156494066840758
+      ],
+      "damping_ratio": [
+        0.9999999999999999,
+        0.9999999999999999,
+        0.9999999999999999,
+        0.9920439239769323,
+        0.9944917690654081,
+        1.0138902611019258
+      ],
+      "friction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "left_thumb_CMC_FE": {
+      "unit": "rad",
+      "body": "left_thumb_CMC_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.1745,
+        1.9199
+      ],
+      "actuator": "left_thumb_CMC_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17449999999999988,
+        1.9199
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -3.3,
+        3.3
+      ],
+      "actgravcomp": false,
+      "kp": 6.95,
+      "kv": 0.28380035232890327,
+      "friction": 0.132,
+      "damping": 4.2e-05,
+      "armature": 0.0032
+    },
+    "left_thumb_CMC_AA": {
+      "unit": "rad",
+      "body": "left_thumb_MC",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "left_thumb_CMC_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -3.3,
+        3.3
+      ],
+      "actgravcomp": false,
+      "kp": 13.2,
+      "kv": 0.4022662456026393,
+      "friction": 0.132,
+      "damping": 4.2e-05,
+      "armature": 0.0032
+    },
+    "left_thumb_MCP_FE": {
+      "unit": "rad",
+      "body": "left_thumb_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.5236,
+        1.3963
+      ],
+      "actuator": "left_thumb_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.5236000000000001,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.20368509754894581,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_thumb_MCP_AA": {
+      "unit": "rad",
+      "body": "left_thumb_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "left_thumb_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.2402268606643095,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_thumb_IP": {
+      "unit": "rad",
+      "body": "left_thumb_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "left_thumb_IP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04188884701108636,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "left_index_MCP_FE": {
+      "unit": "rad",
+      "body": "left_index_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "left_index_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.2076831136862196,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_index_MCP_AA": {
+      "unit": "rad",
+      "body": "left_index_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "left_index_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24496575366810713,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_index_PIP": {
+      "unit": "rad",
+      "body": "left_index_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "left_index_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.0423011587321379,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "left_index_DIP": {
+      "unit": "rad",
+      "body": "left_index_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "left_index_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.03503956437580921,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "left_middle_MCP_FE": {
+      "unit": "rad",
+      "body": "left_middle_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "left_middle_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.20768303683738132,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_middle_MCP_AA": {
+      "unit": "rad",
+      "body": "left_middle_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "left_middle_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.2449645639221675,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_middle_PIP": {
+      "unit": "rad",
+      "body": "left_middle_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "left_middle_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04230115250761754,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "left_middle_DIP": {
+      "unit": "rad",
+      "body": "left_middle_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "left_middle_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.035039564184847626,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "left_ring_MCP_FE": {
+      "unit": "rad",
+      "body": "left_ring_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "left_ring_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.207684843042715,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_ring_MCP_AA": {
+      "unit": "rad",
+      "body": "left_ring_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "left_ring_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24496705238323402,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_ring_PIP": {
+      "unit": "rad",
+      "body": "left_ring_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "left_ring_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.042301196861063074,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "left_ring_DIP": {
+      "unit": "rad",
+      "body": "left_ring_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "left_ring_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.035039565239032004,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "left_pinky_CMC": {
+      "unit": "rad",
+      "body": "left_pinky_MC",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        0.2618
+      ],
+      "actuator": "left_pinky_CMC_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        0.2618
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.5285,
+        0.5285
+      ],
+      "actgravcomp": false,
+      "kp": 1.38,
+      "kv": 0.027074968729361923,
+      "friction": 0.012,
+      "damping": 4.2e-05,
+      "armature": 0.00012
+    },
+    "left_pinky_MCP_FE": {
+      "unit": "rad",
+      "body": "left_pinky_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "left_pinky_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.20765213683608813,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_pinky_MCP_AA": {
+      "unit": "rad",
+      "body": "left_pinky_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "left_pinky_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24483021781041128,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "left_pinky_PIP": {
+      "unit": "rad",
+      "body": "left_pinky_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "left_pinky_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04230059577665115,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "left_pinky_DIP": {
+      "unit": "rad",
+      "body": "left_pinky_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "left_pinky_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.035039554699898265,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "right_wrist_joint": {
+      "unit": "pose_wxyz",
+      "body": "right_wrist_carriage",
+      "type": 0,
+      "servo": {
+        "body": "right_wrist_carriage",
+        "kp_translation": 300.0,
+        "kd_translation": 62.41336395356366,
+        "kp_rotation": 20.0,
+        "kd_rotation": 4.061530396910187
+      },
+      "dof_M0": [
+        3.24619,
+        3.24619,
+        3.24619,
+        0.20903643097165853,
+        0.20802644402488227,
+        0.20153821869191263
+      ],
+      "damping_ratio": [
+        1.0,
+        1.0,
+        1.0,
+        0.9931931681184403,
+        0.9956012694949535,
+        1.0115002781659714
+      ],
+      "friction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "damping": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right_thumb_CMC_FE": {
+      "unit": "rad",
+      "body": "right_thumb_CMC_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.1745,
+        1.9199
+      ],
+      "actuator": "right_thumb_CMC_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17449999999999988,
+        1.9199
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -3.3,
+        3.3
+      ],
+      "actgravcomp": false,
+      "kp": 6.95,
+      "kv": 0.28323259830218966,
+      "friction": 0.132,
+      "damping": 4.2e-05,
+      "armature": 0.0032
+    },
+    "right_thumb_CMC_AA": {
+      "unit": "rad",
+      "body": "right_thumb_MC",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "right_thumb_CMC_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -3.3,
+        3.3
+      ],
+      "actgravcomp": false,
+      "kp": 13.2,
+      "kv": 0.4010269046135299,
+      "friction": 0.132,
+      "damping": 4.2e-05,
+      "armature": 0.0032
+    },
+    "right_thumb_MCP_FE": {
+      "unit": "rad",
+      "body": "right_thumb_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.5236,
+        1.3963
+      ],
+      "actuator": "right_thumb_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.5236000000000001,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.2035390850757156,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_thumb_MCP_AA": {
+      "unit": "rad",
+      "body": "right_thumb_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "right_thumb_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24004789124392178,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_thumb_IP": {
+      "unit": "rad",
+      "body": "right_thumb_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "right_thumb_IP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04188421240610627,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "right_index_MCP_FE": {
+      "unit": "rad",
+      "body": "right_index_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "right_index_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.20768210027787692,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_index_MCP_AA": {
+      "unit": "rad",
+      "body": "right_index_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "right_index_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24496477776512735,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_index_PIP": {
+      "unit": "rad",
+      "body": "right_index_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "right_index_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04230113480637349,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "right_index_DIP": {
+      "unit": "rad",
+      "body": "right_index_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "right_index_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.03503956384133015,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "right_middle_MCP_FE": {
+      "unit": "rad",
+      "body": "right_middle_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "right_middle_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.20768199778854848,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_middle_MCP_AA": {
+      "unit": "rad",
+      "body": "right_middle_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "right_middle_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24496346497402594,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_middle_PIP": {
+      "unit": "rad",
+      "body": "right_middle_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "right_middle_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04230112787428575,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "right_middle_DIP": {
+      "unit": "rad",
+      "body": "right_middle_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "right_middle_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.03503956362454066,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "right_ring_MCP_FE": {
+      "unit": "rad",
+      "body": "right_ring_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "right_ring_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.2076838534065633,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_ring_MCP_AA": {
+      "unit": "rad",
+      "body": "right_ring_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "right_ring_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24496591465353112,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_ring_PIP": {
+      "unit": "rad",
+      "body": "right_ring_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "right_ring_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.04230117309682423,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "right_ring_DIP": {
+      "unit": "rad",
+      "body": "right_ring_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "right_ring_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.03503956468594834,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    },
+    "right_pinky_CMC": {
+      "unit": "rad",
+      "body": "right_pinky_MC",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        0.2618
+      ],
+      "actuator": "right_pinky_CMC_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        0.2618
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.5285,
+        0.5285
+      ],
+      "actgravcomp": false,
+      "kp": 1.38,
+      "kv": 0.027103734341808745,
+      "friction": 0.012,
+      "damping": 4.2e-05,
+      "armature": 0.00012
+    },
+    "right_pinky_MCP_FE": {
+      "unit": "rad",
+      "body": "right_pinky_MCP_VL",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.174533,
+        1.5708
+      ],
+      "actuator": "right_pinky_MCP_FE_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.17453300000000005,
+        1.5708
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 4.76,
+      "kv": 0.20765205705195405,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_pinky_MCP_AA": {
+      "unit": "rad",
+      "body": "right_pinky_PP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        -0.3491,
+        0.3491
+      ],
+      "actuator": "right_pinky_MCP_AA_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -1.864,
+        1.864
+      ],
+      "actgravcomp": false,
+      "kp": 6.62,
+      "kv": 0.24482761338133938,
+      "friction": 0.07456,
+      "damping": 2.38e-05,
+      "armature": 0.00265
+    },
+    "right_pinky_PIP": {
+      "unit": "rad",
+      "body": "right_pinky_MP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.7453
+      ],
+      "actuator": "right_pinky_PIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.638,
+        0.638
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.042300557968890345,
+      "friction": 0.01276,
+      "damping": 4.06e-06,
+      "armature": 0.0006
+    },
+    "right_pinky_DIP": {
+      "unit": "rad",
+      "body": "right_pinky_DP",
+      "type": 3,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": true,
+      "range": [
+        0.0,
+        1.3963
+      ],
+      "actuator": "right_pinky_DIP_ctrl",
+      "ctrl_limited": true,
+      "ctrlrange": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "forcerange": [
+        0.0,
+        0.0
+      ],
+      "joint_force_limited": true,
+      "joint_forcerange": [
+        -0.189369,
+        0.189369
+      ],
+      "actgravcomp": false,
+      "kp": 0.9,
+      "kv": 0.03503955121462238,
+      "friction": 0.00378738,
+      "damping": 1.21e-06,
+      "armature": 0.00042
+    }
+  },
+  "bodies": {
+    "left_wrist_carriage": {
+      "parent": "world",
+      "pos": [
+        0.0,
+        -0.15,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 2.0,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "gravcomp": 1.0
+    },
+    "left_hand_C_MC": {
+      "parent": "left_wrist_carriage",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.6506,
+      "ipos": [
+        -0.00216,
+        -0.00536,
+        0.04011
+      ],
+      "iquat": [
+        0.6930823198311407,
+        0.07572413494380936,
+        -0.06593623042706355,
+        0.7138313294060197
+      ],
+      "inertia": [
+        0.000814964,
+        0.000674248,
+        0.00027314
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_CMC_VL": {
+      "parent": "left_hand_C_MC",
+      "pos": [
+        0.01,
+        -0.026,
+        0.0214
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.0,
+        0.0,
+        -0.7071080798594735
+      ],
+      "mass": 0.0025,
+      "ipos": [
+        -0.00065,
+        -0.0002,
+        0.0
+      ],
+      "iquat": [
+        0.5576639010637409,
+        0.43475392286944387,
+        -0.5576639010637409,
+        0.43475392286944387
+      ],
+      "inertia": [
+        2.6e-07,
+        2.12661e-07,
+        1.34339e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_MC": {
+      "parent": "left_thumb_CMC_VL",
+      "pos": [
+        0.0,
+        -0.005,
+        0.0
+      ],
+      "quat": [
+        0.6532800341282952,
+        0.6532824337642575,
+        -0.2705981529995758,
+        0.27059914696391785
+      ],
+      "mass": 0.13587,
+      "ipos": [
+        0.03643,
+        -0.01024,
+        -0.00517
+      ],
+      "iquat": [
+        0.15446206333386112,
+        0.6837632803624897,
+        0.15125906202053904,
+        0.6969432857666686
+      ],
+      "inertia": [
+        4.69153e-05,
+        4.29066e-05,
+        1.92101e-05
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_MCP_VL": {
+      "parent": "left_thumb_MC",
+      "pos": [
+        0.065,
+        -0.006,
+        -0.010392
+      ],
+      "quat": [
+        0.9659256678396477,
+        -0.2588196364430847,
+        0.0,
+        0.0
+      ],
+      "mass": 0.0025,
+      "ipos": [
+        -1.29e-09,
+        1.1e-10,
+        0.0
+      ],
+      "iquat": [
+        0.4843627905916051,
+        0.5151627772756033,
+        -0.4843627905916051,
+        0.5151627772756033
+      ],
+      "inertia": [
+        2.6e-07,
+        2.12661e-07,
+        1.34339e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_PP": {
+      "parent": "left_thumb_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.03078,
+      "ipos": [
+        0.021256,
+        -0.00095,
+        0.00092
+      ],
+      "iquat": [
+        0.5116127019317128,
+        0.44357974156807817,
+        0.5546086768820286,
+        0.4836307182341657
+      ],
+      "inertia": [
+        6.08344e-06,
+        5.91207e-06,
+        1.22148e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_DP": {
+      "parent": "left_thumb_PP",
+      "pos": [
+        0.039,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.009981,
+      "ipos": [
+        0.00823857,
+        -0.00178179,
+        -0.00099978
+      ],
+      "iquat": [
+        -0.2559758540752465,
+        0.7138495930540938,
+        -0.18743689314741216,
+        0.6243096440983419
+      ],
+      "inertia": [
+        1.09052e-06,
+        1.04137e-06,
+        2.95184e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_elastomer": {
+      "parent": "left_thumb_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        -0.5,
+        0.5000000000000018
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "left_thumb_fingertip": {
+      "parent": "left_thumb_elastomer",
+      "pos": [
+        0.0,
+        -0.0276109346321216,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "left_index_MCP_VL": {
+      "parent": "left_hand_C_MC",
+      "pos": [
+        0.001,
+        -0.0303,
+        0.0959
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.5000018366025516,
+        -0.49999999999662686,
+        -0.49999999999662686
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        -0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.4795062193108507,
+        0.5196862376879096,
+        -0.4795062193108507,
+        0.5196862376879096
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_index_PP": {
+      "parent": "left_index_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        -0.00055,
+        -0.00068
+      ],
+      "iquat": [
+        0.5027188725730987,
+        0.47928587851278776,
+        0.5125648700773798,
+        0.5048128720423211
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "left_index_MP": {
+      "parent": "left_index_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_index_DP": {
+      "parent": "left_index_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_index_elastomer": {
+      "parent": "left_index_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        -0.5,
+        0.5000000000000018
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "left_index_fingertip": {
+      "parent": "left_index_elastomer",
+      "pos": [
+        0.0,
+        -0.0260092574262508,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "left_middle_MCP_VL": {
+      "parent": "left_hand_C_MC",
+      "pos": [
+        0.0,
+        -0.01,
+        0.0989
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.5000018366025516,
+        -0.49999999999662686,
+        -0.49999999999662686
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        -0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.4795062193108507,
+        0.5196862376879096,
+        -0.4795062193108507,
+        0.5196862376879096
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_middle_PP": {
+      "parent": "left_middle_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        -0.00055,
+        -0.00068
+      ],
+      "iquat": [
+        0.5027188725730987,
+        0.47928587851278776,
+        0.5125648700773798,
+        0.5048128720423211
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "left_middle_MP": {
+      "parent": "left_middle_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_middle_DP": {
+      "parent": "left_middle_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_middle_elastomer": {
+      "parent": "left_middle_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        -0.5,
+        0.5000000000000018
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "left_middle_fingertip": {
+      "parent": "left_middle_elastomer",
+      "pos": [
+        0.0,
+        -0.0260092574262507,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "left_ring_MCP_VL": {
+      "parent": "left_hand_C_MC",
+      "pos": [
+        0.0015,
+        0.0103,
+        0.0929
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.5000018366025516,
+        -0.49999999999662686,
+        -0.49999999999662686
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        -0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.4795062193108507,
+        0.5196862376879096,
+        -0.4795062193108507,
+        0.5196862376879096
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_ring_PP": {
+      "parent": "left_ring_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        -0.00055,
+        -0.00068
+      ],
+      "iquat": [
+        0.5027188725730987,
+        0.47928587851278776,
+        0.5125648700773798,
+        0.5048128720423211
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "left_ring_MP": {
+      "parent": "left_ring_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_ring_DP": {
+      "parent": "left_ring_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_ring_elastomer": {
+      "parent": "left_ring_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "left_ring_fingertip": {
+      "parent": "left_ring_elastomer",
+      "pos": [
+        0.0,
+        -0.0260092574262507,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_MC": {
+      "parent": "left_hand_C_MC",
+      "pos": [
+        0.01136,
+        0.0263,
+        0.0869
+      ],
+      "quat": [
+        1.3492435731251315e-11,
+        3.6732051033217936e-06,
+        -0.9999999999865075,
+        -3.6732051033217936e-06
+      ],
+      "mass": 0.12541,
+      "ipos": [
+        0.0107985,
+        0.00598801,
+        -0.0335125
+      ],
+      "iquat": [
+        0.7069559576690579,
+        0.0008323919501582312,
+        0.026804698394994594,
+        0.7067489576814526
+      ],
+      "inertia": [
+        4.47765e-05,
+        3.72569e-05,
+        1.69876e-05
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_MCP_VL": {
+      "parent": "left_pinky_MC",
+      "pos": [
+        0.00836,
+        0.0048,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.49999999999662686,
+        0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        -0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.4795062193108507,
+        0.5196862376879096,
+        -0.4795062193108507,
+        0.5196862376879096
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_PP": {
+      "parent": "left_pinky_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        -0.00055,
+        -0.00068
+      ],
+      "iquat": [
+        0.5027188725730987,
+        0.47928587851278776,
+        0.5125648700773798,
+        0.5048128720423211
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_MP": {
+      "parent": "left_pinky_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_DP": {
+      "parent": "left_pinky_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_elastomer": {
+      "parent": "left_pinky_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        -0.5,
+        0.5000000000000018
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "left_pinky_fingertip": {
+      "parent": "left_pinky_elastomer",
+      "pos": [
+        0.0,
+        -0.0260092574262507,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "right_wrist_carriage": {
+      "parent": "world",
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 2.0,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "gravcomp": 1.0
+    },
+    "right_hand_C_MC": {
+      "parent": "right_wrist_carriage",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.6506,
+      "ipos": [
+        -0.00216,
+        0.00536,
+        0.04011
+      ],
+      "iquat": [
+        0.7138318212479078,
+        -0.06593638348873482,
+        0.07572388103782744,
+        0.6930818264439566
+      ],
+      "inertia": [
+        0.000814964,
+        0.000674257,
+        0.00027314
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_CMC_VL": {
+      "parent": "right_hand_C_MC",
+      "pos": [
+        0.01,
+        0.026,
+        0.0214
+      ],
+      "quat": [
+        -2.5973434669646147e-06,
+        0.707105482506466,
+        0.7071080798547033,
+        -2.597353007557415e-06
+      ],
+      "mass": 0.0025,
+      "ipos": [
+        -0.00065,
+        0.0002,
+        0.0
+      ],
+      "iquat": [
+        0.43475392286944387,
+        0.5576639010637409,
+        -0.43475392286944387,
+        0.5576639010637409
+      ],
+      "inertia": [
+        2.6e-07,
+        2.12661e-07,
+        1.34339e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_MC": {
+      "parent": "right_thumb_CMC_VL",
+      "pos": [
+        0.0,
+        -0.005,
+        0.0
+      ],
+      "quat": [
+        0.6532800341282952,
+        -0.6532824337642575,
+        0.2705981529995758,
+        0.27059914696391785
+      ],
+      "mass": 0.13587,
+      "ipos": [
+        0.03643,
+        -0.01024,
+        0.00517
+      ],
+      "iquat": [
+        -0.15125906202053904,
+        0.6969432857666686,
+        -0.15446206333386112,
+        0.6837632803624897
+      ],
+      "inertia": [
+        4.69153e-05,
+        4.29066e-05,
+        1.92101e-05
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_MCP_VL": {
+      "parent": "right_thumb_MC",
+      "pos": [
+        0.065,
+        -0.006,
+        0.010392
+      ],
+      "quat": [
+        0.9659256678396477,
+        0.2588196364430847,
+        0.0,
+        0.0
+      ],
+      "mass": 0.0025,
+      "ipos": [
+        -1.29e-09,
+        -1.1e-10,
+        0.0
+      ],
+      "iquat": [
+        0.5151627772756033,
+        0.4843627905916051,
+        -0.5151627772756033,
+        0.4843627905916051
+      ],
+      "inertia": [
+        2.6e-07,
+        2.12661e-07,
+        1.34339e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_PP": {
+      "parent": "right_thumb_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.03078,
+      "ipos": [
+        0.021256,
+        -0.00095,
+        -0.00092
+      ],
+      "iquat": [
+        0.44357974156807817,
+        0.5116127019317128,
+        0.4836307182341657,
+        0.5546086768820286
+      ],
+      "inertia": [
+        6.08344e-06,
+        5.91207e-06,
+        1.22148e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_DP": {
+      "parent": "right_thumb_PP",
+      "pos": [
+        0.039,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.007981,
+      "ipos": [
+        0.00821817,
+        -0.00177722,
+        -0.000997218
+      ],
+      "iquat": [
+        -0.2559850771224277,
+        0.7138482150660811,
+        -0.18744105647168766,
+        0.6243061880891237
+      ],
+      "inertia": [
+        1.0905e-06,
+        1.04136e-06,
+        2.95182e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_elastomer": {
+      "parent": "right_thumb_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "right_thumb_fingertip": {
+      "parent": "right_thumb_elastomer",
+      "pos": [
+        0.0,
+        -0.027611,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        0.49999999999662686,
+        -0.5000018366025516
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "right_index_MCP_VL": {
+      "parent": "right_hand_C_MC",
+      "pos": [
+        0.001,
+        0.0303,
+        0.0959
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.5000018366025516,
+        -0.49999999999662686,
+        -0.49999999999662686
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.5196862376879096,
+        0.4795062193108507,
+        -0.5196862376879096,
+        0.4795062193108507
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_index_PP": {
+      "parent": "right_index_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        0.00055,
+        0.00068
+      ],
+      "iquat": [
+        0.5125648700773797,
+        0.504812872042321,
+        0.5027188725730986,
+        0.47928587851278764
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "right_index_MP": {
+      "parent": "right_index_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_index_DP": {
+      "parent": "right_index_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_index_elastomer": {
+      "parent": "right_index_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "right_index_fingertip": {
+      "parent": "right_index_elastomer",
+      "pos": [
+        0.0,
+        -0.026009,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        0.49999999999662686,
+        -0.5000018366025516
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "right_middle_MCP_VL": {
+      "parent": "right_hand_C_MC",
+      "pos": [
+        0.0,
+        0.01,
+        0.0989
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.5000018366025516,
+        -0.49999999999662686,
+        -0.49999999999662686
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.5196862376879096,
+        0.4795062193108507,
+        -0.5196862376879096,
+        0.4795062193108507
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_middle_PP": {
+      "parent": "right_middle_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        0.00055,
+        0.00068
+      ],
+      "iquat": [
+        0.5125648700773797,
+        0.504812872042321,
+        0.5027188725730986,
+        0.47928587851278764
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "right_middle_MP": {
+      "parent": "right_middle_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_middle_DP": {
+      "parent": "right_middle_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_middle_elastomer": {
+      "parent": "right_middle_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        -0.5,
+        0.5000000000000018
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "right_middle_fingertip": {
+      "parent": "right_middle_elastomer",
+      "pos": [
+        0.0,
+        -0.0260092574262507,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "right_ring_MCP_VL": {
+      "parent": "right_hand_C_MC",
+      "pos": [
+        0.0015,
+        -0.0103,
+        0.0929
+      ],
+      "quat": [
+        0.4999981633974483,
+        -0.5000018366025516,
+        -0.49999999999662686,
+        -0.49999999999662686
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.5196862376879096,
+        0.4795062193108507,
+        -0.5196862376879096,
+        0.4795062193108507
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_ring_PP": {
+      "parent": "right_ring_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        0.00055,
+        0.00068
+      ],
+      "iquat": [
+        0.5125648700773797,
+        0.504812872042321,
+        0.5027188725730986,
+        0.47928587851278764
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "right_ring_MP": {
+      "parent": "right_ring_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_ring_DP": {
+      "parent": "right_ring_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_ring_elastomer": {
+      "parent": "right_ring_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "right_ring_fingertip": {
+      "parent": "right_ring_elastomer",
+      "pos": [
+        0.0,
+        -0.0260092574262503,
+        0.0
+      ],
+      "quat": [
+        0.49999999999999817,
+        0.5,
+        0.5,
+        -0.5000000000000018
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_MC": {
+      "parent": "right_hand_C_MC",
+      "pos": [
+        0.01136,
+        -0.0263,
+        0.0869
+      ],
+      "quat": [
+        -3.673205103346574e-06,
+        -0.0,
+        0.0,
+        0.9999999999932537
+      ],
+      "mass": 0.12541,
+      "ipos": [
+        0.0107985,
+        0.00598801,
+        -0.0335125
+      ],
+      "iquat": [
+        0.7069559576690579,
+        -0.0008323919501582312,
+        -0.026804698394994594,
+        0.7067489576814526
+      ],
+      "inertia": [
+        4.47765e-05,
+        3.72569e-05,
+        1.69876e-05
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_MCP_VL": {
+      "parent": "right_pinky_MC",
+      "pos": [
+        0.00836,
+        0.0048,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.00221,
+      "ipos": [
+        -0.0092,
+        0.0013,
+        0.0
+      ],
+      "iquat": [
+        0.5196862376879096,
+        0.4795062193108507,
+        -0.5196862376879096,
+        0.4795062193108507
+      ],
+      "inertia": [
+        2.23e-07,
+        1.77435e-07,
+        1.09965e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_PP": {
+      "parent": "right_pinky_MCP_VL",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        -0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.04741,
+      "ipos": [
+        0.027,
+        0.00055,
+        0.00068
+      ],
+      "iquat": [
+        0.5125648700773797,
+        0.504812872042321,
+        0.5027188725730986,
+        0.47928587851278764
+      ],
+      "inertia": [
+        1.14061e-05,
+        1.10467e-05,
+        2.15425e-06
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_MP": {
+      "parent": "right_pinky_PP",
+      "pos": [
+        0.047,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.7071054825112363,
+        0.7071080798594735,
+        0.0,
+        0.0
+      ],
+      "mass": 0.01824,
+      "ipos": [
+        0.01212,
+        -0.00116,
+        0.00058
+      ],
+      "iquat": [
+        -0.02664079460958302,
+        0.7325578517764826,
+        -0.018927296170308725,
+        0.6799198624270925
+      ],
+      "inertia": [
+        2.00683e-06,
+        1.9229e-06,
+        5.68878e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_DP": {
+      "parent": "right_pinky_MP",
+      "pos": [
+        0.0315,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass": 0.004651,
+      "ipos": [
+        0.0124885,
+        -0.00257289,
+        -0.000107611
+      ],
+      "iquat": [
+        -0.04929160530352932,
+        0.7166280771055843,
+        -0.058364306279706415,
+        0.6932590745911967
+      ],
+      "inertia": [
+        3.15336e-07,
+        3.09757e-07,
+        1.34861e-07
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_elastomer": {
+      "parent": "right_pinky_DP",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516
+      ],
+      "mass": 0.0001,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        1e-10,
+        1e-10,
+        1e-10
+      ],
+      "gravcomp": 1.0
+    },
+    "right_pinky_fingertip": {
+      "parent": "right_pinky_elastomer",
+      "pos": [
+        0.0,
+        -0.026009,
+        0.0
+      ],
+      "quat": [
+        0.4999981633974483,
+        0.49999999999662686,
+        0.49999999999662686,
+        -0.5000018366025516
+      ],
+      "mass": 1e-06,
+      "ipos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iquat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        2e-12,
+        2e-12,
+        2e-12
+      ],
+      "gravcomp": 1.0
+    }
+  },
+  "geoms": {
+    "left_hand_C_MC/0": {
+      "name": "left_hand_C_MC_visual",
+      "body": "left_hand_C_MC",
+      "mesh": "left_hand_C_MC_visual",
+      "type": 7,
+      "pos": [
+        -0.0014558308317012124,
+        -0.005561872837867156,
+        0.043160031073312156
+      ],
+      "quat": [
+        0.9883579058947636,
+        0.14985502597943545,
+        -0.02481587238278973,
+        0.008734616299614858
+      ],
+      "size": [
+        0.02505626387287861,
+        0.04097872782212507,
+        0.06628151918211393
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_hand_C_MC/1": {
+      "name": "left_hand_C_MC",
+      "body": "left_hand_C_MC",
+      "mesh": "left_hand_C_MC",
+      "type": 7,
+      "pos": [
+        -0.0015864974779552007,
+        -0.00540957528165386,
+        0.04022205649948133
+      ],
+      "quat": [
+        0.9732057527046774,
+        0.2276715697736278,
+        -0.005516037321113425,
+        -0.03171423263468672
+      ],
+      "size": [
+        0.026784708259193553,
+        0.04055740146594149,
+        0.055790992478148546
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_CMC_VL/0": {
+      "name": "",
+      "body": "left_thumb_CMC_VL",
+      "mesh": "left_thumb_CMC_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.0004907588595386286,
+        0.0006205853661621597,
+        -1.6643588332036337e-08
+      ],
+      "quat": [
+        0.6236435835518135,
+        0.33328162772481973,
+        -0.6236396591052229,
+        0.33326507903900066
+      ],
+      "size": [
+        0.006250312086538391,
+        0.012774503026783852,
+        0.012581492439625365
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_MC/0": {
+      "name": "left_thumb_MC_visual",
+      "body": "left_thumb_MC",
+      "mesh": "left_thumb_MC_visual",
+      "type": 7,
+      "pos": [
+        0.03811751293590031,
+        -0.010759081676494664,
+        -0.009863872540932357
+      ],
+      "quat": [
+        0.14839371459470646,
+        0.6670915443127753,
+        0.22436391861783367,
+        0.6947150559744881
+      ],
+      "size": [
+        0.014760963498627908,
+        0.020854370723799927,
+        0.0350086170208366
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_MC/1": {
+      "name": "left_thumb_MC",
+      "body": "left_thumb_MC",
+      "mesh": "left_thumb_MC",
+      "type": 7,
+      "pos": [
+        0.03823435788437924,
+        -0.010457199840991546,
+        -0.010000367215405391
+      ],
+      "quat": [
+        0.15532287831931718,
+        0.669832999170903,
+        0.22596504169774945,
+        0.6900277940944508
+      ],
+      "size": [
+        0.014828357783290742,
+        0.020501893599039114,
+        0.034732618306100395
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_MCP_VL/0": {
+      "name": "",
+      "body": "left_thumb_MCP_VL",
+      "mesh": "left_thumb_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.0020544449104774806,
+        0.0003240668689713068,
+        1.898139798166827e-05
+      ],
+      "quat": [
+        0.4953376592368074,
+        0.5037731145080867,
+        -0.4960593732994584,
+        0.5047557336002969
+      ],
+      "size": [
+        0.005736127115243131,
+        0.010705762635977374,
+        0.011358590210586963
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_PP/0": {
+      "name": "left_thumb_PP_visual",
+      "body": "left_thumb_PP",
+      "mesh": "left_thumb_PP_visual",
+      "type": 7,
+      "pos": [
+        0.02475647854834612,
+        0.0004161054748375841,
+        0.0011812118622541836
+      ],
+      "quat": [
+        0.5211129338918864,
+        0.4862299649639471,
+        0.5080125506360592,
+        0.48367859131658625
+      ],
+      "size": [
+        0.010472049149788271,
+        0.01164924330898713,
+        0.021328188334473086
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_PP/1": {
+      "name": "left_thumb_PP",
+      "body": "left_thumb_PP",
+      "mesh": "left_thumb_PP",
+      "type": 7,
+      "pos": [
+        0.025898264829537065,
+        -3.383733309932961e-08,
+        0.0009857183039672587
+      ],
+      "quat": [
+        0.49110240924831944,
+        0.5087460970236586,
+        0.5087294590236716,
+        0.4911111584103699
+      ],
+      "size": [
+        0.009832655429192377,
+        0.01181392659634787,
+        0.020114829819627974
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_DP/0": {
+      "name": "left_thumb_DP_visual",
+      "body": "left_thumb_DP",
+      "mesh": "left_thumb_DP_visual",
+      "type": 7,
+      "pos": [
+        0.013875477752348821,
+        -0.003939972546151392,
+        1.5424750735884848e-06
+      ],
+      "quat": [
+        0.5453553220739932,
+        0.5453138114079416,
+        0.45005938416381974,
+        0.4501854845498703
+      ],
+      "size": [
+        0.010134501651411347,
+        0.00909957889399717,
+        0.018651169169194414
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_DP/1": {
+      "name": "left_thumb_DP",
+      "body": "left_thumb_DP",
+      "mesh": "left_thumb_DP",
+      "type": 7,
+      "pos": [
+        0.013959816340051613,
+        -0.003980611116858552,
+        2.1849797099489507e-06
+      ],
+      "quat": [
+        0.5384663512103657,
+        0.5385402108191716,
+        0.45820274478811934,
+        0.4583434024982513
+      ],
+      "size": [
+        0.010298586684544878,
+        0.009112368103165864,
+        0.01856574982996437
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_DP/2": {
+      "name": "",
+      "body": "left_thumb_DP",
+      "mesh": "thumb_elastomer",
+      "type": 7,
+      "pos": [
+        0.02209171372919767,
+        0.0005724023259534915,
+        -1.9606951666792147e-06
+      ],
+      "quat": [
+        -0.3150153597506393,
+        0.3157057218117749,
+        -0.633192650518521,
+        0.6325838186879381
+      ],
+      "size": [
+        0.004726741295650313,
+        0.008138844213613864,
+        0.012527274668814597
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_thumb_DP/3": {
+      "name": "left_thumb_elastomer",
+      "body": "left_thumb_DP",
+      "mesh": "thumb_elastomer",
+      "type": 7,
+      "pos": [
+        0.02209171372919767,
+        0.0005724023259534915,
+        -1.9606951666792147e-06
+      ],
+      "quat": [
+        -0.3150153597506393,
+        0.3157057218117749,
+        -0.633192650518521,
+        0.6325838186879381
+      ],
+      "size": [
+        0.004726741295650313,
+        0.008138844213613864,
+        0.012527274668814597
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_MCP_VL/0": {
+      "name": "left_index_MCP_VL_visual",
+      "body": "left_index_MCP_VL",
+      "mesh": "left_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596996606871137,
+        0.00015114824093684164,
+        -4.925112638909662e-08
+      ],
+      "quat": [
+        0.4574930784074713,
+        0.5391699808168273,
+        -0.4574912177077164,
+        0.5391637976677882
+      ],
+      "size": [
+        0.005700147966963977,
+        0.011667314491556464,
+        0.011192180420755975
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_MCP_VL/1": {
+      "name": "left_index_MCP_VL",
+      "body": "left_index_MCP_VL",
+      "mesh": "MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034775031872,
+        0.00013585137129863825,
+        3.9367769743585215e-10
+      ],
+      "quat": [
+        0.5108457734378041,
+        0.4889137057113301,
+        -0.5108454036574466,
+        0.4889140596162172
+      ],
+      "size": [
+        0.005700007973641202,
+        0.010986767520290201,
+        0.0111443393350609
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_PP/0": {
+      "name": "left_index_PP_visual",
+      "body": "left_index_PP",
+      "mesh": "left_PP_visual",
+      "type": 7,
+      "pos": [
+        0.03008922810229948,
+        -0.0002849874560069775,
+        0.0009568999886772282
+      ],
+      "quat": [
+        0.5553523005331068,
+        0.4417927687497199,
+        0.5253031554076816,
+        0.46953122014598586
+      ],
+      "size": [
+        0.010024200869538846,
+        0.011565529571083403,
+        0.026142322529780344
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_PP/1": {
+      "name": "left_index_PP",
+      "body": "left_index_PP",
+      "mesh": "left_PP",
+      "type": 7,
+      "pos": [
+        0.030643502891087412,
+        5.841800219940172e-06,
+        0.00047738417387794733
+      ],
+      "quat": [
+        0.5060628036210544,
+        0.49456451141736224,
+        0.496357579389863,
+        0.5029269690719947
+      ],
+      "size": [
+        0.009375167695999819,
+        0.011427077816780084,
+        0.02355336008648192
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_MP/0": {
+      "name": "left_index_MP_visual",
+      "body": "left_index_MP",
+      "mesh": "left_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788418,
+        -0.0013027561187362996,
+        -1.8719985140355701e-07
+      ],
+      "quat": [
+        -0.034774042554561124,
+        0.7062681966164769,
+        0.03448513615060789,
+        0.7062483810935081
+      ],
+      "size": [
+        0.008560273926029491,
+        0.010829349359394789,
+        0.019130016742307476
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_MP/1": {
+      "name": "left_index_MP",
+      "body": "left_index_MP",
+      "mesh": "left_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313017,
+        -0.0011539196264031795,
+        6.085282028803165e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749833,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277332,
+        0.018725147523376996
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_DP/0": {
+      "name": "left_index_DP_visual",
+      "body": "left_index_DP",
+      "mesh": "left_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_DP/1": {
+      "name": "left_index_DP",
+      "body": "left_index_DP",
+      "mesh": "left_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_DP/2": {
+      "name": "left_index_elastomer_visual",
+      "body": "left_index_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_index_DP/3": {
+      "name": "left_index_elastomer",
+      "body": "left_index_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_MCP_VL/0": {
+      "name": "left_middle_MCP_VL_visual",
+      "body": "left_middle_MCP_VL",
+      "mesh": "left_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596996606871137,
+        0.00015114824093684164,
+        -4.925112638909662e-08
+      ],
+      "quat": [
+        0.4574930784074713,
+        0.5391699808168273,
+        -0.4574912177077164,
+        0.5391637976677882
+      ],
+      "size": [
+        0.005700147966963977,
+        0.011667314491556464,
+        0.011192180420755975
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_MCP_VL/1": {
+      "name": "left_middle_MCP_VL",
+      "body": "left_middle_MCP_VL",
+      "mesh": "MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034775031872,
+        0.00013585137129863825,
+        3.9367769743585215e-10
+      ],
+      "quat": [
+        0.5108457734378041,
+        0.4889137057113301,
+        -0.5108454036574466,
+        0.4889140596162172
+      ],
+      "size": [
+        0.005700007973641202,
+        0.010986767520290201,
+        0.0111443393350609
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_PP/0": {
+      "name": "left_middle_PP_visual",
+      "body": "left_middle_PP",
+      "mesh": "left_PP_visual",
+      "type": 7,
+      "pos": [
+        0.03008922810229948,
+        -0.0002849874560069775,
+        0.0009568999886772282
+      ],
+      "quat": [
+        0.5553523005331068,
+        0.4417927687497199,
+        0.5253031554076816,
+        0.46953122014598586
+      ],
+      "size": [
+        0.010024200869538846,
+        0.011565529571083403,
+        0.026142322529780344
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_PP/1": {
+      "name": "left_middle_PP",
+      "body": "left_middle_PP",
+      "mesh": "left_PP",
+      "type": 7,
+      "pos": [
+        0.030643502891087412,
+        5.841800219940172e-06,
+        0.00047738417387794733
+      ],
+      "quat": [
+        0.5060628036210544,
+        0.49456451141736224,
+        0.496357579389863,
+        0.5029269690719947
+      ],
+      "size": [
+        0.009375167695999819,
+        0.011427077816780084,
+        0.02355336008648192
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_MP/0": {
+      "name": "left_middle_MP_visual",
+      "body": "left_middle_MP",
+      "mesh": "left_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788418,
+        -0.0013027561187362996,
+        -1.8719985140355701e-07
+      ],
+      "quat": [
+        -0.034774042554561124,
+        0.7062681966164769,
+        0.03448513615060789,
+        0.7062483810935081
+      ],
+      "size": [
+        0.008560273926029491,
+        0.010829349359394789,
+        0.019130016742307476
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_MP/1": {
+      "name": "left_middle_MP",
+      "body": "left_middle_MP",
+      "mesh": "left_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313017,
+        -0.0011539196264031795,
+        6.085282028803165e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749833,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277332,
+        0.018725147523376996
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_DP/0": {
+      "name": "left_middle_DP_visual",
+      "body": "left_middle_DP",
+      "mesh": "left_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_DP/1": {
+      "name": "left_middle_DP",
+      "body": "left_middle_DP",
+      "mesh": "left_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_DP/2": {
+      "name": "left_middle_elastomer_visual",
+      "body": "left_middle_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_middle_DP/3": {
+      "name": "left_middle_elastomer",
+      "body": "left_middle_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_MCP_VL/0": {
+      "name": "left_ring_MCP_VL_visual",
+      "body": "left_ring_MCP_VL",
+      "mesh": "left_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596996606871137,
+        0.00015114824093684164,
+        -4.925112638909662e-08
+      ],
+      "quat": [
+        0.4574930784074713,
+        0.5391699808168273,
+        -0.4574912177077164,
+        0.5391637976677882
+      ],
+      "size": [
+        0.005700147966963977,
+        0.011667314491556464,
+        0.011192180420755975
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_MCP_VL/1": {
+      "name": "left_ring_MCP_VL",
+      "body": "left_ring_MCP_VL",
+      "mesh": "MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034775031872,
+        0.00013585137129863825,
+        3.9367769743585215e-10
+      ],
+      "quat": [
+        0.5108457734378041,
+        0.4889137057113301,
+        -0.5108454036574466,
+        0.4889140596162172
+      ],
+      "size": [
+        0.005700007973641202,
+        0.010986767520290201,
+        0.0111443393350609
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_PP/0": {
+      "name": "left_ring_PP_visual",
+      "body": "left_ring_PP",
+      "mesh": "left_PP_visual",
+      "type": 7,
+      "pos": [
+        0.03008922810229948,
+        -0.0002849874560069775,
+        0.0009568999886772282
+      ],
+      "quat": [
+        0.5553523005331068,
+        0.4417927687497199,
+        0.5253031554076816,
+        0.46953122014598586
+      ],
+      "size": [
+        0.010024200869538846,
+        0.011565529571083403,
+        0.026142322529780344
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_PP/1": {
+      "name": "left_ring_PP",
+      "body": "left_ring_PP",
+      "mesh": "left_PP",
+      "type": 7,
+      "pos": [
+        0.030643502891087412,
+        5.841800219940172e-06,
+        0.00047738417387794733
+      ],
+      "quat": [
+        0.5060628036210544,
+        0.49456451141736224,
+        0.496357579389863,
+        0.5029269690719947
+      ],
+      "size": [
+        0.009375167695999819,
+        0.011427077816780084,
+        0.02355336008648192
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_MP/0": {
+      "name": "left_ring_MP_visual",
+      "body": "left_ring_MP",
+      "mesh": "left_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788418,
+        -0.0013027561187362996,
+        -1.8719985140355701e-07
+      ],
+      "quat": [
+        -0.034774042554561124,
+        0.7062681966164769,
+        0.03448513615060789,
+        0.7062483810935081
+      ],
+      "size": [
+        0.008560273926029491,
+        0.010829349359394789,
+        0.019130016742307476
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_MP/1": {
+      "name": "left_ring_MP",
+      "body": "left_ring_MP",
+      "mesh": "left_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313017,
+        -0.0011539196264031795,
+        6.085282028803165e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749833,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277332,
+        0.018725147523376996
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_DP/0": {
+      "name": "left_ring_DP_visual",
+      "body": "left_ring_DP",
+      "mesh": "left_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_DP/1": {
+      "name": "left_ring_DP",
+      "body": "left_ring_DP",
+      "mesh": "left_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_DP/2": {
+      "name": "left_ring_elastomer_visual",
+      "body": "left_ring_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_ring_DP/3": {
+      "name": "left_ring_elastomer",
+      "body": "left_ring_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_MC/0": {
+      "name": "left_pinky_MC_visual",
+      "body": "left_pinky_MC",
+      "mesh": "left_pinky_MC_visual",
+      "type": 7,
+      "pos": [
+        0.011887076060108708,
+        0.00596374331846971,
+        0.028952913147957463
+      ],
+      "quat": [
+        0.7217322507373028,
+        -0.01445160855666587,
+        -0.020712338423446552,
+        0.6917114342649152
+      ],
+      "size": [
+        0.013863656314395519,
+        0.024039758297077926,
+        0.0353941447068317
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_MC/1": {
+      "name": "left_pinky_MC",
+      "body": "left_pinky_MC",
+      "mesh": "left_pinky_MC",
+      "type": 7,
+      "pos": [
+        0.010798523886907866,
+        0.005988011634672476,
+        0.03351254204389715
+      ],
+      "quat": [
+        0.7096574342460421,
+        0.10615101679609315,
+        0.08127815067261585,
+        0.691745726315473
+      ],
+      "size": [
+        0.013803004372403378,
+        0.025926188688065097,
+        0.02768535813071673
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_MCP_VL/0": {
+      "name": "left_pinky_MCP_VL_visual",
+      "body": "left_pinky_MCP_VL",
+      "mesh": "left_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596996606871137,
+        0.00015114824093684164,
+        -4.925112638909662e-08
+      ],
+      "quat": [
+        0.4574930784074713,
+        0.5391699808168273,
+        -0.4574912177077164,
+        0.5391637976677882
+      ],
+      "size": [
+        0.005700147966963977,
+        0.011667314491556464,
+        0.011192180420755975
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_MCP_VL/1": {
+      "name": "left_pinky_MCP_VL",
+      "body": "left_pinky_MCP_VL",
+      "mesh": "MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034775031872,
+        0.00013585137129863825,
+        3.9367769743585215e-10
+      ],
+      "quat": [
+        0.5108457734378041,
+        0.4889137057113301,
+        -0.5108454036574466,
+        0.4889140596162172
+      ],
+      "size": [
+        0.005700007973641202,
+        0.010986767520290201,
+        0.0111443393350609
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_PP/0": {
+      "name": "left_pinky_PP_visual",
+      "body": "left_pinky_PP",
+      "mesh": "left_PP_visual",
+      "type": 7,
+      "pos": [
+        0.03008922810229948,
+        -0.0002849874560069775,
+        0.0009568999886772282
+      ],
+      "quat": [
+        0.5553523005331068,
+        0.4417927687497199,
+        0.5253031554076816,
+        0.46953122014598586
+      ],
+      "size": [
+        0.010024200869538846,
+        0.011565529571083403,
+        0.026142322529780344
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_PP/1": {
+      "name": "left_pinky_PP",
+      "body": "left_pinky_PP",
+      "mesh": "left_PP",
+      "type": 7,
+      "pos": [
+        0.030643502891087412,
+        5.841800219940172e-06,
+        0.00047738417387794733
+      ],
+      "quat": [
+        0.5060628036210544,
+        0.49456451141736224,
+        0.496357579389863,
+        0.5029269690719947
+      ],
+      "size": [
+        0.009375167695999819,
+        0.011427077816780084,
+        0.02355336008648192
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_MP/0": {
+      "name": "left_pinky_MP_visual",
+      "body": "left_pinky_MP",
+      "mesh": "left_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788418,
+        -0.0013027561187362996,
+        -1.8719985140355701e-07
+      ],
+      "quat": [
+        -0.034774042554561124,
+        0.7062681966164769,
+        0.03448513615060789,
+        0.7062483810935081
+      ],
+      "size": [
+        0.008560273926029491,
+        0.010829349359394789,
+        0.019130016742307476
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_MP/1": {
+      "name": "left_pinky_MP",
+      "body": "left_pinky_MP",
+      "mesh": "left_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313017,
+        -0.0011539196264031795,
+        6.085282028803165e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749833,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277332,
+        0.018725147523376996
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_DP/0": {
+      "name": "left_pinky_DP_visual",
+      "body": "left_pinky_DP",
+      "mesh": "left_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_DP/1": {
+      "name": "left_pinky_DP",
+      "body": "left_pinky_DP",
+      "mesh": "left_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_DP/2": {
+      "name": "left_pinky_elastomer_visual",
+      "body": "left_pinky_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "left_pinky_DP/3": {
+      "name": "left_pinky_elastomer",
+      "body": "left_pinky_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_hand_C_MC/0": {
+      "name": "right_hand_C_MC_visual",
+      "body": "right_hand_C_MC",
+      "mesh": "right_hand_C_MC_visual",
+      "type": 7,
+      "pos": [
+        -0.0014557999481761598,
+        0.005561090266450588,
+        0.04316004859688395
+      ],
+      "quat": [
+        0.9883572188152394,
+        -0.1498570517958991,
+        -0.024821002780542417,
+        -0.00876298258667666
+      ],
+      "size": [
+        0.025056998150180428,
+        0.040977927036325246,
+        0.06628180947770335
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_hand_C_MC/1": {
+      "name": "right_hand_C_MC",
+      "body": "right_hand_C_MC",
+      "mesh": "right_hand_C_MC",
+      "type": 7,
+      "pos": [
+        -0.001584388396432466,
+        0.0054076041466887236,
+        0.04022315390726135
+      ],
+      "quat": [
+        0.9732036943487207,
+        -0.22770799507392273,
+        -0.005571119326616683,
+        0.03150556958482964
+      ],
+      "size": [
+        0.026776613269311522,
+        0.04056371707885071,
+        0.05579202064515624
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_CMC_VL/0": {
+      "name": "",
+      "body": "right_thumb_CMC_VL",
+      "mesh": "right_thumb_CMC_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.0004907588595386283,
+        -0.0006205853661621591,
+        1.6643588332025015e-08
+      ],
+      "quat": [
+        0.33326507903900093,
+        0.6236396591052229,
+        -0.33328162772482,
+        0.6236435835518136
+      ],
+      "size": [
+        0.006250312086538395,
+        0.012774503026783858,
+        0.012581492439625367
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_MC/0": {
+      "name": "right_thumb_MC_visual",
+      "body": "right_thumb_MC",
+      "mesh": "right_thumb_MC_visual",
+      "type": 7,
+      "pos": [
+        0.03826202120767993,
+        -0.010496272734536285,
+        0.009736406356688605
+      ],
+      "quat": [
+        -0.21989035866375847,
+        0.69823331799774,
+        -0.1261315169353407,
+        0.6694843569794479
+      ],
+      "size": [
+        0.014978061760986575,
+        0.02096061612485995,
+        0.034980936577948235
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_MC/1": {
+      "name": "right_thumb_MC",
+      "body": "right_thumb_MC",
+      "mesh": "right_thumb_MC",
+      "type": 7,
+      "pos": [
+        0.03788751447711769,
+        -0.010500136062816497,
+        0.009996490609035473
+      ],
+      "quat": [
+        -0.22494675289076743,
+        0.69024908397342,
+        -0.15611477395382323,
+        0.6697636432287928
+      ],
+      "size": [
+        0.014827425186595645,
+        0.020489483465009246,
+        0.03359256653333439
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_MCP_VL/0": {
+      "name": "",
+      "body": "right_thumb_MCP_VL",
+      "mesh": "right_thumb_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.0020544449104774806,
+        -0.0003240668689713055,
+        -1.8981397981668258e-05
+      ],
+      "quat": [
+        0.5047557336002969,
+        0.4960593732994584,
+        -0.5037731145080867,
+        0.4953376592368074
+      ],
+      "size": [
+        0.005736127115243131,
+        0.010705762635977372,
+        0.011358590210586963
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_PP/0": {
+      "name": "right_thumb_PP_visual",
+      "body": "right_thumb_PP",
+      "mesh": "right_thumb_PP_visual",
+      "type": 7,
+      "pos": [
+        0.024793123105640417,
+        0.0004477619655224847,
+        -0.0012023064197060048
+      ],
+      "quat": [
+        0.49161389178308323,
+        0.5159758762448781,
+        0.4904955735674381,
+        0.5014965292501782
+      ],
+      "size": [
+        0.010470123944931081,
+        0.01164145780308914,
+        0.02128976276695638
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_PP/1": {
+      "name": "right_thumb_PP",
+      "body": "right_thumb_PP",
+      "mesh": "right_thumb_PP",
+      "type": 7,
+      "pos": [
+        0.025975183084391094,
+        7.090403948681553e-06,
+        -0.0010161576793680479
+      ],
+      "quat": [
+        0.504266141269657,
+        0.49482748467220755,
+        0.4912881526553709,
+        0.5094088438989475
+      ],
+      "size": [
+        0.0098386677271948,
+        0.011757495414511666,
+        0.02004184270298391
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_DP/0": {
+      "name": "right_thumb_DP_visual",
+      "body": "right_thumb_DP",
+      "mesh": "right_thumb_DP_visual",
+      "type": 7,
+      "pos": [
+        0.013875477752348821,
+        -0.003939972546151392,
+        1.5424750735884848e-06
+      ],
+      "quat": [
+        0.5453553220739932,
+        0.5453138114079416,
+        0.45005938416381974,
+        0.4501854845498703
+      ],
+      "size": [
+        0.010134501651411347,
+        0.00909957889399717,
+        0.018651169169194414
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_DP/1": {
+      "name": "right_thumb_DP",
+      "body": "right_thumb_DP",
+      "mesh": "right_thumb_DP",
+      "type": 7,
+      "pos": [
+        0.013959816340051613,
+        -0.003980611116858552,
+        2.1849797099489507e-06
+      ],
+      "quat": [
+        0.5384663512103657,
+        0.5385402108191716,
+        0.45820274478811934,
+        0.4583434024982513
+      ],
+      "size": [
+        0.010298586684544878,
+        0.009112368103165864,
+        0.01856574982996437
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_DP/2": {
+      "name": "right_thumb_elastomer_visual",
+      "body": "right_thumb_DP",
+      "mesh": "thumb_elastomer",
+      "type": 7,
+      "pos": [
+        0.022091711447077684,
+        0.0005724906928038431,
+        -1.8723283163270257e-06
+      ],
+      "quat": [
+        -0.31501789130231767,
+        0.3157057230281758,
+        -0.6331913890738251,
+        0.632583820066132
+      ],
+      "size": [
+        0.004726741295650313,
+        0.008138844213613864,
+        0.012527274668814597
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_thumb_DP/3": {
+      "name": "right_thumb_elastomer",
+      "body": "right_thumb_DP",
+      "mesh": "thumb_elastomer",
+      "type": 7,
+      "pos": [
+        0.022091711447077684,
+        0.0005724906928038431,
+        -1.8723283163270257e-06
+      ],
+      "quat": [
+        -0.31501789130231767,
+        0.3157057230281758,
+        -0.6331913890738251,
+        0.632583820066132
+      ],
+      "size": [
+        0.004726741295650313,
+        0.008138844213613864,
+        0.012527274668814597
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_MCP_VL/0": {
+      "name": "",
+      "body": "right_index_MCP_VL",
+      "mesh": "right_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596995409571824,
+        0.000248852020411524,
+        4.9251151231785034e-08
+      ],
+      "quat": [
+        0.5391638006806952,
+        0.45749121415870325,
+        -0.5391699838297067,
+        0.45749307485493185
+      ],
+      "size": [
+        0.0057001479669944845,
+        0.011667314582072801,
+        0.011192180413501467
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_MCP_VL/1": {
+      "name": "",
+      "body": "right_index_MCP_VL",
+      "mesh": "right_MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034145589424,
+        0.00026414884480311426,
+        -3.936796866267939e-10
+      ],
+      "quat": [
+        0.4889140752918615,
+        0.5108453886548191,
+        -0.48891372138735206,
+        0.5108457584347593
+      ],
+      "size": [
+        0.005700007973634999,
+        0.010986767419029864,
+        0.011144339353904405
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_PP/0": {
+      "name": "right_index_PP_visual",
+      "body": "right_index_PP",
+      "mesh": "right_PP_visual",
+      "type": 7,
+      "pos": [
+        0.030089229737889824,
+        0.00028498643691478835,
+        -0.0009568990801086659
+      ],
+      "quat": [
+        0.5253030151772191,
+        0.46953146090819187,
+        0.5553520510838518,
+        0.44179299317678516
+      ],
+      "size": [
+        0.010024193117501645,
+        0.01156552850928577,
+        0.026142320871795313
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_PP/1": {
+      "name": "right_index_PP",
+      "body": "right_index_PP",
+      "mesh": "right_PP",
+      "type": 7,
+      "pos": [
+        0.030646725710482346,
+        -6.97831736242539e-06,
+        -0.00047419464056373426
+      ],
+      "quat": [
+        0.4973677814432171,
+        0.5019317424625903,
+        0.5068420526973557,
+        0.49376203732998153
+      ],
+      "size": [
+        0.009390066527845735,
+        0.011429203822184713,
+        0.02365494030705839
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_MP/0": {
+      "name": "right_index_MP_visual",
+      "body": "right_index_MP",
+      "mesh": "right_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788442,
+        -0.0013027561187363018,
+        -1.8719985140309324e-07
+      ],
+      "quat": [
+        -0.03477404255456096,
+        0.7062681966164768,
+        0.034485136150607776,
+        0.7062483810935082
+      ],
+      "size": [
+        0.008560273926029498,
+        0.010829349359394794,
+        0.019130016742307496
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_MP/1": {
+      "name": "right_index_MP",
+      "body": "right_index_MP",
+      "mesh": "right_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313024,
+        -0.0011539196264031802,
+        6.085282028797924e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749778,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277333,
+        0.018725147523376985
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_DP/0": {
+      "name": "right_index_DP_visual",
+      "body": "right_index_DP",
+      "mesh": "right_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_DP/1": {
+      "name": "right_index_DP",
+      "body": "right_index_DP",
+      "mesh": "right_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_DP/2": {
+      "name": "right_index_elastomer_visual",
+      "body": "right_index_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_index_DP/3": {
+      "name": "right_index_elastomer",
+      "body": "right_index_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_MCP_VL/0": {
+      "name": "",
+      "body": "right_middle_MCP_VL",
+      "mesh": "right_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596995409571824,
+        0.000248852020411524,
+        4.9251151231785034e-08
+      ],
+      "quat": [
+        0.5391638006806952,
+        0.45749121415870325,
+        -0.5391699838297067,
+        0.45749307485493185
+      ],
+      "size": [
+        0.0057001479669944845,
+        0.011667314582072801,
+        0.011192180413501467
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_MCP_VL/1": {
+      "name": "",
+      "body": "right_middle_MCP_VL",
+      "mesh": "right_MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034145589424,
+        0.00026414884480311426,
+        -3.936796866267939e-10
+      ],
+      "quat": [
+        0.4889140752918615,
+        0.5108453886548191,
+        -0.48891372138735206,
+        0.5108457584347593
+      ],
+      "size": [
+        0.005700007973634999,
+        0.010986767419029864,
+        0.011144339353904405
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_PP/0": {
+      "name": "right_middle_PP_visual",
+      "body": "right_middle_PP",
+      "mesh": "right_PP_visual",
+      "type": 7,
+      "pos": [
+        0.030089229737889824,
+        0.00028498643691478835,
+        -0.0009568990801086659
+      ],
+      "quat": [
+        0.5253030151772191,
+        0.46953146090819187,
+        0.5553520510838518,
+        0.44179299317678516
+      ],
+      "size": [
+        0.010024193117501645,
+        0.01156552850928577,
+        0.026142320871795313
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_PP/1": {
+      "name": "right_middle_PP",
+      "body": "right_middle_PP",
+      "mesh": "right_PP",
+      "type": 7,
+      "pos": [
+        0.030646725710482346,
+        -6.97831736242539e-06,
+        -0.00047419464056373426
+      ],
+      "quat": [
+        0.4973677814432171,
+        0.5019317424625903,
+        0.5068420526973557,
+        0.49376203732998153
+      ],
+      "size": [
+        0.009390066527845735,
+        0.011429203822184713,
+        0.02365494030705839
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_MP/0": {
+      "name": "right_middle_MP_visual",
+      "body": "right_middle_MP",
+      "mesh": "right_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788442,
+        -0.0013027561187363018,
+        -1.8719985140309324e-07
+      ],
+      "quat": [
+        -0.03477404255456096,
+        0.7062681966164768,
+        0.034485136150607776,
+        0.7062483810935082
+      ],
+      "size": [
+        0.008560273926029498,
+        0.010829349359394794,
+        0.019130016742307496
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_MP/1": {
+      "name": "right_middle_MP",
+      "body": "right_middle_MP",
+      "mesh": "right_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313024,
+        -0.0011539196264031802,
+        6.085282028797924e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749778,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277333,
+        0.018725147523376985
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_DP/0": {
+      "name": "right_middle_DP_visual",
+      "body": "right_middle_DP",
+      "mesh": "right_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_DP/1": {
+      "name": "right_middle_DP",
+      "body": "right_middle_DP",
+      "mesh": "right_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_DP/2": {
+      "name": "right_middle_elastomer_visual",
+      "body": "right_middle_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_middle_DP/3": {
+      "name": "right_middle_elastomer",
+      "body": "right_middle_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261083967279487,
+        0.0017379052501998648,
+        -2.9128633474815186e-07
+      ],
+      "quat": [
+        -0.39031314711687926,
+        0.3902994712113115,
+        -0.589629774970853,
+        0.5896258970124295
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_MCP_VL/0": {
+      "name": "",
+      "body": "right_ring_MCP_VL",
+      "mesh": "right_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596995409571824,
+        0.000248852020411524,
+        4.9251151231785034e-08
+      ],
+      "quat": [
+        0.5391638006806952,
+        0.45749121415870325,
+        -0.5391699838297067,
+        0.45749307485493185
+      ],
+      "size": [
+        0.0057001479669944845,
+        0.011667314582072801,
+        0.011192180413501467
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_MCP_VL/1": {
+      "name": "",
+      "body": "right_ring_MCP_VL",
+      "mesh": "right_MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034145589424,
+        0.00026414884480311426,
+        -3.936796866267939e-10
+      ],
+      "quat": [
+        0.4889140752918615,
+        0.5108453886548191,
+        -0.48891372138735206,
+        0.5108457584347593
+      ],
+      "size": [
+        0.005700007973634999,
+        0.010986767419029864,
+        0.011144339353904405
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_PP/0": {
+      "name": "right_ring_PP_visual",
+      "body": "right_ring_PP",
+      "mesh": "right_PP_visual",
+      "type": 7,
+      "pos": [
+        0.030089229737889824,
+        0.00028498643691478835,
+        -0.0009568990801086659
+      ],
+      "quat": [
+        0.5253030151772191,
+        0.46953146090819187,
+        0.5553520510838518,
+        0.44179299317678516
+      ],
+      "size": [
+        0.010024193117501645,
+        0.01156552850928577,
+        0.026142320871795313
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_PP/1": {
+      "name": "right_ring_PP",
+      "body": "right_ring_PP",
+      "mesh": "right_PP",
+      "type": 7,
+      "pos": [
+        0.030646725710482346,
+        -6.97831736242539e-06,
+        -0.00047419464056373426
+      ],
+      "quat": [
+        0.4973677814432171,
+        0.5019317424625903,
+        0.5068420526973557,
+        0.49376203732998153
+      ],
+      "size": [
+        0.009390066527845735,
+        0.011429203822184713,
+        0.02365494030705839
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_MP/0": {
+      "name": "right_ring_MP_visual",
+      "body": "right_ring_MP",
+      "mesh": "right_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788442,
+        -0.0013027561187363018,
+        -1.8719985140309324e-07
+      ],
+      "quat": [
+        -0.03477404255456096,
+        0.7062681966164768,
+        0.034485136150607776,
+        0.7062483810935082
+      ],
+      "size": [
+        0.008560273926029498,
+        0.010829349359394794,
+        0.019130016742307496
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_MP/1": {
+      "name": "right_ring_MP",
+      "body": "right_ring_MP",
+      "mesh": "right_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313024,
+        -0.0011539196264031802,
+        6.085282028797924e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749778,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277333,
+        0.018725147523376985
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_DP/0": {
+      "name": "right_ring_DP_visual",
+      "body": "right_ring_DP",
+      "mesh": "right_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_DP/1": {
+      "name": "right_ring_DP",
+      "body": "right_ring_DP",
+      "mesh": "right_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_DP/2": {
+      "name": "right_ring_elastomer_visual",
+      "body": "right_ring_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_ring_DP/3": {
+      "name": "right_ring_elastomer",
+      "body": "right_ring_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_MC/0": {
+      "name": "right_pinky_MC_visual",
+      "body": "right_pinky_MC",
+      "mesh": "right_pinky_MC_visual",
+      "type": 7,
+      "pos": [
+        0.011444310046948082,
+        0.006072392101742944,
+        -0.02772352257549663
+      ],
+      "quat": [
+        0.7212619818848188,
+        0.006719961835700113,
+        0.02090808766143569,
+        0.692314124852912
+      ],
+      "size": [
+        0.013827345705980919,
+        0.023897857626505162,
+        0.034295987192753875
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_MC/1": {
+      "name": "right_pinky_MC",
+      "body": "right_pinky_MC",
+      "mesh": "right_pinky_MC",
+      "type": 7,
+      "pos": [
+        0.010798523886911974,
+        0.00598801163466734,
+        -0.03351254204388563
+      ],
+      "quat": [
+        0.7096574342455441,
+        -0.1061510167981635,
+        -0.08127815067398411,
+        0.691745726315505
+      ],
+      "size": [
+        0.01380300437240739,
+        0.025926188688153988,
+        0.027685358130812507
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_MCP_VL/0": {
+      "name": "",
+      "body": "right_pinky_MCP_VL",
+      "mesh": "right_MCP_VL_visual",
+      "type": 7,
+      "pos": [
+        -0.00026596995409571824,
+        0.000248852020411524,
+        4.9251151231785034e-08
+      ],
+      "quat": [
+        0.5391638006806952,
+        0.45749121415870325,
+        -0.5391699838297067,
+        0.45749307485493185
+      ],
+      "size": [
+        0.0057001479669944845,
+        0.011667314582072801,
+        0.011192180413501467
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_MCP_VL/1": {
+      "name": "",
+      "body": "right_pinky_MCP_VL",
+      "mesh": "right_MCP_VL",
+      "type": 7,
+      "pos": [
+        0.00020216034145589424,
+        0.00026414884480311426,
+        -3.936796866267939e-10
+      ],
+      "quat": [
+        0.4889140752918615,
+        0.5108453886548191,
+        -0.48891372138735206,
+        0.5108457584347593
+      ],
+      "size": [
+        0.005700007973634999,
+        0.010986767419029864,
+        0.011144339353904405
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_PP/0": {
+      "name": "right_pinky_PP_visual",
+      "body": "right_pinky_PP",
+      "mesh": "right_PP_visual",
+      "type": 7,
+      "pos": [
+        0.030089229737889824,
+        0.00028498643691478835,
+        -0.0009568990801086659
+      ],
+      "quat": [
+        0.5253030151772191,
+        0.46953146090819187,
+        0.5553520510838518,
+        0.44179299317678516
+      ],
+      "size": [
+        0.010024193117501645,
+        0.01156552850928577,
+        0.026142320871795313
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_PP/1": {
+      "name": "right_pinky_PP",
+      "body": "right_pinky_PP",
+      "mesh": "right_PP",
+      "type": 7,
+      "pos": [
+        0.030646725710482346,
+        -6.97831736242539e-06,
+        -0.00047419464056373426
+      ],
+      "quat": [
+        0.4973677814432171,
+        0.5019317424625903,
+        0.5068420526973557,
+        0.49376203732998153
+      ],
+      "size": [
+        0.009390066527845735,
+        0.011429203822184713,
+        0.02365494030705839
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_MP/0": {
+      "name": "right_pinky_MP_visual",
+      "body": "right_pinky_MP",
+      "mesh": "right_MP_visual",
+      "type": 7,
+      "pos": [
+        0.018375956653788442,
+        -0.0013027561187363018,
+        -1.8719985140309324e-07
+      ],
+      "quat": [
+        -0.03477404255456096,
+        0.7062681966164768,
+        0.034485136150607776,
+        0.7062483810935082
+      ],
+      "size": [
+        0.008560273926029498,
+        0.010829349359394794,
+        0.019130016742307496
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_MP/1": {
+      "name": "right_pinky_MP",
+      "body": "right_pinky_MP",
+      "mesh": "right_MP",
+      "type": 7,
+      "pos": [
+        0.017807904800313024,
+        -0.0011539196264031802,
+        6.085282028797924e-08
+      ],
+      "quat": [
+        -0.029529814961534784,
+        0.7065753225210707,
+        0.027377576222749778,
+        0.706491169055038
+      ],
+      "size": [
+        0.008570162395881535,
+        0.010505844838277333,
+        0.018725147523376985
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_DP/0": {
+      "name": "right_pinky_DP_visual",
+      "body": "right_pinky_DP",
+      "mesh": "right_DP_visual",
+      "type": 7,
+      "pos": [
+        0.01236828567410663,
+        -0.0037163638861792176,
+        -3.2124525209128397e-06
+      ],
+      "quat": [
+        0.5272527570016707,
+        0.5266317675248409,
+        0.47148121288319933,
+        0.47156015264861995
+      ],
+      "size": [
+        0.00892781101042741,
+        0.007642261251858778,
+        0.015196323408135582
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_DP/1": {
+      "name": "right_pinky_DP",
+      "body": "right_pinky_DP",
+      "mesh": "right_DP",
+      "type": 7,
+      "pos": [
+        0.012333520370202543,
+        -0.003571872581100371,
+        -3.796491152120078e-06
+      ],
+      "quat": [
+        0.5298039209086431,
+        0.5290870738522895,
+        0.4687400195814469,
+        0.46867629310115283
+      ],
+      "size": [
+        0.008723505398273506,
+        0.007629763116262685,
+        0.015236189812466263
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_DP/2": {
+      "name": "right_pinky_elastomer_visual",
+      "body": "right_pinky_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 0,
+      "conaffinity": 0,
+      "group": 1,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    },
+    "right_pinky_DP/3": {
+      "name": "right_pinky_elastomer",
+      "body": "right_pinky_DP",
+      "mesh": "elastomer",
+      "type": 7,
+      "pos": [
+        0.018261077016531454,
+        0.0017379782945218319,
+        -2.1824201278067522e-07
+      ],
+      "quat": [
+        -0.39031550562666195,
+        0.3902994712175062,
+        -0.5896282137432579,
+        0.5896258969827193
+      ],
+      "size": [
+        0.004794505771110031,
+        0.00683392978861559,
+        0.011767633393067474
+      ],
+      "contype": 1,
+      "conaffinity": 1,
+      "group": 3,
+      "condim": 3,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.06,
+        0.9
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin": 0.0,
+      "gap": 0.0,
+      "priority": 0,
+      "solmix": 1.0
+    }
+  },
+  "meshes": {
+    "left_hand_C_MC_visual": {
+      "vertices": 6900,
+      "hull_vertices": null
+    },
+    "left_hand_C_MC": {
+      "vertices": 1743,
+      "hull_vertices": 64
+    },
+    "left_thumb_CMC_VL_visual": {
+      "vertices": 3175,
+      "hull_vertices": null
+    },
+    "left_thumb_MC_visual": {
+      "vertices": 6725,
+      "hull_vertices": null
+    },
+    "left_thumb_MC": {
+      "vertices": 1710,
+      "hull_vertices": 64
+    },
+    "left_thumb_MCP_VL_visual": {
+      "vertices": 3007,
+      "hull_vertices": null
+    },
+    "left_thumb_PP_visual": {
+      "vertices": 9301,
+      "hull_vertices": null
+    },
+    "left_thumb_PP": {
+      "vertices": 839,
+      "hull_vertices": 64
+    },
+    "left_thumb_DP_visual": {
+      "vertices": 3363,
+      "hull_vertices": null
+    },
+    "left_thumb_DP": {
+      "vertices": 1896,
+      "hull_vertices": 64
+    },
+    "thumb_elastomer": {
+      "vertices": 2115,
+      "hull_vertices": 64
+    },
+    "left_MCP_VL_visual": {
+      "vertices": 3223,
+      "hull_vertices": null
+    },
+    "MCP_VL": {
+      "vertices": 753,
+      "hull_vertices": 64
+    },
+    "left_PP_visual": {
+      "vertices": 6544,
+      "hull_vertices": null
+    },
+    "left_PP": {
+      "vertices": 826,
+      "hull_vertices": 64
+    },
+    "left_MP_visual": {
+      "vertices": 3985,
+      "hull_vertices": null
+    },
+    "left_MP": {
+      "vertices": 369,
+      "hull_vertices": 64
+    },
+    "left_DP_visual": {
+      "vertices": 3985,
+      "hull_vertices": null
+    },
+    "left_DP": {
+      "vertices": 1953,
+      "hull_vertices": 64
+    },
+    "elastomer": {
+      "vertices": 1500,
+      "hull_vertices": 64
+    },
+    "left_pinky_MC_visual": {
+      "vertices": 1940,
+      "hull_vertices": null
+    },
+    "left_pinky_MC": {
+      "vertices": 421,
+      "hull_vertices": 64
+    },
+    "right_hand_C_MC_visual": {
+      "vertices": 6928,
+      "hull_vertices": null
+    },
+    "right_hand_C_MC": {
+      "vertices": 1743,
+      "hull_vertices": 64
+    },
+    "right_thumb_CMC_VL_visual": {
+      "vertices": 3175,
+      "hull_vertices": null
+    },
+    "right_thumb_MC_visual": {
+      "vertices": 7380,
+      "hull_vertices": null
+    },
+    "right_thumb_MC": {
+      "vertices": 1497,
+      "hull_vertices": 64
+    },
+    "right_thumb_MCP_VL_visual": {
+      "vertices": 3007,
+      "hull_vertices": null
+    },
+    "right_thumb_PP_visual": {
+      "vertices": 8543,
+      "hull_vertices": null
+    },
+    "right_thumb_PP": {
+      "vertices": 860,
+      "hull_vertices": 64
+    },
+    "right_thumb_DP_visual": {
+      "vertices": 3363,
+      "hull_vertices": null
+    },
+    "right_thumb_DP": {
+      "vertices": 1896,
+      "hull_vertices": 64
+    },
+    "right_MCP_VL_visual": {
+      "vertices": 3223,
+      "hull_vertices": null
+    },
+    "right_MCP_VL": {
+      "vertices": 753,
+      "hull_vertices": 64
+    },
+    "right_PP_visual": {
+      "vertices": 6552,
+      "hull_vertices": null
+    },
+    "right_PP": {
+      "vertices": 819,
+      "hull_vertices": 64
+    },
+    "right_MP_visual": {
+      "vertices": 3985,
+      "hull_vertices": null
+    },
+    "right_MP": {
+      "vertices": 369,
+      "hull_vertices": 64
+    },
+    "right_DP_visual": {
+      "vertices": 3985,
+      "hull_vertices": null
+    },
+    "right_DP": {
+      "vertices": 1953,
+      "hull_vertices": 64
+    },
+    "right_pinky_MC_visual": {
+      "vertices": 2191,
+      "hull_vertices": null
+    },
+    "right_pinky_MC": {
+      "vertices": 420,
+      "hull_vertices": 64
+    }
+  },
+  "excluded_body_pairs": [
+    [
+      "left_hand_C_MC",
+      "left_hand_C_MC"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_thumb_CMC_VL"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_thumb_MC"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_index_MCP_VL"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_index_PP"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_middle_MCP_VL"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_middle_PP"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_ring_MCP_VL"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_ring_PP"
+    ],
+    [
+      "left_hand_C_MC",
+      "left_pinky_MC"
+    ],
+    [
+      "left_thumb_MC",
+      "left_thumb_MCP_VL"
+    ],
+    [
+      "left_thumb_MC",
+      "left_thumb_PP"
+    ],
+    [
+      "left_thumb_MCP_VL",
+      "left_thumb_PP"
+    ],
+    [
+      "left_thumb_PP",
+      "left_thumb_DP"
+    ],
+    [
+      "left_index_MCP_VL",
+      "left_index_PP"
+    ],
+    [
+      "left_index_PP",
+      "left_index_MP"
+    ],
+    [
+      "left_index_MP",
+      "left_index_DP"
+    ],
+    [
+      "left_middle_MCP_VL",
+      "left_middle_PP"
+    ],
+    [
+      "left_middle_PP",
+      "left_middle_MP"
+    ],
+    [
+      "left_middle_MP",
+      "left_middle_DP"
+    ],
+    [
+      "left_ring_MCP_VL",
+      "left_ring_PP"
+    ],
+    [
+      "left_ring_PP",
+      "left_ring_MP"
+    ],
+    [
+      "left_ring_MP",
+      "left_ring_DP"
+    ],
+    [
+      "left_pinky_MC",
+      "left_pinky_MCP_VL"
+    ],
+    [
+      "left_pinky_MC",
+      "left_pinky_PP"
+    ],
+    [
+      "left_pinky_MCP_VL",
+      "left_pinky_PP"
+    ],
+    [
+      "left_pinky_PP",
+      "left_pinky_MP"
+    ],
+    [
+      "left_pinky_MP",
+      "left_pinky_DP"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_hand_C_MC"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_thumb_CMC_VL"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_thumb_MC"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_index_MCP_VL"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_index_PP"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_middle_MCP_VL"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_middle_PP"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_ring_MCP_VL"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_ring_PP"
+    ],
+    [
+      "right_hand_C_MC",
+      "right_pinky_MC"
+    ],
+    [
+      "right_thumb_MC",
+      "right_thumb_MCP_VL"
+    ],
+    [
+      "right_thumb_MC",
+      "right_thumb_PP"
+    ],
+    [
+      "right_thumb_MCP_VL",
+      "right_thumb_PP"
+    ],
+    [
+      "right_thumb_PP",
+      "right_thumb_DP"
+    ],
+    [
+      "right_index_MCP_VL",
+      "right_index_PP"
+    ],
+    [
+      "right_index_PP",
+      "right_index_MP"
+    ],
+    [
+      "right_index_MP",
+      "right_index_DP"
+    ],
+    [
+      "right_middle_MCP_VL",
+      "right_middle_PP"
+    ],
+    [
+      "right_middle_PP",
+      "right_middle_MP"
+    ],
+    [
+      "right_middle_MP",
+      "right_middle_DP"
+    ],
+    [
+      "right_ring_MCP_VL",
+      "right_ring_PP"
+    ],
+    [
+      "right_ring_PP",
+      "right_ring_MP"
+    ],
+    [
+      "right_ring_MP",
+      "right_ring_DP"
+    ],
+    [
+      "right_pinky_MC",
+      "right_pinky_MCP_VL"
+    ],
+    [
+      "right_pinky_MC",
+      "right_pinky_PP"
+    ],
+    [
+      "right_pinky_MCP_VL",
+      "right_pinky_PP"
+    ],
+    [
+      "right_pinky_PP",
+      "right_pinky_MP"
+    ],
+    [
+      "right_pinky_MP",
+      "right_pinky_DP"
+    ]
+  ]
+}

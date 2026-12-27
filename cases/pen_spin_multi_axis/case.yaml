@@ -1,0 +1,10 @@
+title: Pen spinning
+motion: The fingers of the right hand keep turning a pen about changing axes, about four and a half turns in 12 seconds, without dropping it.
+order: 1
+share: true
+source:
+  name: TopoRetarget (CoRL 2026)
+  url: https://github.com/wuji-technology/toporetarget
+  license: MIT
+  converter: tools/convert/toporetarget.py
+notes: The source has 21 hand landmarks and no MANO hand; the hand was fitted to them (mean fingertip error 1.0 mm). The pen weighs 25.5 g according to the source, which did not weigh it.

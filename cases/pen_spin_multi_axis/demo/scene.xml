@@ -1,0 +1,26 @@
+<mujoco model="h2r_human_demo">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" fusestatic="false" meshdir="." />
+  <option timestep="0.0033333333333333335" gravity="0 0 -9.8100000000000005" integrator="implicitfast" solver="Newton" iterations="20" ls_iterations="50" tolerance="1e-08" cone="elliptic" impratio="10.0">
+    <flag nativeccd="enable" multiccd="enable" />
+  </option>
+  <default>
+    <geom friction="1 0.0050000000000000001 0.0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" margin="0.0" gap="0.0" contype="1" conaffinity="1" density="0" />
+  </default>
+  <asset>
+    <mesh name="pen_visual" file="meshes/pen_visual.obj" />
+  </asset>
+  <worldbody>
+    <geom name="table" type="box" group="3" pos="-0.026259999999999999 0.0029099999999999998 0.73999999999999999" size="0.43976500000000002 0.44083499999999998 0.01" rgba="0.55 0.48 0.40 1" />
+    <geom name="floor" type="plane" group="3" size="0 0 1" pos="0 0 0" rgba="0.62 0.62 0.60 1" />
+    <body name="object_pen" pos="-0.003437235951423645 -0.00067034363746643066 1.1617491213321687" quat="-0.16581996099417246 -0.038562324628721577 0.345549798598485 0.92282827456882077">
+      <freejoint name="object_pen_free" />
+      <inertial pos="0 0 0" mass="0.0255" quat="1 0 0 0" diaginertia="7.1603600000000005e-07 0.00010320800000000001 0.00010320800000000001" />
+      <geom name="pen_visual" type="mesh" mesh="pen_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+      <geom name="pen_collision_0" type="capsule" size="0.0074999999999999997 0.10249999940395355" pos="0 0 0" quat="0.70710678118654757 0 0.70710678118654746 0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+    </body>
+  </worldbody>
+  <contact />
+  <keyframe>
+    <key name="reference_initial" qpos="-0.003437235951423645 -0.00067034363746643066 1.1617491213321687 -0.16581996099417246 -0.038562324628721577 0.345549798598485 0.92282827456882077" />
+  </keyframe>
+</mujoco>

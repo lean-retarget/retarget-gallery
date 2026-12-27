@@ -1,0 +1,72 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: pen_spin_multi_axis
+sequence: pen_spin_multi_axis
+start: 9
+end: 619
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    pen:
+      source_id: pen
+      mass_kg: 0.0255
+      com_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      inertia_kg_m2:
+      - - 7.16036e-07
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.000103208
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.000103208
+      provenance: benchmark_nominal
+      basis: Mass from asset.json of the source, which is not a weighing; inertia of the uniform solid mesh
+      collision_primitive:
+        type: capsule
+        radius_m: 0.0075
+        half_length_m: 0.10249999940395355
+        pos_m:
+        - 0.0
+        - 0.0
+        - 0.0
+        quat_wxyz:
+        - 0.7071067811865476
+        - 0.0
+        - 0.7071067811865475
+        - 0.0
+        basis: Capsule with the radius and the full length of the object
+  roots:
+  - pen
+  joints: {}
+  scoring_parts:
+  - pen
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: -0.1604
+    center_xy_m:
+    - -0.02626
+    - 0.00291
+    size_xy_m:
+    - 0.87953
+    - 0.88167
+evidence:
+  source: TopoRetarget release v2026.10.23, pen_spin/rawdata/03_continuous_multi_axis/clip_002
+  mano_fit:
+    mean: 1.02
+    p95: 3.94
+    max: 7.07
+  table: 'The source has no table: nominal floor 0.30 m below the lowest point'
