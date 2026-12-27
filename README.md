@@ -10,7 +10,7 @@ Every case goes through the same recipe with the same default settings: kinemati
 | Case | Human and robot | Robot | Successful runs | AUC10 | Pipeline time |
 | --- | --- | --- | ---: | ---: | ---: |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | ![Pen spinning](cases/pen_spin_multi_axis/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 30/30 (3 trainings)<br>10/10 | 97.2<br>95.6 | 9 min<br>9 min |
-| [Cutting with scissors](cases/scissors/README.md)<br><sub>ARCTIC (CVPR 2023)</sub> | ![Cutting with scissors](cases/scissors/preview.webp) | Sharpa Wave | 20/20 (2 trainings) | 95.4 | 15 min |
+| [Cutting with scissors](cases/scissors/README.md)<br><sub>ARCTIC (CVPR 2023)</sub> | ![Cutting with scissors](cases/scissors/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 20/20 (2 trainings)<br>10/10 | 95.4<br>95.7 | 15 min<br>24 min |
 | [Writing by hand](cases/handwriting/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Writing by hand](cases/handwriting/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 30/30 (3 trainings)<br>10/10 | 96.9<br>97.3 | 10 min<br>10 min |
 | [A lab procedure of 38 seconds](cases/lab_procedure/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![A lab procedure of 38 seconds](cases/lab_procedure/preview.webp) | Sharpa Wave | 10/10 | 94.0 | 18 min |
 | [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | ![Driving a screw](cases/screwdriver/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 30/30 (3 trainings)<br>10/10 | 96.3<br>96.0 | 8 min<br>7 min |
