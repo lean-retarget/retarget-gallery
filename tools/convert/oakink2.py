@@ -43,7 +43,7 @@ CASES = {
         note="The other objects are left out, and a plate takes the place of the shelf. The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",
         extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
     "lab_procedure": dict(
-        sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(645, 5564),
+        sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(1000, 5564),
         bodies={"bottle": (["O02@0015@00026"], .35, .97), "cap": (["O02@0015@00025"], .01, 1.15), "beaker": (["O02@0011@00003"], .12, 1.)},
         supports={"shelf": ((.385, -.03), (.14, .24), .1745, .012)},
         note="The other objects are left out, and a plate takes the place of the shelf. There is no liquid. The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",

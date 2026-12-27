@@ -16,6 +16,7 @@ Every case goes through the same recipe with the same default settings: kinemati
 | [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>0/10 | 94.0<br>51.5 | 10 min<br>37 min |
 | [Cutting a pear](cases/cut_pear/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Cutting a pear](cases/cut_pear/preview.webp) | Sharpa Wave | 10/10 | 87.4 | 16 min |
 | [Opening a bottle](cases/bottle_cap/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a bottle](cases/bottle_cap/preview.webp) | Sharpa Wave | 10/10 | 93.4 | 10 min |
+| [Opening a lab bottle](cases/lab_bottle/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a lab bottle](cases/lab_bottle/preview.webp) | Sharpa Wave | 10/10 | 95.6 | 10 min |
 | [Changing a light bulb](cases/light_bulb/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Changing a light bulb](cases/light_bulb/preview.webp) | Sharpa Wave | 10/10 | 92.6 | 9 min |
 | [Stirring in a pot](cases/stir_fry/README.md)<br><sub>TACO (CVPR 2024)</sub> | ![Stirring in a pot](cases/stir_fry/preview.webp) | Sharpa Wave | 10/10 | 93.8 | 10 min |
 | [Screwing on a toy wheel](cases/screw_toy/README.md)<br><sub>TACO (CVPR 2024)</sub> | ![Screwing on a toy wheel](cases/screw_toy/preview.webp) | Sharpa Wave | 10/10 | 93.2 | 12 min |
