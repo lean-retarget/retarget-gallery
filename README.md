@@ -14,9 +14,11 @@ Every case goes through the same recipe with the same default settings: kinemati
 | [Sharpening a pencil](cases/pencil_sharpener/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Sharpening a pencil](cases/pencil_sharpener/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 98.9<br>98.8 | 6 min<br>11 min |
 | [Playing a recorder](cases/flute/README.md)<br><sub>GigaHands (CVPR 2025)</sub> | ![Playing a recorder](cases/flute/preview.webp) | Sharpa Wave | 10/10 | 97.1 | 9 min |
 | [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>0/10 | 94.0<br>51.5 | 10 min<br>37 min |
+| [Cutting a pear](cases/cut_pear/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Cutting a pear](cases/cut_pear/preview.webp) | Sharpa Wave | 10/10 | 87.4 | 16 min |
 | [Opening a bottle](cases/bottle_cap/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a bottle](cases/bottle_cap/preview.webp) | Sharpa Wave | 10/10 | 93.4 | 10 min |
 | [Changing a light bulb](cases/light_bulb/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Changing a light bulb](cases/light_bulb/preview.webp) | Sharpa Wave | 10/10 | 92.6 | 9 min |
 | [Stirring in a pot](cases/stir_fry/README.md)<br><sub>TACO (CVPR 2024)</sub> | ![Stirring in a pot](cases/stir_fry/preview.webp) | Sharpa Wave | 10/10 | 93.8 | 10 min |
+| [Screwing on a toy wheel](cases/screw_toy/README.md)<br><sub>TACO (CVPR 2024)</sub> | ![Screwing on a toy wheel](cases/screw_toy/preview.webp) | Sharpa Wave | 10/10 | 93.2 | 12 min |
 <!-- /cases -->
 
 "Successful runs" counts the runs in which the objects follow the demonstration in every frame (SR-Obj-Max). AUC10 is the tracking accuracy, 100 is perfect. "Pipeline time" is the time from the demonstration to the trained controller on one RTX 5090.
