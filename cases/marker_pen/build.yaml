@@ -1,0 +1,58 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: marker_pen
+sequence: marker_pen
+start: 0
+end: 450
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    pen:
+      source_id: pen
+      mass_kg: 0.03
+      com_m:
+      - -2.80841e-05
+      - 0.00405206
+      - 2.02171e-05
+      inertia_kg_m2:
+      - - 4.38149e-05
+        - 1.94398e-08
+        - -1.66083e-09
+      - - 1.94398e-08
+        - 1.0485e-06
+        - -1.66002e-08
+      - - -1.66083e-09
+        - -1.66002e-08
+        - 4.38347e-05
+      provenance: benchmark_nominal
+      basis: Mass from the environment of the source; inertia of the uniform solid mesh
+  roots:
+  - pen
+  joints: {}
+  scoring_parts:
+  - pen
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: 0.0
+    center_xy_m:
+    - 0.27495
+    - -0.13722
+    size_xy_m:
+    - 0.59016
+    - 0.73275
+evidence:
+  source: DexTaG, dextag_trajectories.zip, marker_pen/20260201_164414_721146
+  mano_fit:
+    mean: 0.17
+    p95: 0.44
+    max: 1.81
+  table: Lowest point of the resting object

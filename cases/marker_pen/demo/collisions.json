@@ -1,0 +1,512 @@
+{
+  "format": "h2r-collisions-v1",
+  "parameters": {
+    "enabled": false,
+    "sampling": "output_frames",
+    "group_by": "physical_object_id",
+    "exclude_same_object": true,
+    "include_fixed": true,
+    "max_penetration_m": 0.01
+  },
+  "backend": "mujoco",
+  "mujoco_version": "4.0.1",
+  "groups": {
+    "pen": {
+      "body_names": [
+        "object_pen"
+      ],
+      "source_ids": [
+        "pen"
+      ],
+      "geom_ids": [
+        3,
+        4
+      ],
+      "missing_geometry": []
+    },
+    "world:table": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        0
+      ],
+      "missing_geometry": []
+    },
+    "world:floor": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        1
+      ],
+      "missing_geometry": []
+    }
+  },
+  "geom_mapping": [
+    {
+      "geom_id": 3,
+      "geom_name": "pen_collision_0",
+      "body_name": "object_pen",
+      "source_id": "pen",
+      "physical_object_id": "pen"
+    },
+    {
+      "geom_id": 4,
+      "geom_name": "pen_collision_1",
+      "body_name": "object_pen",
+      "source_id": "pen",
+      "physical_object_id": "pen"
+    },
+    {
+      "geom_id": 0,
+      "geom_name": "table",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:table"
+    },
+    {
+      "geom_id": 1,
+      "geom_name": "floor",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:floor"
+    }
+  ],
+  "distance_query": "mj_geomDistance(distmax=1e-6); retry native CCD zero with libccd on unchanged geometry",
+  "pairs": [
+    [
+      "pen",
+      "world:table"
+    ],
+    [
+      "pen",
+      "world:floor"
+    ],
+    [
+      "world:table",
+      "world:floor"
+    ]
+  ],
+  "frames_checked": 0,
+  "status": "disabled",
+  "worst": null,
+  "unresolved": [],
+  "passed": null,
+  "scope": "Every output frame; maximum local convex penetration. No between-frame or insertion conclusion.",
+  "arrays": {
+    "depth_m": {
+      "shape": [
+        450,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "query_valid": {
+      "shape": [
+        450,
+        3
+      ],
+      "dtype": "bool"
+    },
+    "exceeds": {
+      "shape": [
+        450,
+        3
+      ],
+      "dtype": "bool"
+    },
+    "worst_geom_ids": {
+      "shape": [
+        450,
+        3,
+        2
+      ],
+      "dtype": "int64"
+    },
+    "time_s": {
+      "shape": [
+        450
+      ],
+      "dtype": "float64"
+    },
+    "source_time_s": {
+      "shape": [
+        450
+      ],
+      "dtype": "float64"
+    }
+  },
+  "inputs": {
+    "mesh_files": {
+      "pen_visual.obj": "947781afde2539d4fd6fdb4b689d405bb6ae3d148302134afda72ce2db1d7798",
+      "pen_collision_000.obj": "859925b19bb1c09779f02afd873d31ffdf6ae30550ec1ed7357981c4c9361907",
+      "pen_collision_001.obj": "32e47a21e0407f190f93a633bbc20f497f0062e568cffb43b9eb080da0002ad0"
+    },
+    "compiled": {
+      "mujoco_version": "4.0.1",
+      "parts": {
+        "pen": {
+          "mass_kg": 0.03,
+          "com_m": [
+            -2.80841e-05,
+            0.00405206,
+            2.02171e-05
+          ],
+          "inertia_kg_m2": [
+            [
+              4.38149e-05,
+              1.9439800000014016e-08,
+              -1.6608300000017145e-09
+            ],
+            [
+              1.9439800000014012e-08,
+              1.0484999999999913e-06,
+              -1.6600200000000887e-08
+            ],
+            [
+              -1.660830000001482e-09,
+              -1.6600200000000887e-08,
+              4.3834699999999996e-05
+            ]
+          ]
+        }
+      },
+      "geoms": {
+        "table": {
+          "type": 6,
+          "size": [
+            0.29508,
+            0.366375,
+            0.01
+          ],
+          "pos": [
+            0.27495,
+            -0.13722,
+            0.74
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "floor": {
+          "type": 0,
+          "size": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "pen_visual": {
+          "type": 7,
+          "size": [
+            0.010062589394620123,
+            0.010103864081567953,
+            0.06861636348804975
+          ],
+          "pos": [
+            -2.3959626692162014e-05,
+            0.0036104000385810855,
+            1.2491841488922747e-05
+          ],
+          "quat": [
+            0.4819284764231498,
+            0.4824605289484603,
+            -0.5171472287184341,
+            0.5172383642461953
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "pen_collision_0": {
+          "type": 7,
+          "size": [
+            0.00987358290707285,
+            0.009981680357647089,
+            0.018952056775719595
+          ],
+          "pos": [
+            -7.567905750155005e-05,
+            0.047184509109054175,
+            3.4741208329549776e-05
+          ],
+          "quat": [
+            0.5136871052076342,
+            0.5147171657834809,
+            -0.48498979613763915,
+            0.48577432500451867
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "pen_collision_1": {
+          "type": 7,
+          "size": [
+            0.008129626460052074,
+            0.008201912054371083,
+            0.04664532732108197
+          ],
+          "pos": [
+            -1.6125743813946405e-05,
+            -0.01857987771772424,
+            -3.707602820973194e-05
+          ],
+          "quat": [
+            0.48087226191141563,
+            0.4804064008052167,
+            -0.5185663115777104,
+            0.5187104570820488
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        }
+      },
+      "options": {
+        "timestep": 0.0033333333333333335,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "integrator": 3,
+        "solver": 2,
+        "iterations": 20,
+        "ls_iterations": 50,
+        "tolerance": 1e-08,
+        "cone": 1,
+        "impratio": 10.0,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "collision_rules": {
+        "floor": "static_plane",
+        "table": "static_box",
+        "excluded_body_pairs": []
+      },
+      "structure": {
+        "bodies": {
+          "pen": {
+            "source_id": "pen",
+            "mass_kg": 0.03,
+            "com_m": [
+              -2.80841e-05,
+              0.00405206,
+              2.02171e-05
+            ],
+            "inertia_kg_m2": [
+              [
+                4.38149e-05,
+                1.94398e-08,
+                -1.66083e-09
+              ],
+              [
+                1.94398e-08,
+                1.0485e-06,
+                -1.66002e-08
+              ],
+              [
+                -1.66083e-09,
+                -1.66002e-08,
+                4.38347e-05
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass from the environment of the source; inertia of the uniform solid mesh"
+          }
+        },
+        "roots": [
+          "pen"
+        ],
+        "joints": {},
+        "scoring_parts": [
+          "pen"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        },
+        "fixed_bodies": {}
+      },
+      "body_frames": {
+        "pen": {
+          "pos_m": [
+            0.28742142689413774,
+            -0.058412583347535636,
+            0.7613270415538476
+          ],
+          "quat_wxyz": [
+            0.08376701822371534,
+            0.4403182006979395,
+            -0.03190043981531419,
+            0.8933562171561948
+          ],
+          "parent": "world"
+        }
+      },
+      "joints": {},
+      "roots": {
+        "pen": {
+          "type": 0,
+          "damping": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "armature": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "source_window": [
+      0,
+      450
+    ],
+    "reference_sha256": "38333f50a6a9360c792f0f41a9e2abf8f2d5ef99f0c73b2d1361bde0bb7bc16a",
+    "quality_sha256": "b0c73c6d816938ea561a939ef321b8eebc23178f9b5f24e8883073ce0d915f05"
+  },
+  "array_sha256": "51a0f871575956129d659e1bcf3c5f912b168287440f2824663ef3796b0ef00d"
+}

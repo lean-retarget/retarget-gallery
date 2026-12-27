@@ -9,8 +9,12 @@ Every case goes through the same recipe with the same default settings: kinemati
 | --- | --- | --- | --- | --- |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) | 5.8 min (RTX 4090)<br>AUC10 96.7 | 8.6 min (RTX 4090)<br>AUC10 97.4 |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) | 6.1 min (RTX 4090)<br>AUC10 95.7 | 9.1 min (RTX 4090)<br>AUC10 96.4 |
+| [Writing with a marker pen](cases/marker_pen/README.md)<br><sub>DexTaG (2026)</sub> | Sharpa Wave | ![Writing with a marker pen with the Sharpa Wave](cases/marker_pen/preview.webp) | 5.9 min (RTX 4090)<br>AUC10 94.3 | 8.6 min (RTX 4090)<br>AUC10 95.6 |
+| [Writing with a marker pen](cases/marker_pen/README.md)<br><sub>DexTaG (2026)</sub> | Wuji Hand 2.2 | ![Writing with a marker pen with the Wuji Hand 2.2](cases/marker_pen/preview-wuji.webp) | 6.2 min (RTX 4090)<br>AUC10 94.9 | 10.7 min (RTX 4090)<br>AUC10 96.8 |
 | [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND, from ARCTIC (CVPR 2023)</sub> | Sharpa Wave | ![Cutting with scissors with the Sharpa Wave](cases/scissors_right/preview.webp) | 6.7 min (RTX 4090)<br>AUC10 97.4 | 10.1 min (RTX 4090)<br>AUC10 97.7 |
 | [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND, from ARCTIC (CVPR 2023)</sub> | Wuji Hand 2.2 | ![Cutting with scissors with the Wuji Hand 2.2](cases/scissors_right/preview-wuji.webp) | 6.3 min (RTX 4090)<br>AUC10 95.8 | 13.3 min (RTX 4090)<br>AUC10 97.3 |
+| [Swinging a hammer](cases/hammer/README.md)<br><sub>DexTaG (2026)</sub> | Sharpa Wave | ![Swinging a hammer with the Sharpa Wave](cases/hammer/preview.webp) | 4.6 min (RTX 4090)<br>AUC10 94.2 | 9.0 min (RTX 4090)<br>AUC10 97.4 |
+| [Swinging a hammer](cases/hammer/README.md)<br><sub>DexTaG (2026)</sub> | Wuji Hand 2.2 | ![Swinging a hammer with the Wuji Hand 2.2](cases/hammer/preview-wuji.webp) | 5.1 min (RTX 4090)<br>AUC10 90.1 | 10.1 min (RTX 4090)<br>AUC10 94.5 |
 | [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) | 3.0 min (RTX 4090)<br>AUC10 85.6 | 7.4 min (RTX 4090)<br>AUC10 96.4 |
 | [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 4.9 min (RTX 4090)<br>AUC10 95.8 | 8.4 min (RTX 4090)<br>AUC10 96.3 |
 <!-- /cases -->
@@ -31,7 +35,7 @@ cases/pen_spin_multi_axis/train.sh                # GPU 0; choose another one wi
 ROBOT=vw_free_wuji_hand2_2 cases/pen_spin_multi_axis/train.sh
 ```
 
-This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. Version 1.0.0 of LeanRetarget supports only the Sharpa hand; the Wuji hand needs a newer one.
+This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet.
 
 ## What a case contains
 

@@ -1,0 +1,14 @@
+title: Writing with a marker pen
+motion: The right hand picks up a pen that lies on the table, turns it in the hand into a writing grip, writes in the air, and puts the pen back.
+order: 1.5
+share: true
+camera: --azimuth -90 --elevation -20 --zoom 1.2 --colors pen=D2691E
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 5.9, auc10: 94.3}, converged: {minutes: 8.6, auc10: 95.6}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 6.2, auc10: 94.9}, converged: {minutes: 10.7, auc10: 96.8}}
+source:
+  name: DexTaG (2026)
+  url: https://github.com/UMass-Embodied-AGI/DexTaG
+  license: MIT
+  converter: tools/convert/dextag.py
+notes: "Clip marker_pen/20260201_164414_721146 of the 97 recordings with the pen. The source has the human fingertips but no MANO hand; the hand was fitted to them. The recorded hand and pen do not fit exactly: while the tactile glove feels a contact, the fingertips are about 16 mm away from the pen. So the pen was raised by 10 mm to the table, and the fingertips were moved to the surface of the pen whenever the glove feels a contact. Without this, the fingers of the robot do not reach the pen. The mass (30 g) is the one of the source."

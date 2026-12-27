@@ -1,0 +1,58 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: hammer
+sequence: hammer
+start: 0
+end: 429
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    hammer:
+      source_id: hammer
+      mass_kg: 0.25
+      com_m:
+      - -0.00340628
+      - 0.021109
+      - 2.46765e-05
+      inertia_kg_m2:
+      - - 0.00202959
+        - 2.96148e-05
+        - -1.01866e-08
+      - - 2.96148e-05
+        - 7.70731e-05
+        - -1.64448e-07
+      - - -1.01866e-08
+        - -1.64448e-07
+        - 0.00209263
+      provenance: benchmark_nominal
+      basis: Mass from the environment of the source; inertia of the uniform solid mesh
+  roots:
+  - hammer
+  joints: {}
+  scoring_parts:
+  - hammer
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: -0.01162
+    center_xy_m:
+    - 0.22278
+    - -0.03838
+    size_xy_m:
+    - 0.44134
+    - 0.58273
+evidence:
+  source: DexTaG, dextag_trajectories.zip, hammer_mixed/20260201_165742_567275
+  mano_fit:
+    mean: 0.31
+    p95: 1.04
+    max: 3.63
+  table: Lowest point of the resting object

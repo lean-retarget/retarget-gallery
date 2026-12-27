@@ -1,0 +1,124 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "hammer",
+  "object": "hammer",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    429
+  ],
+  "source_frame_count": 429,
+  "stop_exclusive": true,
+  "source_hz": 30.0,
+  "reference_hz": 30.0,
+  "speed": 1.0,
+  "duration_s": 14.266666666666667,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "Fitted to 5 fingertips and the joints of a Wuji hand (tools/convert/dextag.py); the source has no MANO hand"
+  },
+  "object_geometry": {
+    "part_order": [
+      "hammer"
+    ],
+    "source_ids": {
+      "hammer": "hammer"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:hammer/clip.json",
+      "sha256": "a2e5437ceaa2584693eb063b452b550f492ee321cc12274f6b2499ae58749a67"
+    },
+    "clip.npz": {
+      "path": "clip:hammer/clip.npz",
+      "sha256": "f72640ae913f4fd558ce40ad150ecee7bda0bfaaf52299d84fb6552b80a18f19"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "3acfd8c70402cc0aabe55b0b2f470a05c5959dcb4ab32baefbd89cbc90ef963e",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

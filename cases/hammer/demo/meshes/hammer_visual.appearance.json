@@ -1,0 +1,10 @@
+{
+  "format": "h2r-mesh-appearance-v1",
+  "source_mesh_sha256": "c212bf2747804fa31d981d3d6ab39b5670908310475cbeb448543f296044b9c7",
+  "mesh_sha256": "c06e86cc9e9a42b9f0bed6abaa99504720851d6f5fc7b76dd80d60a553f84924",
+  "unit_to_m": 1.0,
+  "status": "untextured",
+  "has_source_material": false,
+  "has_vertex_colors": false,
+  "reason": "Appearance is not converted"
+}

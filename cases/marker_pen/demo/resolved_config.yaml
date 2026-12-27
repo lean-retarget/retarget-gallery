@@ -1,0 +1,202 @@
+task:
+  hand_sides:
+  - right
+sampling:
+  frequency_hz: 30.0
+start: 0
+end: 450
+output_root: null
+collision_cache: null
+scene:
+  timestep_s: 0.0033333333333333335
+  nativeccd: true
+  multiccd: true
+  integrator: implicitfast
+  solver: Newton
+  iterations: 20
+  ls_iterations: 50
+  tolerance: 1.0e-08
+  cone: elliptic
+  impratio: 10.0
+  contact:
+    condim: 4
+    solref:
+    - 0.02
+    - 1.0
+    solimp:
+    - 0.9
+    - 0.95
+    - 0.001
+    - 0.5
+    - 2.0
+    margin_m: 0.0
+    gap_m: 0.0
+    friction:
+    - 1.0
+    - 0.005
+    - 0.0001
+  gravity_m_s2:
+  - 0.0
+  - 0.0
+  - -9.81
+  table:
+    center_xy_m:
+    - 0.27495
+    - -0.13722
+    size_xy_m:
+    - 0.59016
+    - 0.73275
+    height_m: 0.75
+    thickness_m: 0.02
+    top_height_m: 0.75
+  floor: true
+  supports: {}
+  collision:
+    recipe: coacd_detailed_v1
+    seed: 1
+    threshold: 0.02
+    max_convex_hull: 24
+    preprocess_mode: auto
+    preprocess_resolution: 50
+    resolution: 3000
+    mcts_nodes: 40
+    mcts_iterations: 200
+    mcts_max_depth: 5
+    pca: false
+    merge: true
+    decimate: true
+    max_ch_vertex: 64
+    extrude: false
+    extrude_margin: 0.01
+    apx_mode: ch
+object_scales: {}
+quality:
+  source_audit:
+    window_s: 0.15
+    mad_multiplier: 8.0
+    translation:
+      max_step: 0.03
+      max_speed: 3.0
+      max_acceleration: 120.0
+      residual_floor: 0.01
+    rotation:
+      max_step: 30.0
+      max_speed: 1080.0
+      max_acceleration: 50000.0
+      residual_floor: 5.0
+    reviews: []
+  validity:
+    quaternion_norm_atol: 1.0e-05
+    rotation_matrix_atol: 0.0001
+    transform_bottom_row_atol: 1.0e-06
+    mano_shape_atol: 1.0e-06
+  output:
+    pose:
+      max_position_residual_m: 0.01
+      max_orientation_residual_rad: 0.08726646259971647
+    velocity:
+      max_linear_residual_m_s: 0.2
+      max_angular_residual_rad_s: 1.7453292519943295
+    overrides: {}
+  admission:
+    require_reliable_pose: false
+    require_reliable_velocity: false
+    source_warnings_block: false
+smoothing:
+  enabled: false
+  truncate_sigma: 3.0
+  max_rotation_window_deg: 90.0
+  object:
+    translation_sigma_s: 0.0167
+    rotation_sigma_s: 0.0167
+  hand:
+    wrist_translation_sigma_s: 0.0167
+    global_rotation_sigma_s: 0.0167
+    joint_rotation_sigma_s: 0.0167
+  source_guard:
+    translation_step_m: 0.03
+    rotation_step_deg: 30.0
+    split_on_derivative_warning: false
+  validation:
+    max_translation_change_m: 0.01
+    max_rotation_change_deg: 5.0
+    changes_block_admission: false
+support:
+  enabled: true
+  detection: endpoints
+  background_representation: fixed_source_mesh
+  freeze_pose: first_detected_endpoint
+  max_endpoint_translation_m: 0.005
+  max_endpoint_rotation_deg: 2.0
+  fixed_objects: {}
+  sample_hz: 10.0
+  max_gap_m: 0.01
+  max_penetration_m: 0.002
+  min_upward_normal: 0.7
+  max_motion_m: 0.005
+  max_motion_deg: 2.0
+  decisions: []
+  replacements: {}
+  rest_checks_enabled: false
+  rest_checks: []
+collision_check:
+  enabled: false
+  sampling: output_frames
+  group_by: physical_object_id
+  exclude_same_object: true
+  include_fixed: true
+  max_penetration_m: 0.01
+appearance: {}
+collision_overrides: {}
+dataset: clip
+profile: marker_pen
+object_profile: null
+subject: null
+sequence: marker_pen
+reference_only: false
+input:
+  clip_root: null
+  mano_root: null
+  physics_source: benchmark_nominal
+physical:
+  bodies:
+    pen:
+      source_id: pen
+      mass_kg: 0.03
+      com_m:
+      - -2.80841e-05
+      - 0.00405206
+      - 2.02171e-05
+      inertia_kg_m2:
+      - - 4.38149e-05
+        - 1.94398e-08
+        - -1.66083e-09
+      - - 1.94398e-08
+        - 1.0485e-06
+        - -1.66002e-08
+      - - -1.66083e-09
+        - -1.66002e-08
+        - 4.38347e-05
+      provenance: benchmark_nominal
+      basis: Mass from the environment of the source; inertia of the uniform solid
+        mesh
+  roots:
+  - pen
+  joints: {}
+  scoring_parts:
+  - pen
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+evidence:
+  shared:
+    source: benchmark_nominal
+    note: Nominal rigid-body physics; not measured.
+  source: DexTaG, dextag_trajectories.zip, marker_pen/20260201_164414_721146
+  mano_fit:
+    mean: 0.17
+    p95: 0.44
+    max: 1.81
+  table: Lowest point of the resting object

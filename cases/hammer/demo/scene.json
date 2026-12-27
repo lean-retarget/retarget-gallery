@@ -1,0 +1,3142 @@
+{
+  "environment": {
+    "table": {
+      "body": "world",
+      "pos_m": [
+        0.22278,
+        -0.03838,
+        0.74
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "box",
+      "size_m": [
+        0.44134,
+        0.58273,
+        0.02
+      ],
+      "collision_geoms": [
+        "table"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Authored finite tabletop",
+      "source_id": null,
+      "contact_role": "table"
+    },
+    "floor": {
+      "body": "world",
+      "pos_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "plane",
+      "collision_geoms": [
+        "floor"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Benchmark floor at z=0 below the common table height",
+      "source_id": null,
+      "contact_role": "environment"
+    }
+  },
+  "interaction_objects": {
+    "hammer": {
+      "root": {
+        "part": "hammer",
+        "body": "object_hammer",
+        "joint": "object_hammer_free",
+        "motion": "free"
+      },
+      "parts": {
+        "hammer": "object_hammer"
+      },
+      "joints": {}
+    }
+  },
+  "scoring_parts": [
+    "hammer"
+  ],
+  "parts": {
+    "hammer": {
+      "source_id": "hammer",
+      "mass_kg": 0.25,
+      "com_m": [
+        -0.00340628,
+        0.021109,
+        2.46765e-05
+      ],
+      "inertia_kg_m2": [
+        [
+          0.00202959,
+          2.96148e-05,
+          -1.01866e-08
+        ],
+        [
+          2.96148e-05,
+          7.70731e-05,
+          -1.64448e-07
+        ],
+        [
+          -1.01866e-08,
+          -1.64448e-07,
+          0.00209263
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Mass from the environment of the source; inertia of the uniform solid mesh",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    }
+  },
+  "resources": {
+    "hammer": {
+      "visual": "meshes/hammer_visual.obj",
+      "collision": [
+        "meshes/hammer_collision_000.obj",
+        "meshes/hammer_collision_001.obj",
+        "meshes/hammer_collision_002.obj",
+        "meshes/hammer_collision_003.obj",
+        "meshes/hammer_collision_004.obj",
+        "meshes/hammer_collision_005.obj",
+        "meshes/hammer_collision_006.obj",
+        "meshes/hammer_collision_007.obj",
+        "meshes/hammer_collision_008.obj",
+        "meshes/hammer_collision_009.obj",
+        "meshes/hammer_collision_010.obj",
+        "meshes/hammer_collision_011.obj",
+        "meshes/hammer_collision_012.obj",
+        "meshes/hammer_collision_013.obj",
+        "meshes/hammer_collision_014.obj"
+      ]
+    }
+  },
+  "settings": {
+    "timestep_s": 0.0033333333333333335,
+    "nativeccd": true,
+    "multiccd": true,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 20,
+    "ls_iterations": 50,
+    "tolerance": 1e-08,
+    "cone": "elliptic",
+    "impratio": 10.0,
+    "contact": {
+      "condim": 4,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "collision": {
+      "recipe": "coacd_detailed_v1",
+      "seed": 1,
+      "threshold": 0.02,
+      "max_convex_hull": 24,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 3000,
+      "mcts_nodes": 40,
+      "mcts_iterations": 200,
+      "mcts_max_depth": 5,
+      "pca": false,
+      "merge": true,
+      "decimate": true,
+      "max_ch_vertex": 64,
+      "extrude": false,
+      "extrude_margin": 0.01,
+      "apx_mode": "ch"
+    }
+  },
+  "compiled": {
+    "mujoco_version": "4.0.1",
+    "parts": {
+      "hammer": {
+        "mass_kg": 0.25,
+        "com_m": [
+          -0.00340628,
+          0.021109,
+          2.46765e-05
+        ],
+        "inertia_kg_m2": [
+          [
+            0.0020295899999999995,
+            2.961479999999983e-05,
+            -1.0186600000003837e-08
+          ],
+          [
+            2.9614799999999834e-05,
+            7.707310000000018e-05,
+            -1.6444799999984175e-07
+          ],
+          [
+            -1.0186600000003814e-08,
+            -1.6444799999984175e-07,
+            0.002092629999999999
+          ]
+        ]
+      }
+    },
+    "geoms": {
+      "table": {
+        "type": 6,
+        "size": [
+          0.22067,
+          0.291365,
+          0.01
+        ],
+        "pos": [
+          0.22278,
+          -0.03838,
+          0.74
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "floor": {
+        "type": 0,
+        "size": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_visual": {
+        "type": 7,
+        "size": [
+          0.014746825560256584,
+          0.054223498373312584,
+          0.17073198759216693
+        ],
+        "pos": [
+          -0.0028125335128190284,
+          0.035279806718862716,
+          7.553048525022007e-06
+        ],
+        "quat": [
+          0.5010755445651411,
+          0.4989221267151253,
+          -0.5010778951491751,
+          0.4989197862439199
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_0": {
+        "type": 7,
+        "size": [
+          0.011397425828058343,
+          0.015731707874421415,
+          0.016241156764590647
+        ],
+        "pos": [
+          -0.043773619675371106,
+          0.1211315273648821,
+          2.8369017676604405e-05
+        ],
+        "quat": [
+          0.9996985430308504,
+          -0.007962137043726773,
+          0.0034887167790971806,
+          0.02296206199207491
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_1": {
+        "type": 7,
+        "size": [
+          0.004929230223669543,
+          0.010479588061728218,
+          0.010798264244618792
+        ],
+        "pos": [
+          -0.02816150018124771,
+          0.12130125640289631,
+          5.834751490360485e-06
+        ],
+        "quat": [
+          0.9999764771783849,
+          -0.00015878770502273198,
+          0.00018426130315397321,
+          -0.006854627936238296
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_2": {
+        "type": 7,
+        "size": [
+          0.008753159959297412,
+          0.011844553497295808,
+          0.019549796400748193
+        ],
+        "pos": [
+          -0.0048700629299415,
+          -0.11351768429548582,
+          1.5095927296286165e-05
+        ],
+        "quat": [
+          0.493391198759812,
+          0.49501943939466503,
+          0.506639924539083,
+          0.5048136948130296
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_3": {
+        "type": 7,
+        "size": [
+          0.012579468949229216,
+          0.014900356123126207,
+          0.021459388493107467
+        ],
+        "pos": [
+          -0.002228517058154995,
+          0.12189035026915454,
+          1.0731169802977932e-06
+        ],
+        "quat": [
+          -0.009910295934997315,
+          0.7065646933982916,
+          0.014182643705854092,
+          0.7074369036846859
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_4": {
+        "type": 7,
+        "size": [
+          0.010987032794267403,
+          0.012147139522839785,
+          0.01768354208276559
+        ],
+        "pos": [
+          -0.00117300861444787,
+          0.10077747884851972,
+          2.971848501263879e-06
+        ],
+        "quat": [
+          0.5104665648614182,
+          0.507023573202698,
+          0.49245476106559866,
+          0.48973389782531757
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_5": {
+        "type": 7,
+        "size": [
+          0.003219458271179161,
+          0.01096147410071318,
+          0.01596865466674109
+        ],
+        "pos": [
+          -0.002946507497004728,
+          -0.10202916000282054,
+          1.2174596155969428e-05
+        ],
+        "quat": [
+          0.4991008680610066,
+          0.4978250574309778,
+          0.5007753917773162,
+          0.5022873108937468
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_6": {
+        "type": 7,
+        "size": [
+          0.00861169761331306,
+          0.01162425844981381,
+          0.020518348431552393
+        ],
+        "pos": [
+          -0.0023191620441382144,
+          -0.12807995564502112,
+          -7.955740123368265e-06
+        ],
+        "quat": [
+          0.5161359909501783,
+          0.5132181524712659,
+          0.48823765997941865,
+          0.48149221613405396
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_7": {
+        "type": 7,
+        "size": [
+          0.010768697082117288,
+          0.015563110968168163,
+          0.01914820815351435
+        ],
+        "pos": [
+          -0.002573519398506855,
+          -0.08126233085044195,
+          1.023797333453147e-06
+        ],
+        "quat": [
+          0.5239440719650827,
+          0.47563242892986424,
+          -0.5241107153191141,
+          0.47388222174989325
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_8": {
+        "type": 7,
+        "size": [
+          0.00894238598467215,
+          0.01318744352635441,
+          0.015656423495239682
+        ],
+        "pos": [
+          -0.0011535152781794208,
+          0.07623388666112171,
+          1.6577642919897066e-05
+        ],
+        "quat": [
+          0.5112974969830645,
+          0.4884387022917336,
+          -0.5080026891235497,
+          0.4918696692475208
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_9": {
+        "type": 7,
+        "size": [
+          0.011350295492845146,
+          0.010795281216756264,
+          0.015486294289867088
+        ],
+        "pos": [
+          -0.0014443562307514875,
+          -0.05319374215569943,
+          -3.1218919777555997e-06
+        ],
+        "quat": [
+          -0.017695413876788857,
+          0.7054720722302639,
+          -0.002262720742502722,
+          0.7085131669388456
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_10": {
+        "type": 7,
+        "size": [
+          0.012174829044788667,
+          0.01534756988752171,
+          0.03008767285339722
+        ],
+        "pos": [
+          -0.0017279267005113814,
+          -0.017362782031393905,
+          4.2988840655647744e-05
+        ],
+        "quat": [
+          0.5005720840637906,
+          0.502419864265046,
+          -0.5003553706691267,
+          0.49663504879387027
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_11": {
+        "type": 7,
+        "size": [
+          0.008721680998297584,
+          0.012131339958004682,
+          0.02475957081888369
+        ],
+        "pos": [
+          -0.001561207505723518,
+          0.03642049338940813,
+          7.100954865473301e-05
+        ],
+        "quat": [
+          0.5021717148083892,
+          0.4968718096624138,
+          -0.5047586368527913,
+          0.4961458375636289
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_12": {
+        "type": 7,
+        "size": [
+          0.009129662762868862,
+          0.014320182903977326,
+          0.014628625795953809
+        ],
+        "pos": [
+          0.024623529662762825,
+          0.12099058881800058,
+          -2.5151477049950114e-06
+        ],
+        "quat": [
+          0.9898765317529788,
+          0.00017781918126465307,
+          9.99202709028977e-05,
+          0.14193100535461528
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_13": {
+        "type": 7,
+        "size": [
+          0.007527569491733022,
+          0.007749391840733077,
+          0.018241279823552038
+        ],
+        "pos": [
+          0.03927469497310451,
+          0.1101264146508611,
+          -0.006329086463549324
+        ],
+        "quat": [
+          0.6999917485207975,
+          0.6495664430371774,
+          0.19614649369187895,
+          0.22271403434720785
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "hammer_collision_14": {
+        "type": 7,
+        "size": [
+          0.007472225974695154,
+          0.007656813028759213,
+          0.018441123313715793
+        ],
+        "pos": [
+          0.03930136087177732,
+          0.11006874936848994,
+          0.006399707381372684
+        ],
+        "quat": [
+          0.6482589560949152,
+          0.7006555234479936,
+          0.22647879799110016,
+          0.1937769784186369
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      }
+    },
+    "options": {
+      "timestep": 0.0033333333333333335,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "integrator": 3,
+      "solver": 2,
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": 1,
+      "impratio": 10.0,
+      "disableflags": 0,
+      "enableflags": 0
+    },
+    "collision_rules": {
+      "floor": "static_plane",
+      "table": "static_box",
+      "excluded_body_pairs": []
+    },
+    "structure": {
+      "bodies": {
+        "hammer": {
+          "source_id": "hammer",
+          "mass_kg": 0.25,
+          "com_m": [
+            -0.00340628,
+            0.021109,
+            2.46765e-05
+          ],
+          "inertia_kg_m2": [
+            [
+              0.00202959,
+              2.96148e-05,
+              -1.01866e-08
+            ],
+            [
+              2.96148e-05,
+              7.70731e-05,
+              -1.64448e-07
+            ],
+            [
+              -1.01866e-08,
+              -1.64448e-07,
+              0.00209263
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Mass from the environment of the source; inertia of the uniform solid mesh"
+        }
+      },
+      "roots": [
+        "hammer"
+      ],
+      "joints": {},
+      "scoring_parts": [
+        "hammer"
+      ],
+      "excluded_source_ids": [],
+      "validation": {
+        "max_fk_position_m": 0.01,
+        "max_fk_rotation_deg": 1.0,
+        "max_table_penetration_m": 0.01
+      },
+      "fixed_bodies": {}
+    },
+    "body_frames": {
+      "hammer": {
+        "pos_m": [
+          0.276985535774683,
+          0.040399115823526545,
+          0.7862451712846505
+        ],
+        "quat_wxyz": [
+          0.994190875709315,
+          -0.08722728939383279,
+          0.030467377956188434,
+          -0.055205448298377466
+        ],
+        "parent": "world"
+      }
+    },
+    "joints": {},
+    "roots": {
+      "hammer": {
+        "type": 0,
+        "damping": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "friction": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "armature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "parameter_sources": {
+    "fields": {
+      "task.hand_sides": [
+        {
+          "layer": "common_default",
+          "file": "config.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "dataset_default",
+          "file": "clip/clip_defaults.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            "right"
+          ]
+        }
+      ],
+      "scene.timestep_s": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0033333333333333335
+        }
+      ],
+      "scene.nativeccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.multiccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.integrator": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "implicitfast"
+        }
+      ],
+      "scene.solver": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "Newton"
+        }
+      ],
+      "scene.iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 20
+        }
+      ],
+      "scene.ls_iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 50
+        }
+      ],
+      "scene.tolerance": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 1e-08
+        }
+      ],
+      "scene.cone": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "elliptic"
+        }
+      ],
+      "scene.impratio": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 10.0
+        }
+      ],
+      "scene.contact.condim": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 4
+        }
+      ],
+      "scene.contact.solref": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.02,
+            1.0
+          ]
+        }
+      ],
+      "scene.contact.solimp": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        }
+      ],
+      "scene.contact.margin_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.contact.gap_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.gravity_m_s2": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0,
+            -9.81
+          ]
+        }
+      ],
+      "scene.contact.friction": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            0.005,
+            0.0001
+          ]
+        }
+      ],
+      "scene.table.center_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            0.22278,
+            -0.03838
+          ]
+        }
+      ],
+      "scene.table.size_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            0.44134,
+            0.58273
+          ]
+        }
+      ],
+      "scene.table.height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": null
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": -0.01162
+        }
+      ],
+      "scene.table.thickness_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.table.top_height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.75
+        }
+      ],
+      "scene.floor": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.recipe": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "coacd_detailed_v1"
+        }
+      ],
+      "scene.collision.seed": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 1
+        }
+      ],
+      "scene.collision.threshold": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.collision.max_convex_hull": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 24
+        }
+      ],
+      "scene.collision.preprocess_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "auto"
+        }
+      ],
+      "scene.collision.preprocess_resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 50
+        }
+      ],
+      "scene.collision.resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 3000
+        }
+      ],
+      "scene.collision.mcts_nodes": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 40
+        }
+      ],
+      "scene.collision.mcts_iterations": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 200
+        }
+      ],
+      "scene.collision.mcts_max_depth": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 5
+        }
+      ],
+      "scene.collision.pca": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.merge": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.decimate": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.max_ch_vertex": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 64
+        }
+      ],
+      "scene.collision.extrude": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.extrude_margin": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "scene.collision.apx_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "ch"
+        }
+      ],
+      "quality.source_audit.window_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.15
+        }
+      ],
+      "quality.source_audit.mad_multiplier": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 8.0
+        }
+      ],
+      "quality.source_audit.translation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "quality.source_audit.translation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "quality.source_audit.translation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 120.0
+        }
+      ],
+      "quality.source_audit.translation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.source_audit.rotation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "quality.source_audit.rotation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1080.0
+        }
+      ],
+      "quality.source_audit.rotation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 50000.0
+        }
+      ],
+      "quality.source_audit.rotation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "quality.source_audit.reviews": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "quality.validity.quaternion_norm_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-05
+        }
+      ],
+      "quality.validity.rotation_matrix_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0001
+        }
+      ],
+      "quality.validity.transform_bottom_row_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.validity.mano_shape_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.output.pose.max_position_residual_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.output.pose.max_orientation_residual_rad": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.08726646259971647
+        }
+      ],
+      "quality.output.velocity.max_linear_residual_m_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.2
+        }
+      ],
+      "quality.output.velocity.max_angular_residual_rad_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1.7453292519943295
+        }
+      ],
+      "quality.admission.require_reliable_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.require_reliable_velocity": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.source_warnings_block": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.truncate_sigma": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "smoothing.max_rotation_window_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 90.0
+        }
+      ],
+      "smoothing.object.translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.object.rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.wrist_translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.global_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.joint_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.source_guard.translation_step_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "smoothing.source_guard.rotation_step_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "smoothing.source_guard.split_on_derivative_warning": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.validation.max_translation_change_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "smoothing.validation.max_rotation_change_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "smoothing.validation.changes_block_admission": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "support.detection": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "endpoints"
+        }
+      ],
+      "support.background_representation": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "fixed_source_mesh"
+        }
+      ],
+      "support.freeze_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "first_detected_endpoint"
+        }
+      ],
+      "support.max_endpoint_translation_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_endpoint_rotation_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.sample_hz": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 10.0
+        }
+      ],
+      "support.max_gap_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "support.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.002
+        }
+      ],
+      "support.min_upward_normal": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.7
+        }
+      ],
+      "support.max_motion_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_motion_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.decisions": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "support.rest_checks_enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.rest_checks": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "collision_check.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "collision_check.sampling": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "output_frames"
+        }
+      ],
+      "collision_check.group_by": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "physical_object_id"
+        }
+      ],
+      "collision_check.exclude_same_object": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.include_fixed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.bodies.hammer.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": "hammer"
+        }
+      ],
+      "physical.bodies.hammer.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": 0.25
+        }
+      ],
+      "physical.bodies.hammer.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            -0.00340628,
+            0.021109,
+            2.46765e-05
+          ]
+        }
+      ],
+      "physical.bodies.hammer.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            [
+              0.00202959,
+              2.96148e-05,
+              -1.01866e-08
+            ],
+            [
+              2.96148e-05,
+              7.70731e-05,
+              -1.64448e-07
+            ],
+            [
+              -1.01866e-08,
+              -1.64448e-07,
+              0.00209263
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.hammer.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.hammer.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": "Mass from the environment of the source; inertia of the uniform solid mesh"
+        }
+      ],
+      "physical.roots": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            "hammer"
+          ]
+        }
+      ],
+      "physical.scoring_parts": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": [
+            "hammer"
+          ]
+        }
+      ],
+      "physical.excluded_source_ids": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": []
+        }
+      ],
+      "physical.validation.max_fk_position_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.validation.max_fk_rotation_deg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": 1.0
+        }
+      ],
+      "physical.validation.max_table_penetration_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/hammer.yaml",
+          "value": 0.01
+        }
+      ]
+    },
+    "evidence": {
+      "shared": {
+        "source": "benchmark_nominal",
+        "note": "Nominal rigid-body physics; not measured."
+      },
+      "source": "DexTaG, dextag_trajectories.zip, hammer_mixed/20260201_165742_567275",
+      "mano_fit": {
+        "mean": 0.31,
+        "p95": 1.04,
+        "max": 3.63
+      },
+      "table": "Lowest point of the resting object"
+    }
+  },
+  "recipe": {
+    "format": "h2r-demo-v2",
+    "revision": 1,
+    "dataset": "clip",
+    "profile": "hammer",
+    "task": {
+      "hand_sides": [
+        "right"
+      ]
+    },
+    "sources": {
+      "clip.json": "a2e5437ceaa2584693eb063b452b550f492ee321cc12274f6b2499ae58749a67",
+      "clip.npz": "f72640ae913f4fd558ce40ad150ecee7bda0bfaaf52299d84fb6552b80a18f19",
+      "mesh_hammer": "c212bf2747804fa31d981d3d6ab39b5670908310475cbeb448543f296044b9c7",
+      "mano_LEFT": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30",
+      "mano_RIGHT": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    },
+    "physical": {
+      "physics_source": "benchmark_nominal",
+      "physical": {
+        "bodies": {
+          "hammer": {
+            "source_id": "hammer",
+            "mass_kg": 0.25,
+            "com_m": [
+              -0.00340628,
+              0.021109,
+              2.46765e-05
+            ],
+            "inertia_kg_m2": [
+              [
+                0.00202959,
+                2.96148e-05,
+                -1.01866e-08
+              ],
+              [
+                2.96148e-05,
+                7.70731e-05,
+                -1.64448e-07
+              ],
+              [
+                -1.01866e-08,
+                -1.64448e-07,
+                0.00209263
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Mass from the environment of the source; inertia of the uniform solid mesh"
+          }
+        },
+        "roots": [
+          "hammer"
+        ],
+        "joints": {},
+        "scoring_parts": [
+          "hammer"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        }
+      },
+      "hinge": null
+    },
+    "scene": {
+      "timestep_s": 0.0033333333333333335,
+      "nativeccd": true,
+      "multiccd": true,
+      "integrator": "implicitfast",
+      "solver": "Newton",
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": "elliptic",
+      "impratio": 10.0,
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "gravity_m_s2": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "table": {
+        "center_xy_m": [
+          0.22278,
+          -0.03838
+        ],
+        "size_xy_m": [
+          0.44134,
+          0.58273
+        ],
+        "height_m": 0.75,
+        "thickness_m": 0.02,
+        "top_height_m": 0.75
+      },
+      "floor": true,
+      "supports": {},
+      "collision": {
+        "recipe": "coacd_detailed_v1",
+        "seed": 1,
+        "threshold": 0.02,
+        "max_convex_hull": 24,
+        "preprocess_mode": "auto",
+        "preprocess_resolution": 50,
+        "resolution": 3000,
+        "mcts_nodes": 40,
+        "mcts_iterations": 200,
+        "mcts_max_depth": 5,
+        "pca": false,
+        "merge": true,
+        "decimate": true,
+        "max_ch_vertex": 64,
+        "extrude": false,
+        "extrude_margin": 0.01,
+        "apx_mode": "ch"
+      }
+    },
+    "object_scales": {
+      "hammer": 1.0
+    },
+    "sampling": {
+      "frequency_hz": 30.0
+    },
+    "source_frame_range": [
+      0,
+      429
+    ],
+    "history": {
+      "fields": {
+        "task.hand_sides": [
+          {
+            "layer": "common_default",
+            "file": "config.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "dataset_default",
+            "file": "clip/clip_defaults.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              "right"
+            ]
+          }
+        ],
+        "scene.timestep_s": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0033333333333333335
+          }
+        ],
+        "scene.nativeccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.multiccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.integrator": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "implicitfast"
+          }
+        ],
+        "scene.solver": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "Newton"
+          }
+        ],
+        "scene.iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 20
+          }
+        ],
+        "scene.ls_iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 50
+          }
+        ],
+        "scene.tolerance": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 1e-08
+          }
+        ],
+        "scene.cone": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "elliptic"
+          }
+        ],
+        "scene.impratio": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 10.0
+          }
+        ],
+        "scene.contact.condim": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 4
+          }
+        ],
+        "scene.contact.solref": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.02,
+              1.0
+            ]
+          }
+        ],
+        "scene.contact.solimp": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.9,
+              0.95,
+              0.001,
+              0.5,
+              2.0
+            ]
+          }
+        ],
+        "scene.contact.margin_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.contact.gap_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.gravity_m_s2": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0,
+              -9.81
+            ]
+          }
+        ],
+        "scene.contact.friction": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              0.005,
+              0.0001
+            ]
+          }
+        ],
+        "scene.table.center_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              0.22278,
+              -0.03838
+            ]
+          }
+        ],
+        "scene.table.size_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              0.44134,
+              0.58273
+            ]
+          }
+        ],
+        "scene.table.height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": null
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": -0.01162
+          }
+        ],
+        "scene.table.thickness_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.table.top_height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.75
+          }
+        ],
+        "scene.floor": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.recipe": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "coacd_detailed_v1"
+          }
+        ],
+        "scene.collision.seed": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 1
+          }
+        ],
+        "scene.collision.threshold": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.collision.max_convex_hull": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 24
+          }
+        ],
+        "scene.collision.preprocess_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "auto"
+          }
+        ],
+        "scene.collision.preprocess_resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 50
+          }
+        ],
+        "scene.collision.resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 3000
+          }
+        ],
+        "scene.collision.mcts_nodes": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 40
+          }
+        ],
+        "scene.collision.mcts_iterations": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 200
+          }
+        ],
+        "scene.collision.mcts_max_depth": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 5
+          }
+        ],
+        "scene.collision.pca": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.merge": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.decimate": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.max_ch_vertex": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 64
+          }
+        ],
+        "scene.collision.extrude": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.extrude_margin": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "scene.collision.apx_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "ch"
+          }
+        ],
+        "quality.source_audit.window_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.15
+          }
+        ],
+        "quality.source_audit.mad_multiplier": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 8.0
+          }
+        ],
+        "quality.source_audit.translation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "quality.source_audit.translation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "quality.source_audit.translation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 120.0
+          }
+        ],
+        "quality.source_audit.translation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.source_audit.rotation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "quality.source_audit.rotation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1080.0
+          }
+        ],
+        "quality.source_audit.rotation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 50000.0
+          }
+        ],
+        "quality.source_audit.rotation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "quality.source_audit.reviews": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "quality.validity.quaternion_norm_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-05
+          }
+        ],
+        "quality.validity.rotation_matrix_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0001
+          }
+        ],
+        "quality.validity.transform_bottom_row_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.validity.mano_shape_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.output.pose.max_position_residual_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.output.pose.max_orientation_residual_rad": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.08726646259971647
+          }
+        ],
+        "quality.output.velocity.max_linear_residual_m_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.2
+          }
+        ],
+        "quality.output.velocity.max_angular_residual_rad_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1.7453292519943295
+          }
+        ],
+        "quality.admission.require_reliable_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.require_reliable_velocity": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.source_warnings_block": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.truncate_sigma": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "smoothing.max_rotation_window_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 90.0
+          }
+        ],
+        "smoothing.object.translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.object.rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.wrist_translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.global_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.joint_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.source_guard.translation_step_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "smoothing.source_guard.rotation_step_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "smoothing.source_guard.split_on_derivative_warning": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.validation.max_translation_change_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "smoothing.validation.max_rotation_change_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "smoothing.validation.changes_block_admission": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "support.detection": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "endpoints"
+          }
+        ],
+        "support.background_representation": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "fixed_source_mesh"
+          }
+        ],
+        "support.freeze_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "first_detected_endpoint"
+          }
+        ],
+        "support.max_endpoint_translation_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_endpoint_rotation_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.sample_hz": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 10.0
+          }
+        ],
+        "support.max_gap_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "support.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.002
+          }
+        ],
+        "support.min_upward_normal": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.7
+          }
+        ],
+        "support.max_motion_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_motion_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.decisions": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "support.rest_checks_enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.rest_checks": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "collision_check.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "collision_check.sampling": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "output_frames"
+          }
+        ],
+        "collision_check.group_by": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "physical_object_id"
+          }
+        ],
+        "collision_check.exclude_same_object": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.include_fixed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.bodies.hammer.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": "hammer"
+          }
+        ],
+        "physical.bodies.hammer.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": 0.25
+          }
+        ],
+        "physical.bodies.hammer.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              -0.00340628,
+              0.021109,
+              2.46765e-05
+            ]
+          }
+        ],
+        "physical.bodies.hammer.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              [
+                0.00202959,
+                2.96148e-05,
+                -1.01866e-08
+              ],
+              [
+                2.96148e-05,
+                7.70731e-05,
+                -1.64448e-07
+              ],
+              [
+                -1.01866e-08,
+                -1.64448e-07,
+                0.00209263
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.hammer.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.hammer.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": "Mass from the environment of the source; inertia of the uniform solid mesh"
+          }
+        ],
+        "physical.roots": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              "hammer"
+            ]
+          }
+        ],
+        "physical.scoring_parts": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": [
+              "hammer"
+            ]
+          }
+        ],
+        "physical.excluded_source_ids": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": []
+          }
+        ],
+        "physical.validation.max_fk_position_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.validation.max_fk_rotation_deg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": 1.0
+          }
+        ],
+        "physical.validation.max_table_penetration_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/hammer.yaml",
+            "value": 0.01
+          }
+        ]
+      },
+      "evidence": {
+        "shared": {
+          "source": "benchmark_nominal",
+          "note": "Nominal rigid-body physics; not measured."
+        },
+        "source": "DexTaG, dextag_trajectories.zip, hammer_mixed/20260201_165742_567275",
+        "mano_fit": {
+          "mean": 0.31,
+          "p95": 1.04,
+          "max": 3.63
+        },
+        "table": "Lowest point of the resting object"
+      }
+    },
+    "processing": {
+      "quality": {
+        "source_audit": {
+          "window_s": 0.15,
+          "mad_multiplier": 8.0,
+          "translation": {
+            "max_step": 0.03,
+            "max_speed": 3.0,
+            "max_acceleration": 120.0,
+            "residual_floor": 0.01
+          },
+          "rotation": {
+            "max_step": 30.0,
+            "max_speed": 1080.0,
+            "max_acceleration": 50000.0,
+            "residual_floor": 5.0
+          },
+          "reviews": []
+        },
+        "validity": {
+          "quaternion_norm_atol": 1e-05,
+          "rotation_matrix_atol": 0.0001,
+          "transform_bottom_row_atol": 1e-06,
+          "mano_shape_atol": 1e-06
+        },
+        "output": {
+          "pose": {
+            "max_position_residual_m": 0.01,
+            "max_orientation_residual_rad": 0.08726646259971647
+          },
+          "velocity": {
+            "max_linear_residual_m_s": 0.2,
+            "max_angular_residual_rad_s": 1.7453292519943295
+          },
+          "overrides": {}
+        },
+        "admission": {
+          "require_reliable_pose": false,
+          "require_reliable_velocity": false,
+          "source_warnings_block": false
+        }
+      },
+      "smoothing": {
+        "enabled": false,
+        "truncate_sigma": 3.0,
+        "max_rotation_window_deg": 90.0,
+        "object": {
+          "translation_sigma_s": 0.0167,
+          "rotation_sigma_s": 0.0167
+        },
+        "hand": {
+          "wrist_translation_sigma_s": 0.0167,
+          "global_rotation_sigma_s": 0.0167,
+          "joint_rotation_sigma_s": 0.0167
+        },
+        "source_guard": {
+          "translation_step_m": 0.03,
+          "rotation_step_deg": 30.0,
+          "split_on_derivative_warning": false
+        },
+        "validation": {
+          "max_translation_change_m": 0.01,
+          "max_rotation_change_deg": 5.0,
+          "changes_block_admission": false
+        }
+      },
+      "support": {
+        "enabled": true,
+        "detection": "endpoints",
+        "background_representation": "fixed_source_mesh",
+        "freeze_pose": "first_detected_endpoint",
+        "max_endpoint_translation_m": 0.005,
+        "max_endpoint_rotation_deg": 2.0,
+        "fixed_objects": {},
+        "sample_hz": 10.0,
+        "max_gap_m": 0.01,
+        "max_penetration_m": 0.002,
+        "min_upward_normal": 0.7,
+        "max_motion_m": 0.005,
+        "max_motion_deg": 2.0,
+        "decisions": [],
+        "replacements": {},
+        "rest_checks_enabled": false,
+        "rest_checks": []
+      },
+      "collision_overrides": {},
+      "collision_check": {
+        "enabled": false,
+        "sampling": "output_frames",
+        "group_by": "physical_object_id",
+        "exclude_same_object": true,
+        "include_fixed": true,
+        "max_penetration_m": 0.01
+      },
+      "appearance": {}
+    },
+    "scene_offset_m": 0.76162
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:hammer/clip.json",
+      "sha256": "a2e5437ceaa2584693eb063b452b550f492ee321cc12274f6b2499ae58749a67"
+    },
+    "clip.npz": {
+      "path": "clip:hammer/clip.npz",
+      "sha256": "f72640ae913f4fd558ce40ad150ecee7bda0bfaaf52299d84fb6552b80a18f19"
+    },
+    "mesh_hammer": {
+      "path": "clip:hammer/meshes/hammer.obj",
+      "sha256": "c212bf2747804fa31d981d3d6ab39b5670908310475cbeb448543f296044b9c7"
+    },
+    "mano_LEFT": {
+      "path": "mano:MANO_LEFT.pkl",
+      "sha256": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30"
+    },
+    "mano_RIGHT": {
+      "path": "mano:MANO_RIGHT.pkl",
+      "sha256": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    }
+  }
+}

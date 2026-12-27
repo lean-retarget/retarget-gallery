@@ -1,0 +1,29 @@
+<mujoco model="h2r_human_demo">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" fusestatic="false" meshdir="." />
+  <option timestep="0.0033333333333333335" gravity="0 0 -9.8100000000000005" integrator="implicitfast" solver="Newton" iterations="20" ls_iterations="50" tolerance="1e-08" cone="elliptic" impratio="10.0">
+    <flag nativeccd="enable" multiccd="enable" />
+  </option>
+  <default>
+    <geom friction="1 0.0050000000000000001 0.0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" margin="0.0" gap="0.0" contype="1" conaffinity="1" density="0" />
+  </default>
+  <asset>
+    <mesh name="pen_visual" file="meshes/pen_visual.obj" />
+    <mesh name="pen_collision_0" file="meshes/pen_collision_000.obj" />
+    <mesh name="pen_collision_1" file="meshes/pen_collision_001.obj" />
+  </asset>
+  <worldbody>
+    <geom name="table" type="box" group="3" pos="0.27495000000000003 -0.13722000000000001 0.73999999999999999" size="0.29508000000000001 0.36637500000000001 0.01" rgba="0.55 0.48 0.40 1" />
+    <geom name="floor" type="plane" group="3" size="0 0 1" pos="0 0 0" rgba="0.62 0.62 0.60 1" />
+    <body name="object_pen" pos="0.28742142689413774 -0.058412583347535636 0.76132704155384756" quat="0.083767018223715337 0.44031820069793948 -0.031900439815314187 0.89335621715619484">
+      <freejoint name="object_pen_free" />
+      <inertial pos="-2.8084100000000001e-05 0.0040520599999999997 2.02171e-05" mass="0.03" quat="0.70633592633698816 -0.029364739550010687 -0.029652244281552078 0.7066456082407192" diaginertia="1.048484723529303e-06 4.3814769224404948e-05 4.3834846052065748e-05" />
+      <geom name="pen_visual" type="mesh" mesh="pen_visual" group="2" contype="0" conaffinity="0" rgba="0.8 0.45 0.18 1" />
+      <geom name="pen_collision_0" type="mesh" mesh="pen_collision_0" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+      <geom name="pen_collision_1" type="mesh" mesh="pen_collision_1" group="3" contype="1" conaffinity="1" rgba="0.8 0.45 0.18 1" />
+    </body>
+  </worldbody>
+  <contact />
+  <keyframe>
+    <key name="reference_initial" qpos="0.28742142689413774 -0.058412583347535636 0.76132704155384756 0.083767018223715337 0.44031820069793948 -0.031900439815314187 0.89335621715619484" />
+  </keyframe>
+</mujoco>
