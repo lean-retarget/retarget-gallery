@@ -3,8 +3,8 @@ motion: The fingers of the right hand keep turning a pen about changing axes, ab
 order: 1
 share: true
 results:  # of the training in the video
-  preview.webp: {pipeline_minutes: 6.4, auc10: 97.3}
-  preview-wuji.webp: {pipeline_minutes: 9.1, auc10: 95.6}
+  preview.webp: {pipeline_minutes: 6.4, auc10: 97.3, gpu: RTX 5090}
+  preview-wuji.webp: {pipeline_minutes: 9.1, auc10: 95.6, gpu: RTX 5090}
 source:
   name: TopoRetarget (CoRL 2026)
   url: https://github.com/wuji-technology/toporetarget

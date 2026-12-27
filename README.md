@@ -7,14 +7,14 @@ Every case goes through the same recipe with the same default settings: kinemati
 <!-- cases -->
 | Case | Robot | Human and robot | Pipeline time | AUC10 |
 | --- | --- | --- | ---: | ---: |
-| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) | 6 min | 97.3 |
-| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) | 9 min | 95.6 |
+| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) | 6 min (RTX 5090) | 97.3 |
+| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) | 9 min (RTX 5090) | 95.6 |
 | [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND, from ARCTIC (CVPR 2023)</sub> | Sharpa Wave | ![Cutting with scissors with the Sharpa Wave](cases/scissors_right/preview.webp) | 17 min (A800) | 97.7 |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) | 6 min | 96.4 |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 7 min | 96.0 |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) | 6 min (RTX 5090) | 96.4 |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 7 min (RTX 5090) | 96.0 |
 <!-- /cases -->
 
-Pipeline time is the time of `leanretarget run`, from the prepared task to the trained controller, on one RTX 5090 or the GPU in brackets. AUC10 is the tracking accuracy of that controller in the simulation of [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench); 100 is perfect.
+Pipeline time is the time of `leanretarget run`, from the prepared task to the trained controller, on one GPU of the type in brackets. AUC10 is the tracking accuracy of that controller in the simulation of [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench); 100 is perfect.
 
 ## Run a case
 
