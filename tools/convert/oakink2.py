@@ -61,7 +61,7 @@ CASES = {
         bodies={"back": (["O02@0060@00001"], .3, 1.), "cover": (["O02@0060@00002"], .3, 1.)},
         hinges=[("back", "cover")], note="The book has two rigid halves."),
     "flower_vase": dict(
-        sequence="scene_02__A001/seq__379379a9898fec9a49dd__2023-04-15-19-14-26", window=(1530, 3875),
+        sequence="scene_02__A001/seq__379379a9898fec9a49dd__2023-04-15-19-14-26", window=(1950, 3680),
         bodies={"flower": (["O02@0081@00001"], .02, 1.), "vase": (["O02@0080@00001"], .5, 1.)},
         note="The flower is rigid.", extra=dict(collision_overrides={"vase": dict(threshold=.01, max_convex_hull=64)})),
     "cut_pear": dict(

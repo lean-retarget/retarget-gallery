@@ -21,19 +21,30 @@ def results(case):
     return [json.loads(path.read_text()) for path in sorted(case.glob("results*.json"), key=lambda p: len(p.name))]
 
 
+def by_robot(runs):
+    """Runs of the same robot together, in the order of their first run; several training seeds make several runs."""
+    groups = {}
+    for run in runs:
+        groups.setdefault(run["robot"], []).append(run)
+    return groups
+
+
 def case_readme(case, info, runs):
     source = info["source"]
     lines = [f"# {info['title']}", "", info["motion"], ""]
     if (case / "preview.webp").exists():
         lines += ["![The human demonstration and the robot, side by side](preview.webp)", ""]
-    lines += ["## Results", "", "| Robot | Successful runs | SR-Mean | SR-Max | AUC10 | Object error | Training |",
-              "| --- | --- | ---: | ---: | ---: | --- | --- |"]
-    for run in runs:
+    if (case / "preview-wuji.webp").exists():
+        lines += ["The same demonstration with the Wuji hand:", "", "![The same with the Wuji hand](preview-wuji.webp)", ""]
+    lines += ["## Results", "", "| Robot | Training seed | Successful runs | SR-Mean | SR-Max | AUC10 | Object error | Training |",
+              "| --- | ---: | --- | ---: | ---: | ---: | --- | --- |"]
+    for run in sorted(runs, key=lambda r: (list(by_robot(runs)).index(r["robot"]), r.get("training_seed", 42) != 42, r.get("training_seed", 42))):
+        error = "–" if run["object_position_cm"] is None else \
+            f"{number(run['object_position_cm'], 2)} cm, {number(run['object_orientation_deg'])}°"
         lines.append(
-            f"| {ROBOTS[run['robot']]} | {run['successful']} of {run['seeds']} | {number(run['sr_mean'], 0)} | "
-            f"{number(run['sr_max'], 0)} | {number(run['auc10'])} | {number(run['object_position_cm'], 2)} cm, "
-            f"{number(run['object_orientation_deg'])}° | {run['iterations']} iterations, {run['pipeline_minutes']:.0f} min |")
-    lines += ["", f"Settings: {info.get('settings', 'the defaults of LeanRetarget')}. One training with seed 42 per row.", ""]
+            f"| {ROBOTS[run['robot']]} | {run.get('training_seed', 42)} | {run['successful']} of {run['seeds']} | {number(run['sr_mean'], 0)} | "
+            f"{number(run['sr_max'], 0)} | {number(run['auc10'])} | {error} | {run['iterations']} iterations, {run['pipeline_minutes']:.0f} min |")
+    lines += ["", f"Settings: {info.get('settings', 'the defaults of LeanRetarget')}.", ""]
     if info.get("notes"):
         lines += [info["notes"], ""]
     lines += ["## Source", "", f"{source['name']}, {source['url']}. License of the data: {source['license']}.", ""]
@@ -51,12 +62,14 @@ def main():
             continue
         case_readme(path.parent, info, runs)
         name = path.parent.name
-        robots = ", ".join(ROBOTS[r["robot"]] for r in runs)
+        groups = by_robot(runs)
+        cell = lambda text: "<br>".join(text(group) for group in groups.values())  # noqa: E731
+        mean = lambda group, key: sum(run[key] for run in group) / len(group)  # noqa: E731
         rows.append(((info.get("order", 99), name), f"| [{info['title']}](cases/{name}/README.md)<br><sub>{info['source']['name']}</sub> | "
-                     f"![{info['title']}](cases/{name}/preview.webp) | {robots} | "
-                     + "<br>".join(f"{r['successful']}/{r['seeds']}" for r in runs) + " | "
-                     + "<br>".join(number(r["auc10"]) for r in runs) + " | "
-                     + "<br>".join(f"{r['pipeline_minutes']:.0f} min" for r in runs) + " |"))
+                     f"![{info['title']}](cases/{name}/preview.webp) | {'<br>'.join(ROBOTS[robot] for robot in groups)} | "
+                     + cell(lambda g: f"{sum(r['successful'] for r in g)}/{sum(r['seeds'] for r in g)}"
+                            + (f" ({len(g)} trainings)" if len(g) > 1 else "")) + " | "
+                     + cell(lambda g: number(mean(g, "auc10"))) + " | " + cell(lambda g: f"{mean(g, 'pipeline_minutes'):.0f} min") + " |"))
     table = ["| Case | Human and robot | Robot | Successful runs | AUC10 | Pipeline time |", "| --- | --- | --- | ---: | ---: | ---: |"]
     table += [row for _, row in sorted(rows)]
     readme = GALLERY / "README.md"

@@ -23,10 +23,11 @@ from h2r_io import mano
 import safe_pickle
 
 HZ, PRESSED = 59.94, np.pi / 45  # a pressed key turns by 4 degrees, 10 mm at its front, as in the visualizer
-# case: piece, start and end in seconds, description
+# case: piece, start and end in seconds, stiffness of the keys (1 is about 50 g touch weight), description
 CASES = {
-    "piano": ("057", .2, 14.5, "Chopin, Prelude in A major, Op. 28 No. 7"),
-    "piano_waltz": ("092", .2, 12., "Chopin, Waltz in D-flat major, Op. 64 No. 1"),
+    "piano": ("057", .2, 14.5, 1., "Chopin, Prelude in A major, Op. 28 No. 7"),
+    "piano_firm": ("057", .2, 14.5, 2., "Chopin, Prelude in A major, Op. 28 No. 7"),
+    "piano_waltz": ("092", .2, 12., 1., "Chopin, Waltz in D-flat major, Op. 64 No. 1"),
 }
 
 
@@ -76,7 +77,7 @@ def main():
     parser.add_argument("data", type=Path)
     parser.add_argument("case", choices=CASES)
     args = parser.parse_args()
-    piece, start, end, title = CASES[args.case]
+    piece, start, end, touch, title = CASES[args.case]
     window = slice(round(start * HZ), round(end * HZ))
     motion = safe_pickle.load(args.data / f"{piece}_motion.pkl")
     pressed = np.asarray(safe_pickle.load(args.data / f"{piece}_pressed_keys.pkl")) > 0
@@ -139,8 +140,8 @@ def main():
         joints[f"{name}_hinge"] = dict(
             type="hinge", parent="piano", child=name, axis=[0., 1., 0.], origin_m=[0., 0., 0.], rest_pos_m=origin.tolist(),
             rest_quat_wxyz=[1., 0., 0., 0.], limits_rad=[-.001, round(PRESSED + .001, 5)], friction=0., damping=.01, armature=1e-4,
-            stiffness=.36, springref_rad=-.14, provenance="benchmark_nominal",
-            basis="Travel of the source's visualizer; about 50 g touch weight at the front of the key")
+            stiffness=.36 * touch, springref_rad=-.14, provenance="benchmark_nominal",
+            basis=f"Travel of the source's visualizer; about {50 * touch:.0f} g touch weight at the front of the key")
     origin = f"FürElise piece {piece} ({title}), {start:g}-{end:g} s"
     write_clip(Path(os.environ["H2R_CLIP_ROOT"]) / args.case, hz=HZ, hands=hands, parts=parts, source=origin,
                hand_source="MANO parameters of the source, PCA coefficients converted to joint rotations")

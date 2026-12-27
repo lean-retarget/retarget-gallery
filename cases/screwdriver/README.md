@@ -4,14 +4,19 @@ The right hand picks up a screwdriver, stands it on its tip and turns it with th
 
 ![The human demonstration and the robot, side by side](preview.webp)
 
+The same demonstration with the Wuji hand:
+
+![The same with the Wuji hand](preview-wuji.webp)
+
 ## Results
 
-| Robot | Successful runs | SR-Mean | SR-Max | AUC10 | Object error | Training |
-| --- | --- | ---: | ---: | ---: | --- | --- |
-| Sharpa Wave | 10 of 10 | 100 | 100 | 96.4 | 0.40 cm, 2.9° | 4000 iterations, 6 min |
-| Wuji Hand 2.2 | 10 of 10 | 100 | 100 | 96.0 | 0.46 cm, 3.7° | 4000 iterations, 7 min |
+| Robot | Training seed | Successful runs | SR-Mean | SR-Max | AUC10 | Object error | Training |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| Sharpa Wave | 42 | 10 of 10 | 100 | 100 | 96.4 | 0.40 cm, 2.9° | 4000 iterations, 6 min |
+| Sharpa Wave | 1 | 10 of 10 | 100 | 100 | 96.2 | 0.41 cm, 2.9° | 4000 iterations, 8 min |
+| Wuji Hand 2.2 | 42 | 10 of 10 | 100 | 100 | 96.0 | 0.46 cm, 3.7° | 4000 iterations, 7 min |
 
-Settings: the defaults of LeanRetarget. One training with seed 42 per row.
+Settings: the defaults of LeanRetarget.
 
 The source has 21 joint positions and no MANO parameters; the hand was fitted to them (mean fingertip error 0.8 mm). The mass (123 g) is the one of the source. There is no screw in the simulation, the tip stands on the table.
 
