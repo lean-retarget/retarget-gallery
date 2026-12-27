@@ -5,7 +5,7 @@ The `demo/` directories, `preview*.webp` and `build.yaml` of a case are made fro
 | Source | Cases | License | Creators |
 | --- | --- | --- | --- |
 | [TopoRetarget](https://github.com/wuji-technology/toporetarget) release v2026.10.23 | `pen_spin_multi_axis` | [MIT](toporetarget-MIT.txt) | Copyright 2026 Wuji Technology |
-| [REGRIND](https://github.com/yunhaif/regrind) at `1f38e160` | `screwdriver` | [MIT](regrind-MIT.txt) | The REGRIND authors |
+| [REGRIND](https://github.com/yunhaif/regrind) at `1f38e160` | `screwdriver` | [MIT](regrind-MIT.txt) | The REGRIND authors, CoRL 2026 |
 | [DexTaG](https://github.com/UMass-Embodied-AGI/DexTaG), `dextag_trajectories.zip` | `marker_pen`, `hammer` | [MIT](dextag-MIT.txt) | Yang et al., 2026 |
 | [ARCTIC](https://arctic.is.tue.mpg.de), the clip that REGRIND distributes in `data/arctic_demo` | `scissors_right` | [MIT](regrind-MIT.txt) for REGRIND; ARCTIC has [its own terms](https://arctic.is.tue.mpg.de/license.html): non-commercial research, no redistribution | Fan et al., CVPR 2023 |
 

@@ -42,7 +42,7 @@ def main():
                          f"| [{info['title']}](cases/{name}/README.md)<br><sub>{info['source']['name']}</sub> | {robot} | "
                          f"![{info['title']} with the {robot}](cases/{name}/{video}) | "
                          f"{result(results['first_success'], results['gpu'])} | {result(results['converged'], results['gpu'])} |"))
-    table = ["| Case | Robot | Human and robot | First success | Converged |", "| --- | --- | --- | --- | --- |", *(row for _, row in sorted(rows))]
+    table = ["| Case | Robot | Human and robot | First success | Nearly converged |", "| --- | --- | --- | --- | --- |", *(row for _, row in sorted(rows))]
     readme = GALLERY / "README.md"
     head, rest = readme.read_text().split(START)
     readme.write_text(head + START + "\n" + "\n".join(table) + "\n" + END + rest.split(END)[1])

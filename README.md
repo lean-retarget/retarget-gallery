@@ -5,24 +5,24 @@ Human demonstrations from other papers and datasets, retargeted to robot hands w
 Every case goes through the same recipe with the same default settings: kinematic retargeting, action retargeting, and reinforcement learning in simulation. What differs from the defaults is written in the case.
 
 <!-- cases -->
-| Case | Robot | Human and robot | First success | Converged |
+| Case | Robot | Human and robot | First success | Nearly converged |
 | --- | --- | --- | --- | --- |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) | 5.8 min (RTX 4090)<br>AUC10 96.7 | 8.6 min (RTX 4090)<br>AUC10 97.4 |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) | 6.1 min (RTX 4090)<br>AUC10 95.7 | 9.1 min (RTX 4090)<br>AUC10 96.4 |
 | [Writing with a marker pen](cases/marker_pen/README.md)<br><sub>DexTaG (2026)</sub> | Sharpa Wave | ![Writing with a marker pen with the Sharpa Wave](cases/marker_pen/preview.webp) | 5.9 min (RTX 4090)<br>AUC10 94.3 | 8.6 min (RTX 4090)<br>AUC10 95.6 |
 | [Writing with a marker pen](cases/marker_pen/README.md)<br><sub>DexTaG (2026)</sub> | Wuji Hand 2.2 | ![Writing with a marker pen with the Wuji Hand 2.2](cases/marker_pen/preview-wuji.webp) | 6.2 min (RTX 4090)<br>AUC10 94.9 | 10.7 min (RTX 4090)<br>AUC10 96.8 |
-| [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND, from ARCTIC (CVPR 2023)</sub> | Sharpa Wave | ![Cutting with scissors with the Sharpa Wave](cases/scissors_right/preview.webp) | 6.7 min (RTX 4090)<br>AUC10 97.4 | 10.1 min (RTX 4090)<br>AUC10 97.7 |
-| [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND, from ARCTIC (CVPR 2023)</sub> | Wuji Hand 2.2 | ![Cutting with scissors with the Wuji Hand 2.2](cases/scissors_right/preview-wuji.webp) | 6.3 min (RTX 4090)<br>AUC10 95.8 | 13.3 min (RTX 4090)<br>AUC10 97.3 |
+| [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND (CoRL 2026), from ARCTIC (CVPR 2023)</sub> | Sharpa Wave | ![Cutting with scissors with the Sharpa Wave](cases/scissors_right/preview.webp) | 6.7 min (RTX 4090)<br>AUC10 97.4 | 10.1 min (RTX 4090)<br>AUC10 97.7 |
+| [Cutting with scissors](cases/scissors_right/README.md)<br><sub>REGRIND (CoRL 2026), from ARCTIC (CVPR 2023)</sub> | Wuji Hand 2.2 | ![Cutting with scissors with the Wuji Hand 2.2](cases/scissors_right/preview-wuji.webp) | 6.3 min (RTX 4090)<br>AUC10 95.8 | 13.3 min (RTX 4090)<br>AUC10 97.3 |
 | [Swinging a hammer](cases/hammer/README.md)<br><sub>DexTaG (2026)</sub> | Sharpa Wave | ![Swinging a hammer with the Sharpa Wave](cases/hammer/preview.webp) | 4.6 min (RTX 4090)<br>AUC10 94.2 | 9.0 min (RTX 4090)<br>AUC10 97.4 |
 | [Swinging a hammer](cases/hammer/README.md)<br><sub>DexTaG (2026)</sub> | Wuji Hand 2.2 | ![Swinging a hammer with the Wuji Hand 2.2](cases/hammer/preview-wuji.webp) | 5.1 min (RTX 4090)<br>AUC10 90.1 | 10.1 min (RTX 4090)<br>AUC10 94.5 |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) | 3.0 min (RTX 4090)<br>AUC10 85.6 | 7.4 min (RTX 4090)<br>AUC10 96.4 |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 4.9 min (RTX 4090)<br>AUC10 95.8 | 8.4 min (RTX 4090)<br>AUC10 96.3 |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND (CoRL 2026)</sub> | Sharpa Wave | ![Driving a screw with the Sharpa Wave](cases/screwdriver/preview.webp) | 3.0 min (RTX 4090)<br>AUC10 85.6 | 7.4 min (RTX 4090)<br>AUC10 96.4 |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Driving a screw with the Wuji Hand 2.2](cases/screwdriver/preview-wuji.webp) | 4.9 min (RTX 4090)<br>AUC10 95.8 | 8.4 min (RTX 4090)<br>AUC10 96.3 |
 <!-- /cases -->
 
 Both times count from the start of `leanretarget run`, so they include all stages before the training. They were measured with one training per GPU and with the GPU kernels already compiled; the first run on a machine takes longer. LeanRetarget validates the controller every 1,000 iterations with 100 runs in the training simulator:
 
 - **First success**: the first validation in which all four success rates (SR-Mean, SR-Max, SR-Obj-Mean, SR-Obj-Max) are at least 95%.
-- **Converged**: the training stops by itself, after two such validations in a row that no longer improve the AUC by more than one point.
+- **Nearly converged**: the training stops by itself, after two such validations in a row that no longer improve the AUC by more than one point.
 
 AUC10 is the tracking accuracy of the objects, 100 is perfect. The success rates and AUC10 are defined as in [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench), but these are results of the training itself, not of an independent evaluation.
 

@@ -16,4 +16,4 @@ Settings: the defaults of LeanRetarget.
 
 The source has 21 joint positions and no MANO parameters; the hand was fitted to them. The mass of the screwdriver (123 g) is the one of the source. There is no screw in the simulation, the tip stands on the table.
 
-Source: [REGRIND](https://github.com/yunhaif/regrind), license MIT. `demo/` holds the converted demonstration; to build it from the source data, see `tools/convert/regrind.py` and `build.yaml`.
+Source: [REGRIND (CoRL 2026)](https://github.com/yunhaif/regrind), license MIT. `demo/` holds the converted demonstration; to build it from the source data, see `tools/convert/regrind.py` and `build.yaml`.
