@@ -35,7 +35,7 @@ The same recipe does not solve everything. These are the attempts that failed, w
 - **Opening the book with the Wuji hand**: 0 of 10 runs after the full 20,000 iterations. The same demonstration works with the Sharpa hand.
 - **Playing the recorder with the Wuji hand**: the hands never learned to hold it in the air; stopped after 18,000 iterations.
 - **Playing a ukulele** (GigaHands): the kinematic retargeting found no first frame without a collision, because the convex collision shapes fill the space where the palm lies around the neck.
-- **Uncapping a pen, writing, and capping it again** (OakInk2, 18 s): the robot pulls the cap off, but drops the pen when it flips it into the writing grip. 0 of 10 runs after 20,000 iterations, and no success in a second training stopped at 27,000. Writing alone works.
+- **Uncapping a pen, writing, and capping it again** (OakInk2, 18 s): the robot pulls the cap off, but then fails to flip the pen into the writing grip. 0 of 10 runs after 20,000 iterations, and no success in a second training stopped at 27,000. Writing alone works.
 - **Good scores are not always success.** Our first light bulb passed every threshold of the benchmark in 10 of 10 runs, but stayed 2 cm above the socket, because the socket had no hole. So we also check what the robot actually did, for example how far it turned a cap; the numbers are in the cases.
 
 ## Run a case
