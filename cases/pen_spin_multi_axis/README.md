@@ -14,6 +14,7 @@ The same demonstration with the Wuji hand:
 | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
 | Sharpa Wave | 42 | 10 of 10 | 100 | 100 | 97.2 | 0.16 cm, 3.6° | 5000 iterations, 8 min |
 | Sharpa Wave | 1 | 10 of 10 | 100 | 100 | 97.3 | 0.16 cm, 3.4° | 5000 iterations, 6 min |
+| Sharpa Wave | 2 | 10 of 10 | 100 | 100 | 97.2 | 0.16 cm, 3.6° | 5000 iterations, 12 min |
 | Wuji Hand 2.2 | 42 | 10 of 10 | 100 | 100 | 95.6 | 0.23 cm, 5.0° | 5000 iterations, 9 min |
 
 Settings: the defaults of LeanRetarget.

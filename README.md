@@ -9,16 +9,16 @@ Every case goes through the same recipe with the same default settings: kinemati
 <!-- cases -->
 | Case | Human and robot | Robot | Successful runs | AUC10 | Pipeline time |
 | --- | --- | --- | ---: | ---: | ---: |
-| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | ![Pen spinning](cases/pen_spin_multi_axis/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 20/20 (2 trainings)<br>10/10 | 97.3<br>95.6 | 7 min<br>9 min |
+| [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | ![Pen spinning](cases/pen_spin_multi_axis/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 30/30 (3 trainings)<br>10/10 | 97.2<br>95.6 | 9 min<br>9 min |
 | [Cutting with scissors](cases/scissors/README.md)<br><sub>ARCTIC (CVPR 2023)</sub> | ![Cutting with scissors](cases/scissors/preview.webp) | Sharpa Wave | 20/20 (2 trainings) | 95.4 | 15 min |
-| [Writing by hand](cases/handwriting/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Writing by hand](cases/handwriting/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 20/20 (2 trainings)<br>10/10 | 97.0<br>97.3 | 11 min<br>10 min |
+| [Writing by hand](cases/handwriting/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Writing by hand](cases/handwriting/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 30/30 (3 trainings)<br>10/10 | 96.9<br>97.3 | 10 min<br>10 min |
 | [A lab procedure of 38 seconds](cases/lab_procedure/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![A lab procedure of 38 seconds](cases/lab_procedure/preview.webp) | Sharpa Wave | 10/10 | 94.0 | 18 min |
-| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | ![Driving a screw](cases/screwdriver/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 20/20 (2 trainings)<br>10/10 | 96.3<br>96.0 | 7 min<br>7 min |
+| [Driving a screw](cases/screwdriver/README.md)<br><sub>REGRIND</sub> | ![Driving a screw](cases/screwdriver/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 30/30 (3 trainings)<br>10/10 | 96.3<br>96.0 | 8 min<br>7 min |
 | [Sharpening a pencil](cases/pencil_sharpener/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Sharpening a pencil](cases/pencil_sharpener/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 20/20 (2 trainings)<br>10/10 | 98.9<br>98.8 | 7 min<br>11 min |
 | [Playing a recorder](cases/flute/README.md)<br><sub>GigaHands (CVPR 2025)</sub> | ![Playing a recorder](cases/flute/preview.webp) | Sharpa Wave | 20/20 (2 trainings) | 97.5 | 8 min |
-| [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 10/10<br>0/10 | 94.0<br>51.5 | 10 min<br>37 min |
+| [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 20/20 (2 trainings)<br>0/10 | 94.1<br>51.5 | 10 min<br>37 min |
 | [Cutting a pear](cases/cut_pear/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Cutting a pear](cases/cut_pear/preview.webp) | Sharpa Wave | 10/10 | 87.4 | 16 min |
-| [Opening a bottle](cases/bottle_cap/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a bottle](cases/bottle_cap/preview.webp) | Sharpa Wave | 10/10 | 93.4 | 10 min |
+| [Opening a bottle](cases/bottle_cap/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a bottle](cases/bottle_cap/preview.webp) | Sharpa Wave<br>Wuji Hand 2.2 | 10/10<br>10/10 | 93.4<br>93.8 | 10 min<br>12 min |
 | [Opening a lab bottle](cases/lab_bottle/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a lab bottle](cases/lab_bottle/preview.webp) | Sharpa Wave | 10/10 | 95.6 | 10 min |
 | [Changing a light bulb](cases/light_bulb/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Changing a light bulb](cases/light_bulb/preview.webp) | Sharpa Wave | 10/10 | 92.6 | 9 min |
 | [Putting a flower into a vase](cases/flower_vase/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Putting a flower into a vase](cases/flower_vase/preview.webp) | Sharpa Wave | 10/10 | 94.7 | 11 min |

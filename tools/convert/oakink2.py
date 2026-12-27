@@ -50,10 +50,10 @@ CASES = {
         extra=dict(collision_overrides={"cap": dict(threshold=.02, max_convex_hull=20), "bottle": dict(max_convex_hull=20), "beaker": dict(max_convex_hull=16)})),
     "lab_two_bottles": dict(
         sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(1000, 9860),
-        bodies={"bottle": (["O02@0015@00026"], .35, .97), "cap": (["O02@0015@00025"], .01, 1.15), "beaker": (["O02@0011@00003"], .12, 1.),
-                "bottle_2": (["O02@0015@00023"], .2, .97), "cap_2": (["O02@0015@00022"], .012, 1.15)},
+        bodies={"bottle": (["O02@0015@00026"], .35, .97), "cap": (["O02@0015@00025"], .03, 1.15), "beaker": (["O02@0011@00003"], .12, 1.),
+                "bottle_2": (["O02@0015@00023"], .2, .97), "cap_2": (["O02@0015@00022"], .03, 1.15)},
         supports={"shelf": ((.385, -.03), (.14, .24), .1750, .012)},
-        note="The other objects are left out, and a plate takes the place of the shelf. There is no liquid. The threads are not modeled. To fit over the necks without touching them, the caps are 15% larger and the bottles 3% smaller.",
+        note="The other objects are left out, and a plate takes the place of the shelf. There is no liquid. The threads are not modeled. The caps weigh 30 g, about three times a real one, because the simulation became unstable with 10 g. To fit over the necks without touching them, the caps are 15% larger and the bottles 3% smaller.",
         extra=dict(collision_overrides={"cap": dict(threshold=.02, max_convex_hull=20), "bottle": dict(max_convex_hull=20), "beaker": dict(max_convex_hull=16),
                                         "cap_2": dict(threshold=.02, max_convex_hull=20), "bottle_2": dict(max_convex_hull=20)})),
     "handwriting": dict(

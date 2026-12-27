@@ -52,15 +52,17 @@ def prism(outline, low, high):
 
 
 def keyboard(folder):
-    """Key shapes made of boxes in the piano frame: x along the keys, y across, z up; 1.2 mm between neighbors."""
+    """Key shapes made of boxes in the piano frame: x along the keys, y across, z up. The gaps are wider than
+    on a piano (3 mm beside the black keys), because the convex collision shapes come out about 1.4 mm thicker: with narrow
+    gaps, a white key stays down between its black neighbors."""
     bounds = np.array([trimesh.load(folder / f"{i}.obj", force="mesh").bounds for i in range(88)])
     left, right = -bounds[:, 1, 2], -bounds[:, 0, 2]
-    black, gap = bounds[:, 1, 0] < .12, .0012
+    black, gap = bounds[:, 1, 0] < .12, .003
     shapes = []
     for i in range(88):
         x0, x1 = bounds[i, 0, 0], bounds[i, 1, 0]
         low, high = bounds[i, 0, 1], bounds[i, 1, 1]
-        a, b = (left[i], right[i]) if black[i] else (left[i] + .0003, right[i] - .0003)
+        a, b = (left[i], right[i]) if black[i] else (left[i] + .0008, right[i] - .0008)
         if black[i]:
             shapes.append(prism([(x0, a), (x1, a), (x1, b), (x0, b)], low, high))
             continue
