@@ -28,7 +28,8 @@ CASES = {
     "light_bulb": dict(
         sequence="scene_02__A008/seq__d447873bf1bc844be9a1__2023-04-23-09-35-30", window=(1545, 3711),
         bodies={"bulb": (["O02@0028@00001"], .06, 1.), "lamp": (["O02@0045@00001", "O02@0045@00002"], 1.5, 1.)},
-        note="The lamp is one rigid body. The thread is not modeled.", penetration=.03,
+        carve=[("lamp", 1, "bulb", 1.12)],
+        note="The lamp is one rigid body. The thread is not modeled; the socket is a smooth hole, 12% wider than the bulb.",
         extra=dict(collision_overrides={"lamp": dict(threshold=.01, max_convex_hull=80), "bulb": dict(threshold=.03)})),
     "bottle_cap": dict(
         sequence="scene_01__A007/seq__c8881ca3dc9cacb8a200__2023-04-21-10-19-58", window=(691, 1876),
@@ -42,10 +43,12 @@ CASES = {
         extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
     "handwriting": dict(
         sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1592, 2769),
-        bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the paper, which is not an object here."),
-    "handwriting_grip": dict(
-        sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1840, 2769),
-        bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the paper, which is not an object here."),
+        bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the cap of the pen, which is left out."),
+    "uncap_write_cap": dict(
+        sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1024, 3200),
+        bodies={"pen": (["O02@0029@00001"], .012, 1.), "cap": (["O02@0029@00002"], .004, 1.2)},
+        note="To slide over the pen without touching it, the cap is 20% larger.",
+        extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=64)})),
     "open_book": dict(
         sequence="scene_02__A002/seq__4ad1acc8304e637ce76c__2023-04-17-15-42-47", window=(894, 1735),
         bodies={"back": (["O02@0060@00001"], .3, 1.), "cover": (["O02@0060@00002"], .3, 1.)},
@@ -57,13 +60,21 @@ CASES = {
     "cut_pear": dict(
         sequence="scene_01__A001/seq__e3cf9b2340d538131f4e__2023-04-27-19-23-39", window=(1204, 3285),
         bodies={"knife": (["O02@0020@00002"], .1, 1.), "half_1": (["O02@0092@00001"], .09, 1.), "half_2": (["O02@0092@00002"], .09, 1.)},
-        note="The pear consists of two halves from the start, which the knife separates."),
+        supports={"board": ((.085, -.07), (.24, .22), .0245)},
+        note="The pear consists of two halves from the start, which the knife separates. It lies 25 mm above the table all the time, on a board that the source does not list; a box takes its place."),
     "cut_paper": dict(
         sequence="scene_02__A002/seq__e1fa69abb1738c8fea90__2023-04-17-14-54-52", window=(805, 3863),
         bodies={"blade_1": (["O02@0035@00001"], .045, 1.), "blade_2": (["O02@0035@00002"], .045, 1.),
                 "paper_1": (["O02@0056@00001"], .02, 1.), "paper_2": (["O02@0056@00002"], .02, 1.)},
         hinges=[("blade_1", "blade_2")], note="The paper is rigid and consists of two pieces from the start."),
 }
+
+
+def closed(mesh):
+    """The mesh without the duplicate vertices at the seams of its texture."""
+    mesh = trimesh.Trimesh(mesh.vertices, mesh.faces)
+    mesh.merge_vertices(merge_tex=True, merge_norm=True)
+    return mesh
 
 
 def main():
@@ -75,7 +86,7 @@ def main():
     order = reference["object_geometry"]["part_order"]
     pose = lambda uid: (arrays["part_pos_m"][:, order.index(uid)], arrays["part_quat_wxyz"][:, order.index(uid)])  # noqa: E731
 
-    parts, bodies = {}, {}
+    parts, bodies, pieces = {}, {}, {}
     for name, (objects, mass, scale) in spec["bodies"].items():
         position, quat = pose(objects[0])
         turn = Rotation.from_quat(quat, scalar_first=True)
@@ -92,6 +103,7 @@ def main():
                       f" {moved.max():.1f} deg in the recording")
                 mesh.apply_transform(np.block([[mean.as_matrix(), np.median(offset, 0)[:, None]], [np.zeros(3), 1]]))
             meshes.append(mesh)
+        pieces[name] = meshes
         mesh = trimesh.util.concatenate(meshes)
         mesh.visual = trimesh.visual.ColorVisuals(mesh)
         mesh.apply_scale(scale)
@@ -99,6 +111,23 @@ def main():
         solid = meshes[0].copy()
         solid.apply_scale(scale)
         bodies[name] = body(solid, mass, "Nominal mass for its kind; inertia of the uniform solid mesh")
+    for name, index, tool, clearance in spec.get("carve", []):  # needs the package manifold3d
+        # Remove the space that `tool` passes through, widened by `clearance`, from one of the joined objects.
+        turn = Rotation.from_quat(parts[name][1], scalar_first=True).inv()
+        relative = turn * Rotation.from_quat(parts[tool][1], scalar_first=True)
+        offset = turn.apply(parts[tool][0] - parts[name][0])
+        solid, tool_mesh = (closed(m) for m in (pieces[name][index], parts[tool][2]))
+        count, before = len(offset), solid.volume
+        center = parts[tool][2].center_mass
+        for frame in np.linspace(count // 5, count - 1, 25).astype(int):
+            cutter = trimesh.Trimesh((tool_mesh.vertices - center) * clearance + center, tool_mesh.faces)
+            cutter.apply_transform(np.block([[relative[frame].as_matrix(), offset[frame][:, None]], [np.zeros(3), 1]]))
+            solid = trimesh.boolean.difference([solid, cutter], engine="manifold")
+        print(f"carved {name}: volume {1e6 * before:.0f} to {1e6 * solid.volume:.0f} cm3")
+        pieces[name][index] = solid
+        mesh = trimesh.util.concatenate(pieces[name])
+        mesh.visual = trimesh.visual.ColorVisuals(mesh)
+        parts[name] = (*parts[name][:2], mesh)
     joints = {}
     for parent, child in spec.get("hinges", []):
         joints[f"{child}_hinge"], deviation, projected = fit_hinge(parts[parent][:2], parts[child][:2], parts=(parent, child))
@@ -124,6 +153,9 @@ def main():
     build_yaml(GALLERY / "cases" / case / "build.yaml", profile=case, sequence=case, hands=["left", "right"], bodies=bodies,
                window=(0, len(arrays["time_s"])), points=np.concatenate(points + start), height=spec.get("table", 0.),
                margin=.05, joints=joints, roots=[name for name in bodies if name not in children], scoring=list(bodies),
+               supports={name: dict(pos_m=[*center, height / 2], quat_wxyz=[1., 0., 0., 0.], size_m=[*size, height],
+                                    basis="Inferred from the constant height of the object above it")
+                         for name, (center, size, height) in spec.get("supports", {}).items()},
                extra=dict(collision_check=dict(enabled=True, max_penetration_m=spec.get("penetration", .01)), **spec.get("extra", {})),
                evidence=dict(source=origin, note=spec["note"], table="Table top at the source's height 0"))
 

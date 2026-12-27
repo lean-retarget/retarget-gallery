@@ -14,6 +14,7 @@ Every case goes through the same recipe with the same default settings: kinemati
 | [Sharpening a pencil](cases/pencil_sharpener/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Sharpening a pencil](cases/pencil_sharpener/preview.webp) | Sharpa Wave, Wuji Hand 2.2 | 10/10<br>10/10 | 98.9<br>98.8 | 6 min<br>11 min |
 | [Playing a recorder](cases/flute/README.md)<br><sub>GigaHands (CVPR 2025)</sub> | ![Playing a recorder](cases/flute/preview.webp) | Sharpa Wave | 10/10 | 97.1 | 9 min |
 | [Opening a book](cases/open_book/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a book](cases/open_book/preview.webp) | Sharpa Wave | 10/10 | 94.0 | 10 min |
+| [Opening a bottle](cases/bottle_cap/README.md)<br><sub>OakInk2 (CVPR 2024)</sub> | ![Opening a bottle](cases/bottle_cap/preview.webp) | Sharpa Wave | 10/10 | 93.4 | 10 min |
 <!-- /cases -->
 
 "Successful runs" counts the runs in which the objects follow the demonstration in every frame (SR-Obj-Max). AUC10 is the tracking accuracy, 100 is perfect. "Pipeline time" is the time from the demonstration to the trained controller on one RTX 5090.

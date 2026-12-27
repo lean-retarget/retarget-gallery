@@ -45,7 +45,7 @@ def body(mesh, mass_kg, basis, capsule=None):
 
 
 def build_yaml(path, *, dataset="clip", profile, sequence, hands, bodies, window, evidence, height=None, joints=None,
-               roots=None, scoring=None, points=None, margin=.3, extra=None):
+               roots=None, scoring=None, points=None, margin=.3, supports=None, extra=None):
     """Write build.yaml. `points` (N,3) are all hand and object positions; without `height`, the scene has no table in
     the source and gets a floor 0.30 m below the lowest point that only catches a dropped object."""
     import yaml
@@ -62,7 +62,7 @@ def build_yaml(path, *, dataset="clip", profile, sequence, hands, bodies, window
                       roots=roots or list(bodies), joints=joints or {}, scoring_parts=scoring or roots or list(bodies),
                       excluded_source_ids=[], validation=dict(max_fk_position_m=.01, max_fk_rotation_deg=1.,
                                                               max_table_penetration_m=.01)),
-        scene=dict(table=table), evidence=evidence, **(extra or {}))
+        scene=dict(table=table, **({"supports": supports} if supports else {})), evidence=evidence, **(extra or {}))
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("# @package _global_\n" + yaml.safe_dump(content, sort_keys=False, width=110))
