@@ -39,8 +39,15 @@ CASES = {
     "lab_bottle": dict(
         sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(5688, 7473),
         bodies={"cap": (["O02@0015@00022"], .012, 1.15), "bottle": (["O02@0015@00023"], .2, .97)},
-        note="The other objects on the table are left out. The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",
+        supports={"shelf": ((.385, -.03), (.14, .24), .1755, .012)},
+        note="The other objects are left out, and a plate takes the place of the shelf. The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",
         extra=dict(collision_overrides={"cap": dict(threshold=.01, max_convex_hull=48)})),
+    "lab_procedure": dict(
+        sequence="scene_03__A007/seq__d4caf5e54f1c91438b57__2023-05-15-20-39-39", window=(645, 5564),
+        bodies={"bottle": (["O02@0015@00026"], .35, .97), "cap": (["O02@0015@00025"], .01, 1.15), "beaker": (["O02@0011@00003"], .12, 1.)},
+        supports={"shelf": ((.385, -.03), (.14, .24), .1745, .012)},
+        note="The other objects are left out, and a plate takes the place of the shelf. There is no liquid. The thread is not modeled. To fit over the neck without touching it, the cap is 15% larger and the bottle 3% smaller.",
+        extra=dict(collision_overrides={"cap": dict(threshold=.02, max_convex_hull=20), "bottle": dict(max_convex_hull=20), "beaker": dict(max_convex_hull=16)})),
     "handwriting": dict(
         sequence="scene_02__A002/seq__75a7a66ac2f78914752b__2023-04-17-15-15-05", window=(1592, 2769),
         bodies={"pen": (["O02@0029@00001"], .012, 1.)}, note="The left hand holds the cap of the pen, which is left out."),
@@ -58,10 +65,10 @@ CASES = {
         bodies={"flower": (["O02@0081@00001"], .02, 1.), "vase": (["O02@0080@00001"], .5, 1.)},
         note="The flower is rigid.", extra=dict(collision_overrides={"vase": dict(threshold=.01, max_convex_hull=64)})),
     "cut_pear": dict(
-        sequence="scene_01__A001/seq__e3cf9b2340d538131f4e__2023-04-27-19-23-39", window=(1204, 3285),
+        sequence="scene_01__A001/seq__e3cf9b2340d538131f4e__2023-04-27-19-23-39", window=(1540, 2880),
         bodies={"knife": (["O02@0020@00002"], .1, 1.), "half_1": (["O02@0092@00001"], .09, 1.), "half_2": (["O02@0092@00002"], .09, 1.)},
         shrink={"half_1": .94, "half_2": .94},
-        supports={"board": ((.085, -.07), (.24, .22), .0275)},
+        supports={"board": ((.085, -.07), (.24, .22), .0275, .0275)},
         note="The pear consists of two halves from the start, which the knife separates. It lies 25 mm above the table all the time, on a board that the source does not list; a box takes its place. Each half is 6% smaller, so that their collision shapes do not overlap at the cut."),
     "cut_paper": dict(
         sequence="scene_02__A002/seq__e1fa69abb1738c8fea90__2023-04-17-14-54-52", window=(805, 3863),
@@ -157,9 +164,9 @@ def main():
     build_yaml(GALLERY / "cases" / case / "build.yaml", profile=case, sequence=case, hands=["left", "right"], bodies=bodies,
                window=(0, len(arrays["time_s"])), points=np.concatenate(points + start), height=spec.get("table", 0.),
                margin=.05, joints=joints, roots=[name for name in bodies if name not in children], scoring=list(bodies),
-               supports={name: dict(pos_m=[*center, height / 2], quat_wxyz=[1., 0., 0., 0.], size_m=[*size, height],
-                                    basis="Inferred from the constant height of the object above it")
-                         for name, (center, size, height) in spec.get("supports", {}).items()},
+               supports={name: dict(pos_m=[*center, top - thickness / 2], quat_wxyz=[1., 0., 0., 0.], size_m=[*size, thickness],
+                                    basis="Inferred from the constant height of the objects on it")
+                         for name, (center, size, top, thickness) in spec.get("supports", {}).items()},
                extra=dict(collision_check=dict(enabled=True, max_penetration_m=spec.get("penetration", .01)), **spec.get("extra", {})),
                evidence=dict(source=origin, note=spec["note"], table="Table top at the source's height 0"))
 
