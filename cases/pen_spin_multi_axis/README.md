@@ -19,7 +19,7 @@ The same demonstration with the Wuji hand:
 
 Settings: the defaults of LeanRetarget.
 
-The source has 21 hand landmarks and no MANO hand; the hand was fitted to them (mean fingertip error 1.0 mm). This clip is not a lucky one. we trained on 32 of the 40 clips of the source with the same settings, and 296 of 320 runs kept the pen on track in every frame. In 28 clips all ten runs did; the other four are 01/004 (7 of 10), 01/009 (4), 03/006 (3) and 05/005 (2), where the pen leaves the 30 degree limit at some moment. We looked at two of them: 03/006 does so for a single frame, 05/005 turns the pen the wrong way for 1.4 seconds and recovers. The same motion also works with pens of 1.5 and 2 times the diameter (10 of 10 runs each). The pen weighs 25.5 g according to the source, which did not weigh it.
+The source has 21 hand landmarks and no MANO hand; the hand was fitted to them (mean fingertip error 1.0 mm). This clip is not a lucky one. We trained on 32 of the 40 clips of the source with the same settings, and 296 of 320 runs kept the pen on track in every frame. In 28 clips all ten runs did; the other four are 01/004 (7 of 10), 01/009 (4), 03/006 (3) and 05/005 (2), where the pen leaves the 30 degree limit at some moment. We looked at two of them: 03/006 does so for a single frame, 05/005 turns the pen the wrong way for 1.4 seconds and recovers. The same motion also works with pens of 1.5 and 2 times the diameter (10 of 10 runs each). The pen weighs 25.5 g according to the source, which did not weigh it.
 
 ## Source
 
