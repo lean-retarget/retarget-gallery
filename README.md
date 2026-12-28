@@ -45,13 +45,13 @@ cases/pen_spin_multi_axis/train.sh                # GPU 0; choose another one wi
 ROBOT=vw_free_wuji_hand2_2 cases/pen_spin_multi_axis/train.sh
 ```
 
-This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet. The two cases of fast pen spinning (`pen_spin_fast` and `pen_spin_long`) need the settings `ignore_object_axis_rotation_error` and `initial_velocity`, which the public version does not have yet either.
+This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4` and `preview.webp`: the final controller in the training simulator, without the small disturbances of the validations. All are in `runs/<case>/<robot>`. The videos shown here are ray traced with [Blender](https://www.blender.org/download/lts/4-5/) 4.5; set `BLENDER` to its executable to get the same (about a second per frame on a GPU). Without it, the video is a quick one in plain colours. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet. The two cases of fast pen spinning (`pen_spin_fast` and `pen_spin_long`) need the settings `ignore_object_axis_rotation_error` and `initial_velocity`, which the public version does not have yet either.
 
 ## What a case contains
 
 | File | Content |
 | --- | --- |
-| `case.yaml` | Title, results, source, license and camera |
+| `case.yaml` | Title, results, source, license, camera and the looks of the objects |
 | `train.sh` | Starts the case, with its settings if they are not the defaults |
 | `demo/` | The human demonstration: hands, objects and scene |
 | `tasks/<robot>/` | The physics scene that joins the demonstration and a robot of `robots/` |
@@ -64,7 +64,8 @@ Only this needs [h2r-bench](https://github.com/DexRetargetBench/h2r-bench) (with
 
 1. Write a converter in `tools/convert/` that turns the source into a clip (`tools/clip_reader.py` describes the format) and a `build.yaml`. If the source has only hand landmarks, `tools/fit_mano.py` fits a MANO hand to them.
 2. Build the demonstration and look at it: `tools/build_demo.py <case>`, then `tools/preview_demo.py cases/<case>/demo sheet.jpg`. Join it with the robots: `tools/build_tasks.py <case>`.
-3. Add `case.yaml` and `train.sh`, run it, add its video as `preview.webp` and its `results.json` to `case.yaml`, and run `tools/update_readme.py`.
+3. Paint the objects in `tools/looks.py`. If the task tracks the rotation of a round object about its axis, give it marks that show it.
+4. Add `case.yaml` and `train.sh`, run it with `BLENDER`, add its `preview.webp` and its `results.json` to `case.yaml`, and run `tools/update_readme.py`.
 
 MANO models are needed only to build demonstrations and have [their own license](https://mano.is.tue.mpg.de/).
 

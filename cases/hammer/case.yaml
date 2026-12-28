@@ -2,7 +2,7 @@ title: Swinging a hammer
 motion: The right hand picks up a hammer, turns the handle in the hand until the head points the right way, strikes several times, and puts the hammer back.
 order: 2.5
 share: true
-camera: --azimuth -90 --elevation -20 --zoom 1.2 --colors hammer=C8102E
+camera: --azimuth -90 --elevation -20 --zoom 1.2 --looks hammer=hammer
 results:  # results.json of the training in the video
   preview.webp: {gpu: RTX 4090, first_success: {minutes: 4.6, auc10: 94.2}, converged: {minutes: 9.0, auc10: 97.4}}
   preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 5.1, auc10: 90.1}, converged: {minutes: 10.1, auc10: 94.5}}

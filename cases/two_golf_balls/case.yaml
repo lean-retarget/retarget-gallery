@@ -2,7 +2,7 @@ title: Rotating two golf balls
 motion: The fingers of the right hand let two golf balls circle each other in the palm, more than two turns in six seconds.
 order: 1.3
 share: true
-camera: --azimuth 180 --elevation -30 --zoom 1.2 --colors ball_a=F28C28 ball_b=2E86DE
+camera: --azimuth 180 --elevation -30 --zoom 1.2 --looks ball_a=golf_ball_lines ball_b=golf_ball_halves
 results:  # results.json of the training in the video
   preview.webp: {gpu: RTX 4090, first_success: {minutes: 11.8, auc10: 94.4}, converged: {minutes: 14.7, auc10: 94.7}}
   preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 11.6, auc10: 94.9}, converged: {minutes: 13.1, auc10: 95.1}}
@@ -11,4 +11,4 @@ source:
   url: https://dexhoi27.github.io
   license: CC BY-NC 4.0
   converter: tools/convert/dexhoi.py
-notes: "Seconds 2.86 to 9.02 of the recording subject_008/05_in_hand_rotation_two_golf_balls, without picking the balls up and putting them back. Golf balls look the same from every side, so the source does not know how they spin; the spin was estimated from the skin and the other ball that they roll on. In the video they are coloured to tell them apart. The mass (46 g) is the one of a regulation ball, the source does not give it."
+notes: "Seconds 2.86 to 9.02 of the recording subject_008/05_in_hand_rotation_two_golf_balls, without picking the balls up and putting them back. Golf balls look the same from every side, so the source does not know how they spin; the spin was estimated from the skin and the other ball that they roll on. In the video they have different colours and marks, to tell them apart and to show the spin. The mass (46 g) is the one of a regulation ball, the source does not give it."

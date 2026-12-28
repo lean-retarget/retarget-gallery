@@ -1,11 +1,20 @@
 """Video of the human demonstration next to the robot in the simulation. Runs with the Python of LeanRetarget.
 
-    MUJOCO_GL=egl python tools/render.py <rollout.npz of rollout.py> <task> <output.mp4> [--azimuth 90 --elevation -30]
+    BLENDER=<blender 4.5> MUJOCO_GL=egl python tools/render.py <rollout.npz of rollout.py> <task> <output.mp4> --looks pen=marker
+
+The videos of the gallery are ray traced by Blender, in the studio of lean-retarget.github.io and with the objects painted by
+looks.py; <output>.webp is the one for the README. It takes about a second per picture on a GPU (CUDA_VISIBLE_DEVICES), and the
+pictures stay in <output>.frames, so that a render that was stopped goes on where it was, unless something changed. Without BLENDER, MuJoCo draws a quick
+video with plain colours.
 """
 
 import argparse
 from fnmatch import fnmatch
 from itertools import product
+import json
+import os
+from pathlib import Path
+import shutil
 import subprocess
 
 from h2r_io import load_task
@@ -15,13 +24,17 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.spatial.transform import Rotation
 
+from looks import LOOKS, rgb
+
 FPS, HIDDEN, SKIN = 30, 5, [.93, .76, .66, 1]
+WEBP_WIDTH, WEBP_QUALITY = 1000, 70
+PADS = ("elastomer", "thumb_elastomer")  # soft fingertips of the Sharpa hand
 
 
 class Scene:
     """The scene of the task with the robot, or with the human hands instead of it."""
 
-    def __init__(self, task, width, height, colors, human):
+    def __init__(self, task, width, height, looks, human):
         self.hands = {}  # side: vertices of every frame, faces
         spec = mujoco.MjSpec.from_file(str(task.scene_xml))
         spec.add_texture(name="background", type=mujoco.mjtTexture.mjTEXTURE_SKYBOX, builtin=mujoco.mjtBuiltin.mjBUILTIN_FLAT,
@@ -65,10 +78,9 @@ class Scene:
                 if human or body.split("_")[0] in idle:
                     model.geom_group[geom] = HIDDEN
             elif part := self.object_bodies.get(model.geom_bodyid[geom]):
-                for pattern, color in (item.split("=") for item in colors):
-                    if fnmatch(part, pattern):
-                        model.geom_matid[geom] = -1
-                        model.geom_rgba[geom] = [*(int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)), 1]
+                if name := look_of(part, looks):
+                    model.geom_matid[geom], model.geom_rgba[geom] = -1, [*rgb(LOOKS[name]().main), 1]
+        self.looks, self.wuji = looks, "wuji" in task.robot.path.name or any("wuji" in str(path) for path in task.robot.path.glob("assets/*"))
         self.option = mujoco.MjvOption()
         self.option.geomgroup[:], self.option.geomgroup[HIDDEN], self.option.sitegroup[:] = 1, 0, 0
         self.renderer = mujoco.Renderer(model, height, width)
@@ -105,9 +117,116 @@ class Scene:
         return np.concatenate([(self.model.geom_aabb[g, :3] + corners * self.model.geom_aabb[g, 3:]) @ self.data.geom_xmat[g].reshape(3, 3).T
                                + self.data.geom_xpos[g] for g in geoms])
 
+    def actors(self):
+        """Every visible shape for Blender: its body, its material, and its mesh in the frame of the body."""
+        model, table = self.model, self.model.geom("table").id
+        for g in range(model.ngeom):
+            body, mesh = model.geom_bodyid[g], model.geom_dataid[g]
+            if model.geom_group[g] == HIDDEN or g == table or body == 0:  # the human hands are in the world body
+                continue
+            if model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH:
+                raise ValueError(f"A visible shape without a mesh: {model.geom(g).name or g}")
+            points = model.mesh_vert[model.mesh_vertadr[mesh]:][:model.mesh_vertnum[mesh]]
+            faces = model.mesh_face[model.mesh_faceadr[mesh]:][:model.mesh_facenum[mesh]]
+            points, same = np.unique(points, axis=0, return_inverse=True)  # joins the seams of a texture, which would show as edges
+            points, faces = Rotation.from_quat(model.geom_quat[g], scalar_first=True).apply(points) + model.geom_pos[g], same.reshape(-1)[faces]
+            look, pad = look_of(self.object_bodies.get(body, ""), self.looks), model.mesh(mesh).name in PADS
+            if self.wuji and body not in self.object_bodies:
+                name = model.mesh(mesh).name
+                look = None if "nail_cap" in name else f"wuji_glove_{name.split('_')[0]}" if "wrist" in name else "wuji_glove"
+            color = model.geom_rgba[g] if model.geom_matid[g] < 0 else model.mat_rgba[model.geom_matid[g]]
+            finish = dict(roughness=.52, metallic=0.) if body in self.object_bodies else dict(roughness=.58, metallic=0.) if pad else dict(
+                roughness=.34, metallic=.45)
+            if self.wuji and not look and body not in self.object_bodies:
+                color, finish = np.array([.822, .834, .851]), dict(roughness=.3, metallic=1.)  # the silver nails
+            material = dict(look=look) if look else dict(color=np.round(color[:3], 4).tolist(), **finish)
+            yield body, dict(name=f"{model.body(body).name} {g}", material=material), points.astype(np.float32), faces.astype(np.int32)
+
     def image(self, camera):
         self.renderer.update_scene(self.data, camera, self.option)
         return self.renderer.render()
+
+
+def look_of(part, looks):
+    """The last of the PART=LOOK that fits; PART may hold *."""
+    return next((look for pattern, look in reversed([item.split("=") for item in looks]) if part and fnmatch(part, pattern)), None)
+
+
+def close_wrist(vertices, faces):
+    """The MANO hand is open at the wrist: close it with a fan around a point in the middle."""
+    edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    _, first, count = np.unique(np.sort(edges, axis=1), axis=0, return_index=True, return_counts=True)
+    rim = edges[first[count == 1]]
+    if not len(rim):
+        return vertices, faces
+    middle = vertices[:, np.unique(rim)].mean(axis=1, keepdims=True)
+    fan = np.column_stack([rim[:, 1], rim[:, 0], np.full(len(rim), vertices.shape[1])])
+    return np.concatenate([vertices, middle], axis=1), np.concatenate([faces, fan])
+
+
+def store(path, arrays):
+    """Write the arrays, unless the file has them already. True if it had."""
+    if path.exists():
+        with np.load(path) as old:
+            if set(old.files) == set(arrays) and all(np.array_equal(old[key], values) for key, values in arrays.items()):
+                return True
+    np.savez(path, **arrays)
+    return False
+
+
+def trace(blender, folder, scenes, poses, hand_frames, camera, table_visible):
+    """Render both halves of every frame with Blender. poses: for each half the poses of the task in every frame of the video."""
+    folder.mkdir(parents=True, exist_ok=True)
+    looks, same, data = {}, {}, dict(looks={}, hands=list(scenes["human"].hands), frames=list(range(len(hand_frames))), lowest=np.inf)
+    for half, scene in scenes.items():
+        actors = list(scene.actors())
+        bodies, arrays = [actor[0] for actor in actors], {}
+        placed = np.empty((len(hand_frames), len(actors), 3, 4), dtype=np.float32)
+        for frame, pose in enumerate(poses[half]):
+            scene.pose(*pose)
+            placed[frame, :, :, :3] = scene.data.xmat[bodies].reshape(-1, 3, 3)
+            placed[frame, :, :, 3] = scene.data.xpos[bodies]
+        for index, (_, _, points, faces) in enumerate(actors):
+            arrays |= {f"vertices_{index}": points, f"faces_{index}": faces}
+            corners = np.array(list(product(*zip(points.min(0), points.max(0)))))
+            data["lowest"] = min(data["lowest"], float((placed[:, index, 2, :3] @ corners.T + placed[:, index, 2, 3:]).min()))
+        for side, (vertices, faces) in scene.hands.items():
+            vertices, faces = close_wrist(vertices[hand_frames], faces)
+            arrays |= {f"hand_{side}_vertices": vertices.astype(np.float32), f"hand_{side}_faces": faces.astype(np.int32)}
+            data["lowest"] = min(data["lowest"], float(vertices[..., 2].min()))
+        data[half] = [actor for _, actor, _, _ in actors]
+        looks |= {actor["material"]["look"]: None for actor in data[half] if "look" in actor["material"]}
+        same[half] = store(folder / f"{half}.npz", dict(poses=placed, **arrays))
+    for name in looks:  # the AgX view makes colours paler, the exponent makes up for it
+        look = LOOKS[name]()
+        noise = dict(look.extra.get("noise", {}))
+        color = np.where(look.color <= .04045, look.color / 12.92, ((look.color + .055) / 1.055) ** 2.4)
+        maps = dict(color=color ** 1.45, roughness=look.roughness,
+                    metallic=look.metallic, height=look.height, **({"off": noise.pop("off")} if noise else {}))
+        same[name] = store(folder / f"look_{name}.npz", {key: values.astype(np.float32) for key, values in maps.items()})
+        data["looks"][name] = dict(mapping=look.mapping, extra=look.extra | ({"noise": noise} if noise else {}))
+    human = scenes["human"]
+    table, data["size"] = human.model.geom("table").id, [human.renderer.width, human.renderer.height]
+    data["table"] = dict(pos=human.data.geom_xpos[table].tolist(), half=human.model.geom_size[table].tolist()) if table_visible else None
+    data["camera"] = dict(lookat=camera.lookat.tolist(), distance=camera.distance, azimuth=camera.azimuth, elevation=camera.elevation,
+                          fovy=float(human.model.vis.global_.fovy))
+    scene_file = folder / "scene.json"
+    before, data = json.loads(scene_file.read_text()) if scene_file.exists() else None, json.loads(json.dumps(data))
+    for half in scenes:
+        used = {actor["material"]["look"] for actor in data[half] if "look" in actor["material"]}
+        shown = lambda scene: [scene[key] for key in (half, "hands", "frames", "lowest", "size", "table", "camera")] + [  # noqa: E731
+            scene["looks"].get(name) for name in sorted(used)]
+        if before is None or shown(before) != shown(data) or not all(same[key] for key in {half} | used):
+            shutil.rmtree(folder / half, ignore_errors=True)  # the pictures of another scene
+    scene_file.write_text(json.dumps(data))
+    script = Path(__file__).with_name("blender_scene.py")
+    running = []
+    for half in scenes:
+        with open(folder / f"{half}.log", "w") as log:
+            running.append(subprocess.Popen([blender, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(script), "--",
+                                             str(folder), half], stdout=log, stderr=subprocess.STDOUT))
+    if any([process.wait() for process in running]):
+        raise SystemExit(f"Blender failed, see the logs in {folder}")
 
 
 def fit_camera(points, azimuth, elevation, zoom, aspect, fovy):
@@ -135,13 +254,15 @@ def main():
     parser.add_argument("--azimuth", type=float, default=90.)
     parser.add_argument("--elevation", type=float, default=-30.)
     parser.add_argument("--zoom", type=float, default=1.)
-    parser.add_argument("--colors", nargs="*", default=[], metavar="PART=RRGGBB", help="PART may hold *")
-    parser.add_argument("--size", type=int, nargs=2, default=(640, 560))
+    parser.add_argument("--looks", nargs="*", default=[], metavar="PART=LOOK", help="names of looks.py; PART may hold *")
+    parser.add_argument("--size", type=int, nargs=2, help="of each half (default 960 840 with Blender, 640 560 without)")
+    parser.add_argument("--only", type=int, nargs="*", help="only these frames, as one PNG file each instead of a video")
     args = parser.parse_args()
-    width, height = args.size
+    blender = os.environ.get("BLENDER")
+    width, height = args.size or ((960, 840) if blender else (640, 560))
     task = load_task(args.task)
     states, demo = dict(np.load(args.rollout)), task.demo
-    human, robot = (Scene(task, width, height, args.colors, human) for human in (True, False))
+    human, robot = (Scene(task, width, height, args.looks, human) for human in (True, False))
     objects = list(demo.objects.values())
     parts = [demo.part_pose(item.root_part) for item in objects if item.root_joint]
     angles = [joint.position_rad for item in objects for joint in item.joints]
@@ -162,25 +283,58 @@ def main():
     points = np.concatenate(points)
     table = human.model.geom("table").id
     top = human.data.geom_xpos[table][2] + human.model.geom_size[table][2]
-    if points[:, 2].min() - top > .2:  # only a nominal floor
+    nominal = points[:, 2].min() - top > .2  # only a nominal floor
+    if nominal:
         human.model.geom_group[table] = robot.model.geom_group[table] = HIDDEN
     camera = fit_camera(points, args.azimuth, args.elevation, args.zoom, width / height, float(human.model.vis.global_.fovy))
 
-    command = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{2 * width}x{height}", "-r",
-               str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", args.output]
-    process, font = subprocess.Popen(command, stdin=subprocess.PIPE), ImageFont.load_default(size=22)
-    for time in np.arange(0, states["time_s"][-1] + 1e-6, 1 / FPS):
-        frame, tick = np.abs(times - time).argmin(), np.abs(states["time_s"] - time).argmin()
-        human.pose(*demo_pose(frame))
-        human.pose_hands(frame)
-        robot.pose(states["object_root_poses"][tick], states["object_q"][tick], states["robot_q"][tick])
-        image = Image.fromarray(np.hstack([human.image(camera), robot.image(camera)]))
-        draw = ImageDraw.Draw(image)
-        draw.text((16, 12), "Human demonstration", fill=(110, 110, 110), font=font)
-        draw.text((width + 16, 12), "Robot in simulation", fill=(110, 110, 110), font=font)
-        process.stdin.write(image.tobytes())
-    process.stdin.close()
-    raise SystemExit(process.wait())
+    clock = np.arange(0, states["time_s"][-1] + 1e-6, 1 / FPS)
+    if args.only is not None:
+        clock = clock[args.only]
+    frames, ticks = ([np.abs(have - time).argmin() for time in clock] for have in (times, states["time_s"]))
+    robot_pose = lambda tick: [states[key][tick] for key in ("object_root_poses", "object_q", "robot_q")]  # noqa: E731
+    folder = Path(args.output).with_suffix(".frames" if args.only is None else ".only").resolve()
+    if blender:
+        trace(blender, folder, dict(human=human, robot=robot),
+              dict(human=[demo_pose(frame) for frame in frames], robot=[robot_pose(tick) for tick in ticks]), frames, camera, not nominal)
+
+    def halves(index):
+        if blender:
+            return [np.asarray(Image.open(folder / half / f"{index:05d}.png").convert("RGB")) for half in ("human", "robot")]
+        human.pose(*demo_pose(frames[index]))
+        human.pose_hands(frames[index])
+        robot.pose(*robot_pose(ticks[index]))
+        return [human.image(camera), robot.image(camera)]
+
+    def picture(index):
+        image = Image.fromarray(np.hstack(halves(index)))
+        draw, unit = ImageDraw.Draw(image), width / 640
+        font = ImageFont.load_default(size=22 * unit)
+        for left, label in ((16, "Human demonstration"), (656, "Robot in simulation")):
+            draw.text((left * unit, 12 * unit), label, fill=(110, 110, 110), font=font)
+        return image
+
+    if args.only is not None:
+        for index, name in enumerate(args.only):
+            picture(index).save(Path(args.output).with_suffix(f".{name:05d}.png"))
+        shutil.rmtree(folder, ignore_errors=True)
+        return
+    source = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{2 * width}x{height}", "-r",
+              str(FPS), "-i", "-"]
+    # Tagged as BT.709, so that white stays exactly white in a browser.
+    video = ["-vf", "scale=out_range=tv:out_color_matrix=bt709", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+             "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart"]
+    # Every frame by itself: libwebp_anim keeps what changes little from the frame before, and soft shadows leave trails.
+    webp = ["-vf", f"scale={WEBP_WIDTH}:-2:flags=lanczos", "-c:v", "libwebp", "-q:v", str(WEBP_QUALITY), "-compression_level", "5", "-loop", "0"]
+    outputs = [[*video, args.output], [*webp, str(Path(args.output).with_suffix(".webp"))]]
+    encoders = [subprocess.Popen(source + output, stdin=subprocess.PIPE) for output in outputs]
+    for index in range(len(clock)):
+        pixels = picture(index).tobytes()
+        for encoder in encoders:
+            encoder.stdin.write(pixels)
+    for encoder in encoders:
+        encoder.stdin.close()
+    raise SystemExit(max(encoder.wait() for encoder in encoders))
 
 
 if __name__ == "__main__":

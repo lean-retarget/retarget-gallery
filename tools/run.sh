@@ -3,6 +3,7 @@
 #
 #   LEAN_RETARGET=../lean-retarget GPU=0 tools/run.sh cases/<case> [LeanRetarget settings]
 #
+# BLENDER, the executable of Blender 4.5, gives the ray traced video of the gallery instead of a quick one.
 # ROBOT is a directory of robots/ (default vw_free_sharpa_wave), OUT the output directory (default runs/<case>/<robot>).
 set -euo pipefail
 gallery=$(cd "$(dirname "$0")/.." && pwd); case_dir=$(cd "$1" && pwd); shift; name=$(basename "$case_dir")

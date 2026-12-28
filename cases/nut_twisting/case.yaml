@@ -2,7 +2,7 @@ title: Twisting a nut
 motion: The fingers of the right hand flick a large nut on a bolt, about four turns one way and four turns back, in six seconds.
 order: 3.5
 share: true
-camera: --azimuth 120 --elevation -30 --zoom 1.25 --colors nut=C8102E bolt=8A8F98
+camera: --azimuth 120 --elevation -30 --zoom 1.25 --looks nut=nut bolt=bolt
 results:  # results.json of the training in the video
   preview.webp: {gpu: RTX 4090, first_success: {minutes: 5.7, auc10: 97.8}, converged: {minutes: 8.6, auc10: 97.9}}
   preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 6.4, auc10: 97.9}, converged: {minutes: 9.6, auc10: 98.0}}

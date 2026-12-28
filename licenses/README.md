@@ -14,4 +14,4 @@ The hand surfaces in the demonstrations were computed with [MANO](https://mano.i
 
 The camera and the lighting in `tools/render.py` follow [h2r-bench](https://github.com/DexRetargetBench/h2r-bench) ([Apache-2.0](Apache-2.0.txt)).
 
-The robot models: Sharpa Wave ([notice](sharpa-NOTICE.txt), [Apache-2.0](Apache-2.0.txt)) and Wuji Hand ([MIT](wuji-hand-MIT.txt)).
+The robot models: Sharpa Wave ([notice](sharpa-NOTICE.txt), [Apache-2.0](Apache-2.0.txt)) and Wuji Hand ([MIT](wuji-hand-MIT.txt)). Its logo in `tools/wuji_logo.png` comes from the same [repository](https://github.com/wuji-technology/wuji-description).
