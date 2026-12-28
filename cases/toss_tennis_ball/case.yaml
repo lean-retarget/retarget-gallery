@@ -5,7 +5,7 @@ share: true
 camera: --azimuth 180 --elevation -20 --zoom 1.35 --looks ball=tennis_ball
 results:  # results.json of the training in the video
   preview.webp: {gpu: RTX 4090, first_success: {minutes: 7.1, auc10: 91.5}, converged: {minutes: 9.9, auc10: 92.4}}
-  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 18.6, auc10: 92.3}, converged: {minutes: 20.0, auc10: 92.4}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 13.8, auc10: 91.9}, converged: {minutes: 19.0, auc10: 92.3}}
 source:
   name: DexHOI (2026)
   url: https://dexhoi27.github.io
