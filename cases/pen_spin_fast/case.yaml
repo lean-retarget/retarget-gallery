@@ -1,6 +1,6 @@
 title: Fast pen spinning
 motion: The right hand spins a long pen over its back and between the fingers, almost seven turns in 2.6 seconds. This is the clip on the project page of DexHOI.
-order: 1.1
+order: 0.5
 share: true
 camera: --azimuth 90 --elevation -41 --zoom 1.15 --colors pen=C8102E
 settings: "`start_moving=true`, because the clip begins in the middle of the motion, and `rl_train.task.reference.symmetry_axis=[0,1,0]`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10"

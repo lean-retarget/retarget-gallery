@@ -1,6 +1,6 @@
 title: Pen spinning, 34 turns in a row
 motion: The right hand picks up a long pen from the table, spins it 34 times around and between the fingers without a break, and puts it back, in 20 seconds.
-order: 1.15
+order: 0.6
 share: true
 camera: --azimuth 0 --elevation -25 --zoom 1.15 --colors pen=C8102E
 settings: "`rl_train.task.reference.symmetry_axis=[0,1,0]`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10"
