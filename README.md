@@ -38,6 +38,20 @@ Both times count from the start of `leanretarget run`, so they include all stage
 
 AUC10 is the tracking accuracy of the objects, 100 is perfect. The success rates and AUC10 are defined as in [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench), but these are results of the training itself, not of an independent evaluation.
 
+## Gallery and DexRetargetBench
+
+The gallery and [DexRetargetBench](https://github.com/DexRetargetBench/h2r-bench) are independent of each other. The gallery is a collection of interesting demonstrations; the benchmark compares methods.
+
+| | Retarget Gallery | DexRetargetBench |
+| --- | --- | --- |
+| Purpose | Show what can be retargeted | Compare methods under the same conditions |
+| Settings | A case may have its own, for the training and for the physics | Fixed rules for all methods |
+| Results | LeanRetarget's own validation during the training | An independent evaluation |
+
+So the cases are not tasks of the benchmark and are not evaluated with it, and the numbers of the two must not be compared.
+
+What they have in common is their role for LeanRetarget: both give it a human demonstration and a physics scene, in the same format. The gallery also uses the preprocessing of DexRetargetBench as a tool to [add a case](#add-a-case); running a case does not need it.
+
 ## Run a case
 
 You need [LeanRetarget](https://github.com/lean-retarget/lean-retarget#install), by default next to this repository, and `ffmpeg`:
