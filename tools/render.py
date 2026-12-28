@@ -21,13 +21,16 @@ from h2r_io import load_task
 from h2r_io.robot import joint_layout
 import mujoco
 import numpy as np
+import trimesh
 from PIL import Image, ImageDraw, ImageFont
 from scipy.spatial.transform import Rotation
 
+import cube
 from looks import LOOKS, rgb
 
 FPS, HIDDEN, SKIN = 30, 5, [.93, .76, .66, 1]
 WEBP_WIDTH, WEBP_QUALITY = 1000, 70
+CUBE = "rubiks_cube"  # the look of cube.py
 PADS = ("elastomer", "thumb_elastomer")  # soft fingertips of the Sharpa hand
 
 
@@ -45,6 +48,9 @@ class Scene:
         for direction, diffuse, shadow in (([-.4, -.6, -1], .65, True), ([.5, .3, -1], .25, False)):
             spec.worldbody.add_light(dir=direction, diffuse=[diffuse] * 3, specular=[0] * 3, castshadow=shadow,
                                      type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
+        for part, body in task.object_binding["parts"].items():
+            if look_of(part, looks) == CUBE:
+                self.add_cubies(spec, body)
         plain = spec.compile()
         spec.stat.extent, spec.stat.center = plain.stat.extent, plain.stat.center  # as without the human hands
         for side in task.hand_sides if human else ():
@@ -78,12 +84,24 @@ class Scene:
                 if human or body.split("_")[0] in idle:
                     model.geom_group[geom] = HIDDEN
             elif part := self.object_bodies.get(model.geom_bodyid[geom]):
-                if name := look_of(part, looks):
+                if (name := look_of(part, looks)) and name != CUBE:
                     model.geom_matid[geom], model.geom_rgba[geom] = -1, [*rgb(LOOKS[name]().main), 1]
         self.looks, self.wuji = looks, "wuji" in task.robot.path.name or any("wuji" in str(path) for path in task.robot.path.glob("assets/*"))
         self.option = mujoco.MjvOption()
         self.option.geomgroup[:], self.option.geomgroup[HIDDEN], self.option.sitegroup[:] = 1, 0, 0
         self.renderer = mujoco.Renderer(model, height, width)
+
+    @staticmethod
+    def add_cubies(spec, name):
+        """Cubies and stickers instead of the box that the simulation uses for this part of a Rubik's cube."""
+        body = spec.body(name)
+        box = next(geom for geom in body.geoms if not geom.contype and not geom.conaffinity)
+        box.group = HIDDEN
+        file = Path(spec.modelfiledir) / spec.meshdir / spec.mesh(box.meshname).file
+        for index, (colour, vertices, faces) in enumerate(cube.pieces(np.asarray(trimesh.load(file, process=False).vertices))):
+            spec.add_mesh(name=f"{name}_cubies_{index}", uservert=vertices.ravel(), userface=faces.astype(np.int32).ravel())
+            body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{name}_cubies_{index}", rgba=[*rgb(colour), 1], contype=0,
+                          conaffinity=0, mass=0, group=2)
 
     def pose(self, roots, joints, robot_q=None):
         for address, root in zip(self.roots, roots, strict=True):
@@ -135,6 +153,8 @@ class Scene:
                 name = model.mesh(mesh).name
                 look = None if "nail_cap" in name else f"wuji_glove_{name.split('_')[0]}" if "wrist" in name else "wuji_glove"
             color = model.geom_rgba[g] if model.geom_matid[g] < 0 else model.mat_rgba[model.geom_matid[g]]
+            if look == CUBE:  # its colours are the ones of the shapes, deeper for the pale view of Blender
+                look, color = None, color ** 1.45
             finish = dict(roughness=.52, metallic=0.) if body in self.object_bodies else dict(roughness=.58, metallic=0.) if pad else dict(
                 roughness=.34, metallic=.45)
             if self.wuji and not look and body not in self.object_bodies:

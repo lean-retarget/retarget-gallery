@@ -1,0 +1,774 @@
+{
+  "format": "h2r-support-v2",
+  "scope": "final output endpoints",
+  "parameters": {
+    "enabled": true,
+    "detection": "endpoints",
+    "background_representation": "fixed_source_mesh",
+    "freeze_pose": "first_detected_endpoint",
+    "max_endpoint_translation_m": 0.005,
+    "max_endpoint_rotation_deg": 2.0,
+    "fixed_objects": {},
+    "sample_hz": 10.0,
+    "max_gap_m": 0.01,
+    "max_penetration_m": 0.002,
+    "min_upward_normal": 0.7,
+    "max_motion_m": 0.005,
+    "max_motion_deg": 2.0,
+    "decisions": [],
+    "replacements": {},
+    "rest_checks_enabled": false,
+    "rest_checks": []
+  },
+  "endpoint_frames": [
+    0,
+    232
+  ],
+  "endpoint_source_time_s": [
+    0.0,
+    7.733333333333333
+  ],
+  "candidates": [
+    {
+      "supported_source_id": "core",
+      "supporting_source_id": "d",
+      "intervals": [
+        [
+          0,
+          1
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.05988835847583218,
+              -0.004798946710593475,
+              1.0068183067545002
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0,
+      "contact_center_m": [
+        0.05988835847583218,
+        -0.004798946710593475,
+        1.0068183067545002
+      ],
+      "contact_centers_m": [
+        [
+          0.05988835847583218,
+          -0.004798946710593475,
+          1.0068183067545002
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.05988835847583218,
+          -0.004798946710593475,
+          1.0068183067545002
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500263158105,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "core",
+      "supporting_source_id": "udf",
+      "intervals": [
+        [
+          230,
+          231
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 232,
+          "source_time_s": 7.733333333333333,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.061400542000058435,
+              -0.0012198626203194646,
+              0.7690500008642673
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0,
+      "contact_center_m": [
+        0.061400542000058435,
+        -0.0012198626203194646,
+        0.7690500008642673
+      ],
+      "contact_centers_m": [
+        [
+          0.061400542000058435,
+          -0.0012198626203194646,
+          0.7690500008642673
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.061400542000058435,
+          -0.0012198626203194646,
+          0.7690500008642673
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500431664867,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "u",
+      "supporting_source_id": "core",
+      "intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          230,
+          231
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.02267517354717546,
+              0.002986354023864657,
+              1.023684855196822
+            ]
+          ]
+        },
+        {
+          "frame_idx": 232,
+          "source_time_s": 7.733333333333333,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.02309130546757437,
+              -0.05697275399196214,
+              0.7873500008642673
+            ],
+            [
+              0.06043584135919052,
+              -0.057611611597217754,
+              0.7873500008642673
+            ],
+            [
+              0.02405600610844228,
+              -0.000581005015063852,
+              0.7873500008642673
+            ],
+            [
+              0.061400542000058435,
+              -0.0012198626203194646,
+              0.7873500008642673
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0,
+      "contact_center_m": [
+        0.03246054864049593,
+        -0.013054977141138072,
+        0.9055174280305447
+      ],
+      "contact_centers_m": [
+        [
+          0.02267517354717546,
+          0.002986354023864657,
+          1.023684855196822
+        ],
+        [
+          0.0422459237338164,
+          -0.0290963083061408,
+          0.7873500008642673
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.02267517354717546,
+          0.002986354023864657,
+          1.023684855196822
+        ],
+        [
+          0.02309130546757437,
+          -0.05697275399196214,
+          0.7873500008642673
+        ],
+        [
+          0.06043584135919052,
+          -0.057611611597217754,
+          0.7873500008642673
+        ],
+        [
+          0.02405600610844228,
+          -0.000581005015063852,
+          0.7873500008642673
+        ],
+        [
+          0.061400542000058435,
+          -0.0012198626203194646,
+          0.7873500008642673
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.063218410020138,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "d",
+      "intervals": [
+        [
+          0,
+          1
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": -2.8354207870506798e-11,
+          "contact_points_m": [
+            [
+              0.059438434086923425,
+              -0.02244881147217406,
+              1.0139724903517662
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": -2.8354207870506798e-11,
+      "contact_center_m": [
+        0.059438434086923425,
+        -0.02244881147217406,
+        1.0139724903517662
+      ],
+      "contact_centers_m": [
+        [
+          0.059438434086923425,
+          -0.02244881147217406,
+          1.0139724903517662
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.059438434086923425,
+          -0.02244881147217406,
+          1.0139724903517662
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500263158105,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "df",
+      "intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          230,
+          231
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": -2.220446049250313e-16,
+          "contact_points_m": [
+            [
+              0.059438434086923425,
+              -0.02244881147217406,
+              1.0139724903517662
+            ]
+          ]
+        },
+        {
+          "frame_idx": 232,
+          "source_time_s": 7.733333333333333,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.06107469896444613,
+              -0.0202670757056016,
+              0.7690500008642673
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": -1.1102230246251565e-16,
+      "contact_center_m": [
+        0.06025656652568478,
+        -0.02135794358888783,
+        0.8915112456080168
+      ],
+      "contact_centers_m": [
+        [
+          0.059438434086923425,
+          -0.02244881147217406,
+          1.0139724903517662
+        ],
+        [
+          0.06107469896444613,
+          -0.0202670757056016,
+          0.7690500008642673
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.059438434086923425,
+          -0.02244881147217406,
+          1.0139724903517662
+        ],
+        [
+          0.06107469896444613,
+          -0.0202670757056016,
+          0.7690500008642673
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500427563498,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "udf",
+      "intervals": [
+        [
+          0,
+          1
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.07848267194383375,
+              -0.022914870963348072,
+              1.0140203756324937
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0,
+      "contact_center_m": [
+        0.07848267194383375,
+        -0.022914870963348072,
+        1.0140203756324937
+      ],
+      "contact_centers_m": [
+        [
+          0.07848267194383375,
+          -0.022914870963348072,
+          1.0140203756324937
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.07848267194383375,
+          -0.022914870963348072,
+          1.0140203756324937
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500431664867,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "d",
+      "intervals": [
+        [
+          0,
+          1
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": -5.7869931069376435e-11,
+          "contact_points_m": [
+            [
+              0.05943843410211199,
+              -0.022448811486971858,
+              1.0139724903576492
+            ],
+            [
+              0.05988835852223186,
+              -0.00479894678094191,
+              1.0068183066952725
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": -5.7869931069376435e-11,
+      "contact_center_m": [
+        0.05966339631217192,
+        -0.013623879133956884,
+        1.0103953985264609
+      ],
+      "contact_centers_m": [
+        [
+          0.05966339631217192,
+          -0.013623879133956884,
+          1.0103953985264609
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.05943843410211199,
+          -0.022448811486971858,
+          1.0139724903576492
+        ],
+        [
+          0.05988835852223186,
+          -0.00479894678094191,
+          1.0068183066952725
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500263158105,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "df",
+      "intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          230,
+          231
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.05943843410211199,
+              -0.022448811486971858,
+              1.0139724903576492
+            ],
+            [
+              0.07848267195825716,
+              -0.022914871008161804,
+              1.0140203756505433
+            ]
+          ]
+        },
+        {
+          "frame_idx": 232,
+          "source_time_s": 7.733333333333333,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.06107469896444613,
+              -0.0202670757056016,
+              0.7690500008642673
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0,
+      "contact_center_m": [
+        0.06501762599731535,
+        -0.021474458476584215,
+        0.8915232169341818
+      ],
+      "contact_centers_m": [
+        [
+          0.06896055303018457,
+          -0.02268184124756683,
+          1.0139964330040963
+        ],
+        [
+          0.06107469896444613,
+          -0.0202670757056016,
+          0.7690500008642673
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.05943843410211199,
+          -0.022448811486971858,
+          1.0139724903576492
+        ],
+        [
+          0.07848267195825716,
+          -0.022914871008161804,
+          1.0140203756505433
+        ],
+        [
+          0.06107469896444613,
+          -0.0202670757056016,
+          0.7690500008642673
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500427563498,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "udf",
+      "intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          230,
+          231
+        ]
+      ],
+      "samples": [
+        {
+          "frame_idx": 0,
+          "source_time_s": 0.0,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.05943843410211199,
+              -0.022448811486971858,
+              1.0139724903576492
+            ],
+            [
+              0.07848267195825716,
+              -0.022914871008161804,
+              1.0140203756505433
+            ]
+          ]
+        },
+        {
+          "frame_idx": 232,
+          "source_time_s": 7.733333333333333,
+          "gap_m": 0.0,
+          "contact_points_m": [
+            [
+              0.061400542000058435,
+              -0.0012198626203194646,
+              0.7690500008642673
+            ]
+          ]
+        }
+      ],
+      "median_gap_m": 0.0,
+      "contact_center_m": [
+        0.0651805475151215,
+        -0.011950851933943147,
+        0.8915232169341818
+      ],
+      "contact_centers_m": [
+        [
+          0.06896055303018457,
+          -0.02268184124756683,
+          1.0139964330040963
+        ],
+        [
+          0.061400542000058435,
+          -0.0012198626203194646,
+          0.7690500008642673
+        ]
+      ],
+      "contact_points_m": [
+        [
+          0.05943843410211199,
+          -0.022448811486971858,
+          1.0139724903576492
+        ],
+        [
+          0.07848267195825716,
+          -0.022914871008161804,
+          1.0140203756505433
+        ],
+        [
+          0.061400542000058435,
+          -0.0012198626203194646,
+          0.7690500008642673
+        ]
+      ],
+      "support_motion_m": 0.2476793576411231,
+      "support_motion_deg": 22.078500431664867,
+      "static_candidate": false,
+      "evidence": "persistent upward triangle surface; hand-held ambiguity requires review",
+      "decision": {
+        "action": "retain",
+        "reason": "endpoint load-bearing surface"
+      }
+    }
+  ],
+  "fixed_objects": [],
+  "endpoint_checks": [
+    {
+      "supported_source_id": "core",
+      "supporting_source_id": "d",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "core",
+      "supporting_source_id": "udf",
+      "frame_idx": 232,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "u",
+      "supporting_source_id": "core",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "u",
+      "supporting_source_id": "core",
+      "frame_idx": 232,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "d",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "df",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "df",
+      "frame_idx": 232,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "f",
+      "supporting_source_id": "udf",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "d",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "df",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "df",
+      "frame_idx": 232,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "udf",
+      "frame_idx": 0,
+      "passed": true,
+      "uncovered_samples": 0
+    },
+    {
+      "supported_source_id": "uf",
+      "supporting_source_id": "udf",
+      "frame_idx": 232,
+      "passed": true,
+      "uncovered_samples": 0
+    }
+  ],
+  "retained_source_ids": [
+    "core",
+    "d",
+    "df",
+    "f",
+    "u",
+    "udf",
+    "uf"
+  ],
+  "decisions": [],
+  "replacements": {},
+  "unresolved": [],
+  "rest_checks_enabled": false,
+  "rest_checks_status": "disabled",
+  "rest_checks": []
+}

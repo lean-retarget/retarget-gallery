@@ -1,0 +1,1850 @@
+{
+  "format": "h2r-collisions-v1",
+  "parameters": {
+    "enabled": false,
+    "sampling": "output_frames",
+    "group_by": "physical_object_id",
+    "exclude_same_object": true,
+    "include_fixed": true,
+    "max_penetration_m": 0.01
+  },
+  "backend": "mujoco",
+  "mujoco_version": "4.0.1",
+  "groups": {
+    "core": {
+      "body_names": [
+        "object_core",
+        "object_u",
+        "object_f",
+        "object_d",
+        "object_uf",
+        "object_df",
+        "object_udf"
+      ],
+      "source_ids": [
+        "core",
+        "u",
+        "f",
+        "d",
+        "uf",
+        "df",
+        "udf"
+      ],
+      "geom_ids": [
+        3,
+        5,
+        11,
+        15,
+        7,
+        13,
+        9
+      ],
+      "missing_geometry": []
+    },
+    "world:table": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        0
+      ],
+      "missing_geometry": []
+    },
+    "world:floor": {
+      "body_names": [
+        "world"
+      ],
+      "source_ids": [],
+      "geom_ids": [
+        1
+      ],
+      "missing_geometry": []
+    }
+  },
+  "geom_mapping": [
+    {
+      "geom_id": 3,
+      "geom_name": "core_collision_0",
+      "body_name": "object_core",
+      "source_id": "core",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 5,
+      "geom_name": "u_collision_0",
+      "body_name": "object_u",
+      "source_id": "u",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 11,
+      "geom_name": "f_collision_0",
+      "body_name": "object_f",
+      "source_id": "f",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 15,
+      "geom_name": "d_collision_0",
+      "body_name": "object_d",
+      "source_id": "d",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 7,
+      "geom_name": "uf_collision_0",
+      "body_name": "object_uf",
+      "source_id": "uf",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 13,
+      "geom_name": "df_collision_0",
+      "body_name": "object_df",
+      "source_id": "df",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 9,
+      "geom_name": "udf_collision_0",
+      "body_name": "object_udf",
+      "source_id": "udf",
+      "physical_object_id": "core"
+    },
+    {
+      "geom_id": 0,
+      "geom_name": "table",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:table"
+    },
+    {
+      "geom_id": 1,
+      "geom_name": "floor",
+      "body_name": "world",
+      "source_id": null,
+      "physical_object_id": "world:floor"
+    }
+  ],
+  "distance_query": "mj_geomDistance(distmax=1e-6); retry native CCD zero with libccd on unchanged geometry",
+  "pairs": [
+    [
+      "core",
+      "world:table"
+    ],
+    [
+      "core",
+      "world:floor"
+    ],
+    [
+      "world:table",
+      "world:floor"
+    ]
+  ],
+  "frames_checked": 0,
+  "status": "disabled",
+  "worst": null,
+  "unresolved": [],
+  "passed": null,
+  "scope": "Every output frame; maximum local convex penetration. No between-frame or insertion conclusion.",
+  "arrays": {
+    "depth_m": {
+      "shape": [
+        233,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "query_valid": {
+      "shape": [
+        233,
+        3
+      ],
+      "dtype": "bool"
+    },
+    "exceeds": {
+      "shape": [
+        233,
+        3
+      ],
+      "dtype": "bool"
+    },
+    "worst_geom_ids": {
+      "shape": [
+        233,
+        3,
+        2
+      ],
+      "dtype": "int64"
+    },
+    "time_s": {
+      "shape": [
+        233
+      ],
+      "dtype": "float64"
+    },
+    "source_time_s": {
+      "shape": [
+        233
+      ],
+      "dtype": "float64"
+    }
+  },
+  "inputs": {
+    "mesh_files": {
+      "core_visual.obj": "1368ad3bdb9a8654a5371589776477671335f65ec02bbd6a2e6994d9f2631ca2",
+      "core_collision_000.obj": "134e4334bcf681c8fd6a5d91ad0b5ac11a86777be8f035157fa8e54d778f49ca",
+      "u_visual.obj": "28aa03147fc9578cdd32f11d9e58bd02b8b7fe4963a2afedde243c899a315b43",
+      "u_collision_000.obj": "04e8227a117d99d0464dc44d9b728650fcc83f7ad0b25160be0b84f4fedc45a8",
+      "f_visual.obj": "3c321bdc583aa98b1da2910f32787f7c3b39468fdda22e08398898e4b41e3853",
+      "f_collision_000.obj": "307e5bfec63c3b8cdcb38dbbb3899060b763aa0b21cc01424099dc43abe661ae",
+      "d_visual.obj": "61c9ab177a23da3bd7f32817dfaa8b41a74d3e24ee8fe84bd1360a7bbfe031b3",
+      "d_collision_000.obj": "f73b0babcd153ad9e1eb29cb80d663ddc66810a221451e5aafdc5193c13f7454",
+      "uf_visual.obj": "95a4132ea15dfb53b8e550378ebb2995a3be4bda649521e888976a0c240bbd36",
+      "uf_collision_000.obj": "86f7acfe1a77f335d0b4f02d9b99c47fd549becd15db9994e61d570b8a6dda15",
+      "df_visual.obj": "559b1eb8b15946b987ea2bd6318127c1d4dc684717621acdd2162506589202d0",
+      "df_collision_000.obj": "608f406112a22fdb7653d9515aac7ab8e30b7f80bb87ebaa2f4b9f914c6bca52",
+      "udf_visual.obj": "c907c43402d28cefe055856238b1ac18ac4cc6084c0030832579e7829f1dfb18",
+      "udf_collision_000.obj": "95c77c1dedd2efc0a05c3ba357a7add68c3d9e9e3097eac3c943f84d781e53f3"
+    },
+    "compiled": {
+      "mujoco_version": "4.0.1",
+      "parts": {
+        "core": {
+          "mass_kg": 0.016116,
+          "com_m": [
+            0.0,
+            0.0,
+            -0.009525
+          ],
+          "inertia_kg_m2": [
+            [
+              2.32327e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.14554e-06,
+              3.1613600626201326e-22
+            ],
+            [
+              0.0,
+              3.1613600626201326e-22,
+              4.72179e-06
+            ]
+          ]
+        },
+        "u": {
+          "mass_kg": 0.016776,
+          "com_m": [
+            0.0,
+            0.018675,
+            -0.009525
+          ],
+          "inertia_kg_m2": [
+            [
+              2.45758e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.39722e-06,
+              3.203881604463277e-22
+            ],
+            [
+              0.0,
+              3.203881604463277e-22,
+              4.95432e-06
+            ]
+          ]
+        },
+        "f": {
+          "mass_kg": 0.01111,
+          "com_m": [
+            -0.009525,
+            0.009525,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              1.62755e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.62755e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.58312e-06
+            ]
+          ]
+        },
+        "d": {
+          "mass_kg": 0.016776,
+          "com_m": [
+            0.0,
+            -0.018675,
+            -0.009525
+          ],
+          "inertia_kg_m2": [
+            [
+              2.45758e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.39722e-06,
+              3.203881604463277e-22
+            ],
+            [
+              0.0,
+              3.203881604463277e-22,
+              4.95432e-06
+            ]
+          ]
+        },
+        "uf": {
+          "mass_kg": 0.005666,
+          "com_m": [
+            0.018675,
+            0.009525,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              8.30034e-07,
+              1.082096634519303e-22,
+              0.0
+            ],
+            [
+              1.082096634519303e-22,
+              3.42701e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.30034e-07
+            ]
+          ]
+        },
+        "df": {
+          "mass_kg": 0.005666,
+          "com_m": [
+            -0.009525,
+            -0.018675,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              3.42701e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.30034e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.30034e-07
+            ]
+          ]
+        },
+        "udf": {
+          "mass_kg": 0.00289,
+          "com_m": [
+            0.018675,
+            -0.018675,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              1.74798e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.74798e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.74798e-07
+            ]
+          ]
+        }
+      },
+      "geoms": {
+        "table": {
+          "type": 6,
+          "size": [
+            0.531165,
+            0.410715,
+            0.01
+          ],
+          "pos": [
+            0.04883,
+            -0.02692,
+            0.74
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "floor": {
+          "type": 0,
+          "size": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "core_visual": {
+          "type": 7,
+          "size": [
+            0.009150000289082551,
+            0.018675000406801753,
+            0.02820000052452095
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            -0.009525000117719177
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "core_collision_0": {
+          "type": 7,
+          "size": [
+            0.009150000289082551,
+            0.018675000406801753,
+            0.02820000052452095
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            -0.009525000117719177
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "u_visual": {
+          "type": 7,
+          "size": [
+            0.009525000117719206,
+            0.01867500040680175,
+            0.02820000052452095
+          ],
+          "pos": [
+            6.596075410798997e-19,
+            0.018675000406801694,
+            -0.009525000117719172
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "u_collision_0": {
+          "type": 7,
+          "size": [
+            0.009525000117719206,
+            0.018675000406801753,
+            0.02820000052452095
+          ],
+          "pos": [
+            6.596075410798997e-19,
+            0.018675000406801694,
+            -0.00952500011771917
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "uf_visual": {
+          "type": 7,
+          "size": [
+            0.009525000117719189,
+            0.009525000117719189,
+            0.018675000406801725
+          ],
+          "pos": [
+            0.018675000406801704,
+            0.009525000117719173,
+            0.018675000406801704
+          ],
+          "quat": [
+            0.707106781186548,
+            0.707106781186548,
+            0.0,
+            0.0
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "uf_collision_0": {
+          "type": 7,
+          "size": [
+            0.009525000117719189,
+            0.009525000117719189,
+            0.018675000406801725
+          ],
+          "pos": [
+            0.018675000406801697,
+            0.009525000117719172,
+            0.018675000406801697
+          ],
+          "quat": [
+            0.707106781186548,
+            0.707106781186548,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "udf_visual": {
+          "type": 7,
+          "size": [
+            0.009525000117719173,
+            0.009525000117719173,
+            0.009525000117719177
+          ],
+          "pos": [
+            0.0186750004068017,
+            -0.0186750004068017,
+            0.018675000406801704
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "udf_collision_0": {
+          "type": 7,
+          "size": [
+            0.009525000117719173,
+            0.009525000117719173,
+            0.009525000117719173
+          ],
+          "pos": [
+            0.0186750004068017,
+            -0.0186750004068017,
+            0.0186750004068017
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "f_visual": {
+          "type": 7,
+          "size": [
+            0.009525000117719203,
+            0.018675000406801753,
+            0.01867500040680175
+          ],
+          "pos": [
+            -0.00952500011771917,
+            0.009525000117719172,
+            0.018675000406801697
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            -0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "f_collision_0": {
+          "type": 7,
+          "size": [
+            0.009525000117719203,
+            0.01867500040680175,
+            0.018675000406801753
+          ],
+          "pos": [
+            -0.009525000117719172,
+            0.00952500011771917,
+            0.018675000406801704
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            -0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "df_visual": {
+          "type": 7,
+          "size": [
+            0.0095250001177192,
+            0.009525000117719203,
+            0.01867500040680175
+          ],
+          "pos": [
+            -0.009525000117719175,
+            -0.0186750004068017,
+            0.018675000406801704
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "df_collision_0": {
+          "type": 7,
+          "size": [
+            0.009525000117719203,
+            0.009525000117719203,
+            0.01867500040680175
+          ],
+          "pos": [
+            -0.009525000117719172,
+            -0.018675000406801697,
+            0.018675000406801697
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "d_visual": {
+          "type": 7,
+          "size": [
+            0.009525000117719206,
+            0.01867500040680175,
+            0.02820000052452095
+          ],
+          "pos": [
+            0.0,
+            -0.018675000406801694,
+            -0.009525000117719172
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 0,
+          "conaffinity": 0,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        },
+        "d_collision_0": {
+          "type": 7,
+          "size": [
+            0.009525000117719203,
+            0.01867500040680175,
+            0.02820000052452095
+          ],
+          "pos": [
+            0.0,
+            -0.018675000406801697,
+            -0.009525000117719173
+          ],
+          "quat": [
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007,
+            0.5000000000000007
+          ],
+          "contype": 1,
+          "conaffinity": 1,
+          "condim": 4,
+          "friction": [
+            1.0,
+            0.005,
+            0.0001
+          ],
+          "solref": [
+            0.02,
+            1.0
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ],
+          "margin": 0.0,
+          "gap": 0.0,
+          "priority": 0,
+          "solmix": 1.0
+        }
+      },
+      "options": {
+        "timestep": 0.0033333333333333335,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "integrator": 3,
+        "solver": 2,
+        "iterations": 20,
+        "ls_iterations": 50,
+        "tolerance": 1e-08,
+        "cone": 1,
+        "impratio": 10.0,
+        "disableflags": 0,
+        "enableflags": 0
+      },
+      "collision_rules": {
+        "floor": "static_plane",
+        "table": "static_box",
+        "excluded_body_pairs": [
+          [
+            "object_core",
+            "object_u"
+          ],
+          [
+            "object_core",
+            "object_f"
+          ],
+          [
+            "object_core",
+            "object_d"
+          ],
+          [
+            "object_u",
+            "object_uf"
+          ],
+          [
+            "object_uf",
+            "object_udf"
+          ],
+          [
+            "object_f",
+            "object_df"
+          ]
+        ]
+      },
+      "structure": {
+        "bodies": {
+          "core": {
+            "source_id": "core",
+            "mass_kg": 0.016116,
+            "com_m": [
+              0.0,
+              0.0,
+              -0.009525
+            ],
+            "inertia_kg_m2": [
+              [
+                2.32327e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.14554e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.72179e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "u": {
+            "source_id": "u",
+            "mass_kg": 0.016776,
+            "com_m": [
+              0.0,
+              0.018675,
+              -0.009525
+            ],
+            "inertia_kg_m2": [
+              [
+                2.45758e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.39722e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.95432e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "f": {
+            "source_id": "f",
+            "mass_kg": 0.01111,
+            "com_m": [
+              -0.009525,
+              0.009525,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                1.62755e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.62755e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.58312e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "d": {
+            "source_id": "d",
+            "mass_kg": 0.016776,
+            "com_m": [
+              0.0,
+              -0.018675,
+              -0.009525
+            ],
+            "inertia_kg_m2": [
+              [
+                2.45758e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.39722e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.95432e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "uf": {
+            "source_id": "uf",
+            "mass_kg": 0.005666,
+            "com_m": [
+              0.018675,
+              0.009525,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                8.30034e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.42701e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.30034e-07
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "df": {
+            "source_id": "df",
+            "mass_kg": 0.005666,
+            "com_m": [
+              -0.009525,
+              -0.018675,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                3.42701e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.30034e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.30034e-07
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "udf": {
+            "source_id": "udf",
+            "mass_kg": 0.00289,
+            "com_m": [
+              0.018675,
+              -0.018675,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                1.74798e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.74798e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.74798e-07
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        },
+        "roots": [
+          "core"
+        ],
+        "joints": {
+          "turn_u": {
+            "armature": 1e-06,
+            "type": "hinge",
+            "parent": "core",
+            "child": "u",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -0.271,
+              1.958
+            ],
+            "friction": 0.01,
+            "damping": 0.0005,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_f": {
+            "armature": 1e-06,
+            "type": "hinge",
+            "parent": "core",
+            "child": "f",
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -0.245,
+              1.791
+            ],
+            "friction": 0.01,
+            "damping": 0.0005,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_d": {
+            "armature": 1e-06,
+            "type": "hinge",
+            "parent": "core",
+            "child": "d",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -6.814,
+              0.2
+            ],
+            "friction": 0.01,
+            "damping": 0.0005,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_uf": {
+            "armature": 1e-06,
+            "type": "hinge",
+            "parent": "u",
+            "child": "uf",
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -0.245,
+              1.791
+            ],
+            "friction": 0.0,
+            "damping": 0.0,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_df": {
+            "armature": 1e-06,
+            "type": "hinge",
+            "parent": "f",
+            "child": "df",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -6.814,
+              0.2
+            ],
+            "friction": 0.0,
+            "damping": 0.0,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_udf": {
+            "armature": 1e-06,
+            "type": "hinge",
+            "parent": "uf",
+            "child": "udf",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -6.814,
+              0.2
+            ],
+            "friction": 0.0,
+            "damping": 0.0,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        },
+        "scoring_parts": [
+          "core",
+          "u",
+          "f",
+          "d",
+          "uf",
+          "df",
+          "udf"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        },
+        "fixed_bodies": {}
+      },
+      "body_frames": {
+        "core": {
+          "pos_m": [
+            0.05013785511255264,
+            -0.02726668491959572,
+            1.02586596865654
+          ],
+          "quat_wxyz": [
+            0.5919512673170778,
+            0.40174959387615417,
+            0.5808101516891631,
+            0.38839481025994954
+          ],
+          "parent": "world"
+        },
+        "u": {
+          "pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "object_core"
+        },
+        "f": {
+          "pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "object_core"
+        },
+        "d": {
+          "pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "object_core"
+        },
+        "uf": {
+          "pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "object_u"
+        },
+        "df": {
+          "pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "object_f"
+        },
+        "udf": {
+          "pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "object_uf"
+        }
+      },
+      "joints": {
+        "turn_u": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -0.271,
+            1.958
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "damping": 0.0005,
+          "friction": 0.01,
+          "armature": 1e-06,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        },
+        "turn_f": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -0.245,
+            1.791
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "damping": 0.0005,
+          "friction": 0.01,
+          "armature": 1e-06,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        },
+        "turn_d": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "damping": 0.0005,
+          "friction": 0.01,
+          "armature": 1e-06,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        },
+        "turn_uf": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -0.245,
+            1.791
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "damping": 0.0,
+          "friction": 0.0,
+          "armature": 1e-06,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        },
+        "turn_df": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "damping": 0.0,
+          "friction": 0.0,
+          "armature": 1e-06,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        },
+        "turn_udf": {
+          "type": 3,
+          "limited": true,
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "damping": 0.0,
+          "friction": 0.0,
+          "armature": 1e-06,
+          "solimpfriction": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        }
+      },
+      "roots": {
+        "core": {
+          "type": 0,
+          "damping": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "armature": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "source_window": [
+      0,
+      232
+    ],
+    "reference_sha256": "9cf97d874859f4597e49d39479ddf7b87d090fab34ca8550ae428ef3811c88ea",
+    "quality_sha256": "cc886739bfb75e87f6427a66ff037230306401b8951944c083b84ece5745a212"
+  },
+  "array_sha256": "318c6929b5a743fa9c86745c1865cd708c23b77ad2725637cf840b497726fd2f"
+}

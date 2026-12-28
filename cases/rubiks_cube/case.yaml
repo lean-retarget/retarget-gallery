@@ -1,0 +1,15 @@
+title: Turning a Rubik's cube
+motion: Two hands turn the layers of a Rubik's cube in the air, F' U' U F and then a full turn of D, and put it on the table.
+order: 0.7
+share: true
+camera: --azimuth 300 --elevation -30 --looks *=rubiks_cube
+settings: "the defaults of LeanRetarget, plus `scene_physics.object_joint_couplings={turn_uf:turn_f,turn_df:turn_d,turn_udf:turn_d}`, which keeps the cubies of a layer together"
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 6.9, auc10: 97.5}, converged: {minutes: 10.3, auc10: 97.8}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 8.7, auc10: 96.7}, converged: {minutes: 13.2, auc10: 97.5}}
+source:
+  name: HandQuery (2026)
+  url: https://reconworldlab.github.io/handquery
+  license: Apache-2.0
+  converter: tools/convert/handquery.py
+notes: "The first 7.8 s of the example `rubik_cube` of the HandQuery repository, until the hands let go. The repository has four videos and the tracked poses of the 26 cubies; the hands were reconstructed from the videos with its network. In the simulation, the cubies form seven boxes on six hinges, which move as recorded to within 0.1 degrees. Where the tracker snaps a layer into place at the start of the next turn, by up to 12.5 degrees in one frame, the jump is spread over 0.3 s. The inside of the cube is not simulated: nothing blocks a layer while a crossing one is not aligned, but at most 1% of the time both are more than 10 degrees off (12 degrees at most). The mass (75 g), the friction and the damping of the layers are nominal."

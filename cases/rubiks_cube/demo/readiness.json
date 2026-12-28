@@ -1,0 +1,28 @@
+{
+  "format": "h2r-processing-v1",
+  "ready": true,
+  "reasons": [],
+  "warnings": [
+    "unreliable_required_pose:object:f",
+    "unreliable_required_pose:object:d",
+    "unreliable_required_pose:object:uf",
+    "unreliable_required_pose:object:df",
+    "unreliable_required_pose:object:udf",
+    "unreliable_required_velocity:object:u",
+    "unreliable_required_velocity:object:f",
+    "unreliable_required_velocity:object:d",
+    "unreliable_required_velocity:object:uf",
+    "unreliable_required_velocity:object:df",
+    "unreliable_required_velocity:object:udf"
+  ],
+  "parameters": {
+    "require_reliable_pose": false,
+    "require_reliable_velocity": false,
+    "source_warnings_block": false
+  },
+  "checks_enabled": {
+    "collisions": false,
+    "rest_stability": false
+  },
+  "scope": "final reference and MuJoCo asset admission; not task success or insertion feasibility"
+}

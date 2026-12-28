@@ -1,0 +1,6850 @@
+{
+  "environment": {
+    "table": {
+      "body": "world",
+      "pos_m": [
+        0.04883,
+        -0.02692,
+        0.74
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "box",
+      "size_m": [
+        1.06233,
+        0.82143,
+        0.02
+      ],
+      "collision_geoms": [
+        "table"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Authored finite tabletop",
+      "source_id": null,
+      "contact_role": "table"
+    },
+    "floor": {
+      "body": "world",
+      "pos_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "plane",
+      "collision_geoms": [
+        "floor"
+      ],
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "basis": "Benchmark floor at z=0 below the common table height",
+      "source_id": null,
+      "contact_role": "environment"
+    }
+  },
+  "interaction_objects": {
+    "core": {
+      "root": {
+        "part": "core",
+        "body": "object_core",
+        "joint": "object_core_free",
+        "motion": "free"
+      },
+      "parts": {
+        "core": "object_core",
+        "u": "object_u",
+        "f": "object_f",
+        "d": "object_d",
+        "uf": "object_uf",
+        "df": "object_df",
+        "udf": "object_udf"
+      },
+      "joints": {
+        "turn_u": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "core",
+          "child": "u",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.271,
+            1.958
+          ],
+          "friction": 0.01,
+          "damping": 0.0005,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges",
+          "mjcf_name": "object_turn_u",
+          "reference_key": "joint_turn_u_rad"
+        },
+        "turn_f": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "core",
+          "child": "f",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.245,
+            1.791
+          ],
+          "friction": 0.01,
+          "damping": 0.0005,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges",
+          "mjcf_name": "object_turn_f",
+          "reference_key": "joint_turn_f_rad"
+        },
+        "turn_d": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "core",
+          "child": "d",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "friction": 0.01,
+          "damping": 0.0005,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges",
+          "mjcf_name": "object_turn_d",
+          "reference_key": "joint_turn_d_rad"
+        },
+        "turn_uf": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "u",
+          "child": "uf",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.245,
+            1.791
+          ],
+          "friction": 0.0,
+          "damping": 0.0,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges",
+          "mjcf_name": "object_turn_uf",
+          "reference_key": "joint_turn_uf_rad"
+        },
+        "turn_df": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "f",
+          "child": "df",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "friction": 0.0,
+          "damping": 0.0,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges",
+          "mjcf_name": "object_turn_df",
+          "reference_key": "joint_turn_df_rad"
+        },
+        "turn_udf": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "uf",
+          "child": "udf",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "friction": 0.0,
+          "damping": 0.0,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges",
+          "mjcf_name": "object_turn_udf",
+          "reference_key": "joint_turn_udf_rad"
+        }
+      }
+    }
+  },
+  "scoring_parts": [
+    "core",
+    "u",
+    "f",
+    "d",
+    "uf",
+    "df",
+    "udf"
+  ],
+  "parts": {
+    "core": {
+      "source_id": "core",
+      "mass_kg": 0.016116,
+      "com_m": [
+        0.0,
+        0.0,
+        -0.009525
+      ],
+      "inertia_kg_m2": [
+        [
+          2.32327e-06,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.14554e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.72179e-06
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    },
+    "u": {
+      "source_id": "u",
+      "mass_kg": 0.016776,
+      "com_m": [
+        0.0,
+        0.018675,
+        -0.009525
+      ],
+      "inertia_kg_m2": [
+        [
+          2.45758e-06,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.39722e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.95432e-06
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    },
+    "f": {
+      "source_id": "f",
+      "mass_kg": 0.01111,
+      "com_m": [
+        -0.009525,
+        0.009525,
+        0.018675
+      ],
+      "inertia_kg_m2": [
+        [
+          1.62755e-06,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.62755e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.58312e-06
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    },
+    "d": {
+      "source_id": "d",
+      "mass_kg": 0.016776,
+      "com_m": [
+        0.0,
+        -0.018675,
+        -0.009525
+      ],
+      "inertia_kg_m2": [
+        [
+          2.45758e-06,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.39722e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.95432e-06
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    },
+    "uf": {
+      "source_id": "uf",
+      "mass_kg": 0.005666,
+      "com_m": [
+        0.018675,
+        0.009525,
+        0.018675
+      ],
+      "inertia_kg_m2": [
+        [
+          8.30034e-07,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.42701e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.30034e-07
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    },
+    "df": {
+      "source_id": "df",
+      "mass_kg": 0.005666,
+      "com_m": [
+        -0.009525,
+        -0.018675,
+        0.018675
+      ],
+      "inertia_kg_m2": [
+        [
+          3.42701e-07,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          8.30034e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.30034e-07
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    },
+    "udf": {
+      "source_id": "udf",
+      "mass_kg": 0.00289,
+      "com_m": [
+        0.018675,
+        -0.018675,
+        0.018675
+      ],
+      "inertia_kg_m2": [
+        [
+          1.74798e-07,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.74798e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.74798e-07
+        ]
+      ],
+      "provenance": "benchmark_nominal",
+      "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box",
+      "density_kg_m3": null,
+      "origins": {
+        "mass_kg": "benchmark_nominal",
+        "com_m": "benchmark_nominal",
+        "inertia_kg_m2": "benchmark_nominal"
+      },
+      "geometry_scale": 1.0
+    }
+  },
+  "resources": {
+    "core": {
+      "visual": "meshes/core_visual.obj",
+      "collision": [
+        "meshes/core_collision_000.obj"
+      ]
+    },
+    "u": {
+      "visual": "meshes/u_visual.obj",
+      "collision": [
+        "meshes/u_collision_000.obj"
+      ]
+    },
+    "f": {
+      "visual": "meshes/f_visual.obj",
+      "collision": [
+        "meshes/f_collision_000.obj"
+      ]
+    },
+    "d": {
+      "visual": "meshes/d_visual.obj",
+      "collision": [
+        "meshes/d_collision_000.obj"
+      ]
+    },
+    "uf": {
+      "visual": "meshes/uf_visual.obj",
+      "collision": [
+        "meshes/uf_collision_000.obj"
+      ]
+    },
+    "df": {
+      "visual": "meshes/df_visual.obj",
+      "collision": [
+        "meshes/df_collision_000.obj"
+      ]
+    },
+    "udf": {
+      "visual": "meshes/udf_visual.obj",
+      "collision": [
+        "meshes/udf_collision_000.obj"
+      ]
+    }
+  },
+  "settings": {
+    "timestep_s": 0.0033333333333333335,
+    "nativeccd": true,
+    "multiccd": true,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 20,
+    "ls_iterations": 50,
+    "tolerance": 1e-08,
+    "cone": "elliptic",
+    "impratio": 10.0,
+    "contact": {
+      "condim": 4,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "margin_m": 0.0,
+      "gap_m": 0.0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ]
+    },
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "collision": {
+      "recipe": "coacd_detailed_v1",
+      "seed": 1,
+      "threshold": 0.02,
+      "max_convex_hull": 24,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 3000,
+      "mcts_nodes": 40,
+      "mcts_iterations": 200,
+      "mcts_max_depth": 5,
+      "pca": false,
+      "merge": true,
+      "decimate": true,
+      "max_ch_vertex": 64,
+      "extrude": false,
+      "extrude_margin": 0.01,
+      "apx_mode": "ch"
+    }
+  },
+  "compiled": {
+    "mujoco_version": "4.0.1",
+    "parts": {
+      "core": {
+        "mass_kg": 0.016116,
+        "com_m": [
+          0.0,
+          0.0,
+          -0.009525
+        ],
+        "inertia_kg_m2": [
+          [
+            2.32327e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.14554e-06,
+            3.1613600626201326e-22
+          ],
+          [
+            0.0,
+            3.1613600626201326e-22,
+            4.72179e-06
+          ]
+        ]
+      },
+      "u": {
+        "mass_kg": 0.016776,
+        "com_m": [
+          0.0,
+          0.018675,
+          -0.009525
+        ],
+        "inertia_kg_m2": [
+          [
+            2.45758e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.39722e-06,
+            3.203881604463277e-22
+          ],
+          [
+            0.0,
+            3.203881604463277e-22,
+            4.95432e-06
+          ]
+        ]
+      },
+      "f": {
+        "mass_kg": 0.01111,
+        "com_m": [
+          -0.009525,
+          0.009525,
+          0.018675
+        ],
+        "inertia_kg_m2": [
+          [
+            1.62755e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.62755e-06,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.58312e-06
+          ]
+        ]
+      },
+      "d": {
+        "mass_kg": 0.016776,
+        "com_m": [
+          0.0,
+          -0.018675,
+          -0.009525
+        ],
+        "inertia_kg_m2": [
+          [
+            2.45758e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.39722e-06,
+            3.203881604463277e-22
+          ],
+          [
+            0.0,
+            3.203881604463277e-22,
+            4.95432e-06
+          ]
+        ]
+      },
+      "uf": {
+        "mass_kg": 0.005666,
+        "com_m": [
+          0.018675,
+          0.009525,
+          0.018675
+        ],
+        "inertia_kg_m2": [
+          [
+            8.30034e-07,
+            1.082096634519303e-22,
+            0.0
+          ],
+          [
+            1.082096634519303e-22,
+            3.42701e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            8.30034e-07
+          ]
+        ]
+      },
+      "df": {
+        "mass_kg": 0.005666,
+        "com_m": [
+          -0.009525,
+          -0.018675,
+          0.018675
+        ],
+        "inertia_kg_m2": [
+          [
+            3.42701e-07,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.30034e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            8.30034e-07
+          ]
+        ]
+      },
+      "udf": {
+        "mass_kg": 0.00289,
+        "com_m": [
+          0.018675,
+          -0.018675,
+          0.018675
+        ],
+        "inertia_kg_m2": [
+          [
+            1.74798e-07,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.74798e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.74798e-07
+          ]
+        ]
+      }
+    },
+    "geoms": {
+      "table": {
+        "type": 6,
+        "size": [
+          0.531165,
+          0.410715,
+          0.01
+        ],
+        "pos": [
+          0.04883,
+          -0.02692,
+          0.74
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "floor": {
+        "type": 0,
+        "size": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "core_visual": {
+        "type": 7,
+        "size": [
+          0.009150000289082551,
+          0.018675000406801753,
+          0.02820000052452095
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          -0.009525000117719177
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "core_collision_0": {
+        "type": 7,
+        "size": [
+          0.009150000289082551,
+          0.018675000406801753,
+          0.02820000052452095
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          -0.009525000117719177
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "u_visual": {
+        "type": 7,
+        "size": [
+          0.009525000117719206,
+          0.01867500040680175,
+          0.02820000052452095
+        ],
+        "pos": [
+          6.596075410798997e-19,
+          0.018675000406801694,
+          -0.009525000117719172
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "u_collision_0": {
+        "type": 7,
+        "size": [
+          0.009525000117719206,
+          0.018675000406801753,
+          0.02820000052452095
+        ],
+        "pos": [
+          6.596075410798997e-19,
+          0.018675000406801694,
+          -0.00952500011771917
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "uf_visual": {
+        "type": 7,
+        "size": [
+          0.009525000117719189,
+          0.009525000117719189,
+          0.018675000406801725
+        ],
+        "pos": [
+          0.018675000406801704,
+          0.009525000117719173,
+          0.018675000406801704
+        ],
+        "quat": [
+          0.707106781186548,
+          0.707106781186548,
+          0.0,
+          0.0
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "uf_collision_0": {
+        "type": 7,
+        "size": [
+          0.009525000117719189,
+          0.009525000117719189,
+          0.018675000406801725
+        ],
+        "pos": [
+          0.018675000406801697,
+          0.009525000117719172,
+          0.018675000406801697
+        ],
+        "quat": [
+          0.707106781186548,
+          0.707106781186548,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "udf_visual": {
+        "type": 7,
+        "size": [
+          0.009525000117719173,
+          0.009525000117719173,
+          0.009525000117719177
+        ],
+        "pos": [
+          0.0186750004068017,
+          -0.0186750004068017,
+          0.018675000406801704
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "udf_collision_0": {
+        "type": 7,
+        "size": [
+          0.009525000117719173,
+          0.009525000117719173,
+          0.009525000117719173
+        ],
+        "pos": [
+          0.0186750004068017,
+          -0.0186750004068017,
+          0.0186750004068017
+        ],
+        "quat": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "f_visual": {
+        "type": 7,
+        "size": [
+          0.009525000117719203,
+          0.018675000406801753,
+          0.01867500040680175
+        ],
+        "pos": [
+          -0.00952500011771917,
+          0.009525000117719172,
+          0.018675000406801697
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          -0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "f_collision_0": {
+        "type": 7,
+        "size": [
+          0.009525000117719203,
+          0.01867500040680175,
+          0.018675000406801753
+        ],
+        "pos": [
+          -0.009525000117719172,
+          0.00952500011771917,
+          0.018675000406801704
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          -0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "df_visual": {
+        "type": 7,
+        "size": [
+          0.0095250001177192,
+          0.009525000117719203,
+          0.01867500040680175
+        ],
+        "pos": [
+          -0.009525000117719175,
+          -0.0186750004068017,
+          0.018675000406801704
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "df_collision_0": {
+        "type": 7,
+        "size": [
+          0.009525000117719203,
+          0.009525000117719203,
+          0.01867500040680175
+        ],
+        "pos": [
+          -0.009525000117719172,
+          -0.018675000406801697,
+          0.018675000406801697
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "d_visual": {
+        "type": 7,
+        "size": [
+          0.009525000117719206,
+          0.01867500040680175,
+          0.02820000052452095
+        ],
+        "pos": [
+          0.0,
+          -0.018675000406801694,
+          -0.009525000117719172
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 0,
+        "conaffinity": 0,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      },
+      "d_collision_0": {
+        "type": 7,
+        "size": [
+          0.009525000117719203,
+          0.01867500040680175,
+          0.02820000052452095
+        ],
+        "pos": [
+          0.0,
+          -0.018675000406801697,
+          -0.009525000117719173
+        ],
+        "quat": [
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007,
+          0.5000000000000007
+        ],
+        "contype": 1,
+        "conaffinity": 1,
+        "condim": 4,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin": 0.0,
+        "gap": 0.0,
+        "priority": 0,
+        "solmix": 1.0
+      }
+    },
+    "options": {
+      "timestep": 0.0033333333333333335,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "integrator": 3,
+      "solver": 2,
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": 1,
+      "impratio": 10.0,
+      "disableflags": 0,
+      "enableflags": 0
+    },
+    "collision_rules": {
+      "floor": "static_plane",
+      "table": "static_box",
+      "excluded_body_pairs": [
+        [
+          "object_core",
+          "object_u"
+        ],
+        [
+          "object_core",
+          "object_f"
+        ],
+        [
+          "object_core",
+          "object_d"
+        ],
+        [
+          "object_u",
+          "object_uf"
+        ],
+        [
+          "object_uf",
+          "object_udf"
+        ],
+        [
+          "object_f",
+          "object_df"
+        ]
+      ]
+    },
+    "structure": {
+      "bodies": {
+        "core": {
+          "source_id": "core",
+          "mass_kg": 0.016116,
+          "com_m": [
+            0.0,
+            0.0,
+            -0.009525
+          ],
+          "inertia_kg_m2": [
+            [
+              2.32327e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.14554e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4.72179e-06
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        },
+        "u": {
+          "source_id": "u",
+          "mass_kg": 0.016776,
+          "com_m": [
+            0.0,
+            0.018675,
+            -0.009525
+          ],
+          "inertia_kg_m2": [
+            [
+              2.45758e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.39722e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4.95432e-06
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        },
+        "f": {
+          "source_id": "f",
+          "mass_kg": 0.01111,
+          "com_m": [
+            -0.009525,
+            0.009525,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              1.62755e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.62755e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.58312e-06
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        },
+        "d": {
+          "source_id": "d",
+          "mass_kg": 0.016776,
+          "com_m": [
+            0.0,
+            -0.018675,
+            -0.009525
+          ],
+          "inertia_kg_m2": [
+            [
+              2.45758e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.39722e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4.95432e-06
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        },
+        "uf": {
+          "source_id": "uf",
+          "mass_kg": 0.005666,
+          "com_m": [
+            0.018675,
+            0.009525,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              8.30034e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3.42701e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.30034e-07
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        },
+        "df": {
+          "source_id": "df",
+          "mass_kg": 0.005666,
+          "com_m": [
+            -0.009525,
+            -0.018675,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              3.42701e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.30034e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.30034e-07
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        },
+        "udf": {
+          "source_id": "udf",
+          "mass_kg": 0.00289,
+          "com_m": [
+            0.018675,
+            -0.018675,
+            0.018675
+          ],
+          "inertia_kg_m2": [
+            [
+              1.74798e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.74798e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.74798e-07
+            ]
+          ],
+          "provenance": "benchmark_nominal",
+          "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      },
+      "roots": [
+        "core"
+      ],
+      "joints": {
+        "turn_u": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "core",
+          "child": "u",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.271,
+            1.958
+          ],
+          "friction": 0.01,
+          "damping": 0.0005,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        },
+        "turn_f": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "core",
+          "child": "f",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.245,
+            1.791
+          ],
+          "friction": 0.01,
+          "damping": 0.0005,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        },
+        "turn_d": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "core",
+          "child": "d",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "friction": 0.01,
+          "damping": 0.0005,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        },
+        "turn_uf": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "u",
+          "child": "uf",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.245,
+            1.791
+          ],
+          "friction": 0.0,
+          "damping": 0.0,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        },
+        "turn_df": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "f",
+          "child": "df",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "friction": 0.0,
+          "damping": 0.0,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        },
+        "turn_udf": {
+          "armature": 1e-06,
+          "type": "hinge",
+          "parent": "uf",
+          "child": "udf",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_pos_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rest_quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -6.814,
+            0.2
+          ],
+          "friction": 0.0,
+          "damping": 0.0,
+          "provenance": "benchmark_nominal",
+          "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      },
+      "scoring_parts": [
+        "core",
+        "u",
+        "f",
+        "d",
+        "uf",
+        "df",
+        "udf"
+      ],
+      "excluded_source_ids": [],
+      "validation": {
+        "max_fk_position_m": 0.01,
+        "max_fk_rotation_deg": 1.0,
+        "max_table_penetration_m": 0.01
+      },
+      "fixed_bodies": {}
+    },
+    "body_frames": {
+      "core": {
+        "pos_m": [
+          0.05013785511255264,
+          -0.02726668491959572,
+          1.02586596865654
+        ],
+        "quat_wxyz": [
+          0.5919512673170778,
+          0.40174959387615417,
+          0.5808101516891631,
+          0.38839481025994954
+        ],
+        "parent": "world"
+      },
+      "u": {
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "object_core"
+      },
+      "f": {
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "object_core"
+      },
+      "d": {
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "object_core"
+      },
+      "uf": {
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "object_u"
+      },
+      "df": {
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "object_f"
+      },
+      "udf": {
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "object_uf"
+      }
+    },
+    "joints": {
+      "turn_u": {
+        "type": 3,
+        "limited": true,
+        "limits_rad": [
+          -0.271,
+          1.958
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damping": 0.0005,
+        "friction": 0.01,
+        "armature": 1e-06,
+        "solimpfriction": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ]
+      },
+      "turn_f": {
+        "type": 3,
+        "limited": true,
+        "limits_rad": [
+          -0.245,
+          1.791
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damping": 0.0005,
+        "friction": 0.01,
+        "armature": 1e-06,
+        "solimpfriction": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ]
+      },
+      "turn_d": {
+        "type": 3,
+        "limited": true,
+        "limits_rad": [
+          -6.814,
+          0.2
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damping": 0.0005,
+        "friction": 0.01,
+        "armature": 1e-06,
+        "solimpfriction": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ]
+      },
+      "turn_uf": {
+        "type": 3,
+        "limited": true,
+        "limits_rad": [
+          -0.245,
+          1.791
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damping": 0.0,
+        "friction": 0.0,
+        "armature": 1e-06,
+        "solimpfriction": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ]
+      },
+      "turn_df": {
+        "type": 3,
+        "limited": true,
+        "limits_rad": [
+          -6.814,
+          0.2
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damping": 0.0,
+        "friction": 0.0,
+        "armature": 1e-06,
+        "solimpfriction": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ]
+      },
+      "turn_udf": {
+        "type": 3,
+        "limited": true,
+        "limits_rad": [
+          -6.814,
+          0.2
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damping": 0.0,
+        "friction": 0.0,
+        "armature": 1e-06,
+        "solimpfriction": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ]
+      }
+    },
+    "roots": {
+      "core": {
+        "type": 0,
+        "damping": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "friction": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "armature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "parameter_sources": {
+    "fields": {
+      "task.hand_sides": [
+        {
+          "layer": "common_default",
+          "file": "config.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "dataset_default",
+          "file": "clip/clip_defaults.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            "left",
+            "right"
+          ]
+        }
+      ],
+      "scene.timestep_s": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0033333333333333335
+        }
+      ],
+      "scene.nativeccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.multiccd": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": true
+        }
+      ],
+      "scene.integrator": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "implicitfast"
+        }
+      ],
+      "scene.solver": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "Newton"
+        }
+      ],
+      "scene.iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 20
+        }
+      ],
+      "scene.ls_iterations": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 50
+        }
+      ],
+      "scene.tolerance": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 1e-08
+        }
+      ],
+      "scene.cone": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": "elliptic"
+        }
+      ],
+      "scene.impratio": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 10.0
+        }
+      ],
+      "scene.contact.condim": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 4
+        }
+      ],
+      "scene.contact.solref": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.02,
+            1.0
+          ]
+        }
+      ],
+      "scene.contact.solimp": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": [
+            0.9,
+            0.95,
+            0.001,
+            0.5,
+            2.0
+          ]
+        }
+      ],
+      "scene.contact.margin_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.contact.gap_m": [
+        {
+          "layer": "physics_default",
+          "file": "../physics/mujoco.yaml",
+          "value": 0.0
+        }
+      ],
+      "scene.gravity_m_s2": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0,
+            -9.81
+          ]
+        }
+      ],
+      "scene.contact.friction": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            0.005,
+            0.0001
+          ]
+        }
+      ],
+      "scene.table.center_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.04883,
+            -0.02692
+          ]
+        }
+      ],
+      "scene.table.size_xy_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.06233,
+            0.82143
+          ]
+        }
+      ],
+      "scene.table.height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": null
+        },
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": -0.0002
+        }
+      ],
+      "scene.table.thickness_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.table.top_height_m": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.75
+        }
+      ],
+      "scene.floor": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.recipe": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "coacd_detailed_v1"
+        }
+      ],
+      "scene.collision.seed": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 1
+        }
+      ],
+      "scene.collision.threshold": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.02
+        }
+      ],
+      "scene.collision.max_convex_hull": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 24
+        }
+      ],
+      "scene.collision.preprocess_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "auto"
+        }
+      ],
+      "scene.collision.preprocess_resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 50
+        }
+      ],
+      "scene.collision.resolution": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 3000
+        }
+      ],
+      "scene.collision.mcts_nodes": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 40
+        }
+      ],
+      "scene.collision.mcts_iterations": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 200
+        }
+      ],
+      "scene.collision.mcts_max_depth": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 5
+        }
+      ],
+      "scene.collision.pca": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.merge": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.decimate": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": true
+        }
+      ],
+      "scene.collision.max_ch_vertex": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 64
+        }
+      ],
+      "scene.collision.extrude": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": false
+        }
+      ],
+      "scene.collision.extrude_margin": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "scene.collision.apx_mode": [
+        {
+          "layer": "scene_default",
+          "file": "scene_defaults.yaml",
+          "value": "ch"
+        }
+      ],
+      "quality.source_audit.window_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.15
+        }
+      ],
+      "quality.source_audit.mad_multiplier": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 8.0
+        }
+      ],
+      "quality.source_audit.translation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "quality.source_audit.translation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "quality.source_audit.translation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 120.0
+        }
+      ],
+      "quality.source_audit.translation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.source_audit.rotation.max_step": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "quality.source_audit.rotation.max_speed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1080.0
+        }
+      ],
+      "quality.source_audit.rotation.max_acceleration": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 50000.0
+        }
+      ],
+      "quality.source_audit.rotation.residual_floor": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "quality.source_audit.reviews": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "quality.validity.quaternion_norm_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-05
+        }
+      ],
+      "quality.validity.rotation_matrix_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0001
+        }
+      ],
+      "quality.validity.transform_bottom_row_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.validity.mano_shape_atol": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1e-06
+        }
+      ],
+      "quality.output.pose.max_position_residual_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "quality.output.pose.max_orientation_residual_rad": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.08726646259971647
+        }
+      ],
+      "quality.output.velocity.max_linear_residual_m_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.2
+        }
+      ],
+      "quality.output.velocity.max_angular_residual_rad_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 1.7453292519943295
+        }
+      ],
+      "quality.admission.require_reliable_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.require_reliable_velocity": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "quality.admission.source_warnings_block": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.truncate_sigma": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 3.0
+        }
+      ],
+      "smoothing.max_rotation_window_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 90.0
+        }
+      ],
+      "smoothing.object.translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.object.rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.wrist_translation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.global_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.hand.joint_rotation_sigma_s": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.0167
+        }
+      ],
+      "smoothing.source_guard.translation_step_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.03
+        }
+      ],
+      "smoothing.source_guard.rotation_step_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 30.0
+        }
+      ],
+      "smoothing.source_guard.split_on_derivative_warning": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "smoothing.validation.max_translation_change_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "smoothing.validation.max_rotation_change_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 5.0
+        }
+      ],
+      "smoothing.validation.changes_block_admission": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "support.detection": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "endpoints"
+        }
+      ],
+      "support.background_representation": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "fixed_source_mesh"
+        }
+      ],
+      "support.freeze_pose": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "first_detected_endpoint"
+        }
+      ],
+      "support.max_endpoint_translation_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_endpoint_rotation_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.sample_hz": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 10.0
+        }
+      ],
+      "support.max_gap_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "support.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.002
+        }
+      ],
+      "support.min_upward_normal": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.7
+        }
+      ],
+      "support.max_motion_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.005
+        }
+      ],
+      "support.max_motion_deg": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 2.0
+        }
+      ],
+      "support.decisions": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "support.rest_checks_enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "support.rest_checks": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": []
+        }
+      ],
+      "collision_check.enabled": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": false
+        }
+      ],
+      "collision_check.sampling": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "output_frames"
+        }
+      ],
+      "collision_check.group_by": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": "physical_object_id"
+        }
+      ],
+      "collision_check.exclude_same_object": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.include_fixed": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": true
+        }
+      ],
+      "collision_check.max_penetration_m": [
+        {
+          "layer": "processing_default",
+          "file": "processing_defaults.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.bodies.core.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "core"
+        }
+      ],
+      "physical.bodies.core.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.016116
+        }
+      ],
+      "physical.bodies.core.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            -0.009525
+          ]
+        }
+      ],
+      "physical.bodies.core.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              2.32327e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.14554e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4.72179e-06
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.core.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.core.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.bodies.u.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "u"
+        }
+      ],
+      "physical.bodies.u.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.016776
+        }
+      ],
+      "physical.bodies.u.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.018675,
+            -0.009525
+          ]
+        }
+      ],
+      "physical.bodies.u.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              2.45758e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.39722e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4.95432e-06
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.u.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.u.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.bodies.f.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "f"
+        }
+      ],
+      "physical.bodies.f.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.01111
+        }
+      ],
+      "physical.bodies.f.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -0.009525,
+            0.009525,
+            0.018675
+          ]
+        }
+      ],
+      "physical.bodies.f.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              1.62755e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.62755e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.58312e-06
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.f.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.f.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.bodies.d.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "d"
+        }
+      ],
+      "physical.bodies.d.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.016776
+        }
+      ],
+      "physical.bodies.d.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            -0.018675,
+            -0.009525
+          ]
+        }
+      ],
+      "physical.bodies.d.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              2.45758e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.39722e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4.95432e-06
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.d.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.d.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.bodies.uf.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "uf"
+        }
+      ],
+      "physical.bodies.uf.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.005666
+        }
+      ],
+      "physical.bodies.uf.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.018675,
+            0.009525,
+            0.018675
+          ]
+        }
+      ],
+      "physical.bodies.uf.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              8.30034e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3.42701e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.30034e-07
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.uf.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.uf.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.bodies.df.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "df"
+        }
+      ],
+      "physical.bodies.df.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.005666
+        }
+      ],
+      "physical.bodies.df.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -0.009525,
+            -0.018675,
+            0.018675
+          ]
+        }
+      ],
+      "physical.bodies.df.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              3.42701e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.30034e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.30034e-07
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.df.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.df.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.bodies.udf.source_id": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "udf"
+        }
+      ],
+      "physical.bodies.udf.mass_kg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.00289
+        }
+      ],
+      "physical.bodies.udf.com_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.018675,
+            -0.018675,
+            0.018675
+          ]
+        }
+      ],
+      "physical.bodies.udf.inertia_kg_m2": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            [
+              1.74798e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.74798e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.74798e-07
+            ]
+          ]
+        }
+      ],
+      "physical.bodies.udf.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.bodies.udf.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+        }
+      ],
+      "physical.roots": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            "core"
+          ]
+        }
+      ],
+      "physical.joints.turn_u.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "hinge"
+        }
+      ],
+      "physical.joints.turn_u.parent": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "core"
+        }
+      ],
+      "physical.joints.turn_u.child": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "u"
+        }
+      ],
+      "physical.joints.turn_u.axis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_u.origin_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_u.rest_pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_u.rest_quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_u.limits_rad": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -0.271,
+            1.958
+          ]
+        }
+      ],
+      "physical.joints.turn_u.friction": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.joints.turn_u.damping": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0005
+        }
+      ],
+      "physical.joints.turn_u.armature": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1e-06
+        }
+      ],
+      "physical.joints.turn_u.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.joints.turn_u.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      ],
+      "physical.joints.turn_f.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "hinge"
+        }
+      ],
+      "physical.joints.turn_f.parent": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "core"
+        }
+      ],
+      "physical.joints.turn_f.child": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "f"
+        }
+      ],
+      "physical.joints.turn_f.axis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "physical.joints.turn_f.origin_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_f.rest_pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_f.rest_quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_f.limits_rad": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -0.245,
+            1.791
+          ]
+        }
+      ],
+      "physical.joints.turn_f.friction": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.joints.turn_f.damping": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0005
+        }
+      ],
+      "physical.joints.turn_f.armature": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1e-06
+        }
+      ],
+      "physical.joints.turn_f.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.joints.turn_f.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      ],
+      "physical.joints.turn_d.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "hinge"
+        }
+      ],
+      "physical.joints.turn_d.parent": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "core"
+        }
+      ],
+      "physical.joints.turn_d.child": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "d"
+        }
+      ],
+      "physical.joints.turn_d.axis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_d.origin_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_d.rest_pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_d.rest_quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_d.limits_rad": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -6.814,
+            0.2
+          ]
+        }
+      ],
+      "physical.joints.turn_d.friction": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.joints.turn_d.damping": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0005
+        }
+      ],
+      "physical.joints.turn_d.armature": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1e-06
+        }
+      ],
+      "physical.joints.turn_d.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.joints.turn_d.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      ],
+      "physical.joints.turn_uf.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "hinge"
+        }
+      ],
+      "physical.joints.turn_uf.parent": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "u"
+        }
+      ],
+      "physical.joints.turn_uf.child": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "uf"
+        }
+      ],
+      "physical.joints.turn_uf.axis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "physical.joints.turn_uf.origin_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_uf.rest_pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_uf.rest_quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_uf.limits_rad": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -0.245,
+            1.791
+          ]
+        }
+      ],
+      "physical.joints.turn_uf.friction": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0
+        }
+      ],
+      "physical.joints.turn_uf.damping": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0
+        }
+      ],
+      "physical.joints.turn_uf.armature": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1e-06
+        }
+      ],
+      "physical.joints.turn_uf.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.joints.turn_uf.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      ],
+      "physical.joints.turn_df.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "hinge"
+        }
+      ],
+      "physical.joints.turn_df.parent": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "f"
+        }
+      ],
+      "physical.joints.turn_df.child": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "df"
+        }
+      ],
+      "physical.joints.turn_df.axis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_df.origin_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_df.rest_pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_df.rest_quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_df.limits_rad": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -6.814,
+            0.2
+          ]
+        }
+      ],
+      "physical.joints.turn_df.friction": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0
+        }
+      ],
+      "physical.joints.turn_df.damping": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0
+        }
+      ],
+      "physical.joints.turn_df.armature": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1e-06
+        }
+      ],
+      "physical.joints.turn_df.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.joints.turn_df.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      ],
+      "physical.joints.turn_udf.type": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "hinge"
+        }
+      ],
+      "physical.joints.turn_udf.parent": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "uf"
+        }
+      ],
+      "physical.joints.turn_udf.child": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "udf"
+        }
+      ],
+      "physical.joints.turn_udf.axis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_udf.origin_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_udf.rest_pos_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_udf.rest_quat_wxyz": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "physical.joints.turn_udf.limits_rad": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            -6.814,
+            0.2
+          ]
+        }
+      ],
+      "physical.joints.turn_udf.friction": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0
+        }
+      ],
+      "physical.joints.turn_udf.damping": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.0
+        }
+      ],
+      "physical.joints.turn_udf.armature": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1e-06
+        }
+      ],
+      "physical.joints.turn_udf.provenance": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "benchmark_nominal"
+        }
+      ],
+      "physical.joints.turn_udf.basis": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+        }
+      ],
+      "physical.scoring_parts": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": [
+            "core",
+            "u",
+            "f",
+            "d",
+            "uf",
+            "df",
+            "udf"
+          ]
+        }
+      ],
+      "physical.excluded_source_ids": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": []
+        }
+      ],
+      "physical.validation.max_fk_position_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.01
+        }
+      ],
+      "physical.validation.max_fk_rotation_deg": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 1.0
+        }
+      ],
+      "physical.validation.max_table_penetration_m": [
+        {
+          "layer": "sequence",
+          "file": "clip/sequences/rubiks_cube.yaml",
+          "value": 0.01
+        }
+      ]
+    },
+    "evidence": {
+      "shared": {
+        "source": "benchmark_nominal",
+        "note": "Nominal rigid-body physics; not measured."
+      },
+      "source": "HandQuery at e078118d, examples/rubik_cube",
+      "table": "Lowest corner of the cube after it is put down",
+      "follows": {
+        "turn_uf": "turn_f",
+        "turn_df": "turn_d",
+        "turn_udf": "turn_d"
+      }
+    }
+  },
+  "recipe": {
+    "format": "h2r-demo-v2",
+    "revision": 1,
+    "dataset": "clip",
+    "profile": "rubiks_cube",
+    "task": {
+      "hand_sides": [
+        "left",
+        "right"
+      ]
+    },
+    "sources": {
+      "clip.json": "e6715281ebd1bb32de04626e5705d5c7c26d34cf9d3a84165a2fcdf7f69ff1ae",
+      "clip.npz": "e5abb54495b30f82f7b0dbc6b4e64f1b046d2902d981a908189f0c1931c12f3d",
+      "mesh_core": "ecf1d7c36c26500d6d07c2cbd836f4f070a908bccc31d706c9c1d8092c2dd472",
+      "mesh_u": "e6649e75e3424d3ad8e8eefab6a55cdc25a58d696a00e6504569bea6451256da",
+      "mesh_f": "594cf8e147626c8d5204a51754da2fb2e860a6ac5b3fd90a5eb5ba19ca454007",
+      "mesh_d": "09a2d3e1f63ce2315b13d3a5a31672bd5fd9bdff26201a8f180c5587001973b6",
+      "mesh_uf": "02f9c7e670f13bb5e55c15db47a101bfab1518b545cb4ab718470e967e9b88af",
+      "mesh_df": "87959e56680924a37d9a2b181ba15184ebe20d616e0f2b1903d5afbca3a01318",
+      "mesh_udf": "61c65f691566f0edfb17ba9a1ec0153b35deacaf3b9b2445d1943c2f5cf0deab",
+      "mano_LEFT": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30",
+      "mano_RIGHT": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    },
+    "physical": {
+      "physics_source": "benchmark_nominal",
+      "physical": {
+        "bodies": {
+          "core": {
+            "source_id": "core",
+            "mass_kg": 0.016116,
+            "com_m": [
+              0.0,
+              0.0,
+              -0.009525
+            ],
+            "inertia_kg_m2": [
+              [
+                2.32327e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.14554e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.72179e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "u": {
+            "source_id": "u",
+            "mass_kg": 0.016776,
+            "com_m": [
+              0.0,
+              0.018675,
+              -0.009525
+            ],
+            "inertia_kg_m2": [
+              [
+                2.45758e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.39722e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.95432e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "f": {
+            "source_id": "f",
+            "mass_kg": 0.01111,
+            "com_m": [
+              -0.009525,
+              0.009525,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                1.62755e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.62755e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.58312e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "d": {
+            "source_id": "d",
+            "mass_kg": 0.016776,
+            "com_m": [
+              0.0,
+              -0.018675,
+              -0.009525
+            ],
+            "inertia_kg_m2": [
+              [
+                2.45758e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.39722e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.95432e-06
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "uf": {
+            "source_id": "uf",
+            "mass_kg": 0.005666,
+            "com_m": [
+              0.018675,
+              0.009525,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                8.30034e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.42701e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.30034e-07
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "df": {
+            "source_id": "df",
+            "mass_kg": 0.005666,
+            "com_m": [
+              -0.009525,
+              -0.018675,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                3.42701e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.30034e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.30034e-07
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          },
+          "udf": {
+            "source_id": "udf",
+            "mass_kg": 0.00289,
+            "com_m": [
+              0.018675,
+              -0.018675,
+              0.018675
+            ],
+            "inertia_kg_m2": [
+              [
+                1.74798e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.74798e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.74798e-07
+              ]
+            ],
+            "provenance": "benchmark_nominal",
+            "basis": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        },
+        "roots": [
+          "core"
+        ],
+        "joints": {
+          "turn_u": {
+            "type": "hinge",
+            "parent": "core",
+            "child": "u",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -0.271,
+              1.958
+            ],
+            "friction": 0.01,
+            "damping": 0.0005,
+            "armature": 1e-06,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_f": {
+            "type": "hinge",
+            "parent": "core",
+            "child": "f",
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -0.245,
+              1.791
+            ],
+            "friction": 0.01,
+            "damping": 0.0005,
+            "armature": 1e-06,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_d": {
+            "type": "hinge",
+            "parent": "core",
+            "child": "d",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -6.814,
+              0.2
+            ],
+            "friction": 0.01,
+            "damping": 0.0005,
+            "armature": 1e-06,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_uf": {
+            "type": "hinge",
+            "parent": "u",
+            "child": "uf",
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -0.245,
+              1.791
+            ],
+            "friction": 0.0,
+            "damping": 0.0,
+            "armature": 1e-06,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_df": {
+            "type": "hinge",
+            "parent": "f",
+            "child": "df",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -6.814,
+              0.2
+            ],
+            "friction": 0.0,
+            "damping": 0.0,
+            "armature": 1e-06,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          },
+          "turn_udf": {
+            "type": "hinge",
+            "parent": "uf",
+            "child": "udf",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_pos_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rest_quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "limits_rad": [
+              -6.814,
+              0.2
+            ],
+            "friction": 0.0,
+            "damping": 0.0,
+            "armature": 1e-06,
+            "provenance": "benchmark_nominal",
+            "basis": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        },
+        "scoring_parts": [
+          "core",
+          "u",
+          "f",
+          "d",
+          "uf",
+          "df",
+          "udf"
+        ],
+        "excluded_source_ids": [],
+        "validation": {
+          "max_fk_position_m": 0.01,
+          "max_fk_rotation_deg": 1.0,
+          "max_table_penetration_m": 0.01
+        }
+      },
+      "hinge": null
+    },
+    "scene": {
+      "timestep_s": 0.0033333333333333335,
+      "nativeccd": true,
+      "multiccd": true,
+      "integrator": "implicitfast",
+      "solver": "Newton",
+      "iterations": 20,
+      "ls_iterations": 50,
+      "tolerance": 1e-08,
+      "cone": "elliptic",
+      "impratio": 10.0,
+      "contact": {
+        "condim": 4,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0,
+        "friction": [
+          1.0,
+          0.005,
+          0.0001
+        ]
+      },
+      "gravity_m_s2": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "table": {
+        "center_xy_m": [
+          0.04883,
+          -0.02692
+        ],
+        "size_xy_m": [
+          1.06233,
+          0.82143
+        ],
+        "height_m": 0.75,
+        "thickness_m": 0.02,
+        "top_height_m": 0.75
+      },
+      "floor": true,
+      "supports": {},
+      "collision": {
+        "recipe": "coacd_detailed_v1",
+        "seed": 1,
+        "threshold": 0.02,
+        "max_convex_hull": 24,
+        "preprocess_mode": "auto",
+        "preprocess_resolution": 50,
+        "resolution": 3000,
+        "mcts_nodes": 40,
+        "mcts_iterations": 200,
+        "mcts_max_depth": 5,
+        "pca": false,
+        "merge": true,
+        "decimate": true,
+        "max_ch_vertex": 64,
+        "extrude": false,
+        "extrude_margin": 0.01,
+        "apx_mode": "ch"
+      }
+    },
+    "object_scales": {
+      "core": 1.0,
+      "u": 1.0,
+      "f": 1.0,
+      "d": 1.0,
+      "uf": 1.0,
+      "df": 1.0,
+      "udf": 1.0
+    },
+    "sampling": {
+      "frequency_hz": 30.0
+    },
+    "source_frame_range": [
+      0,
+      232
+    ],
+    "history": {
+      "fields": {
+        "task.hand_sides": [
+          {
+            "layer": "common_default",
+            "file": "config.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "dataset_default",
+            "file": "clip/clip_defaults.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              "left",
+              "right"
+            ]
+          }
+        ],
+        "scene.timestep_s": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0033333333333333335
+          }
+        ],
+        "scene.nativeccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.multiccd": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": true
+          }
+        ],
+        "scene.integrator": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "implicitfast"
+          }
+        ],
+        "scene.solver": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "Newton"
+          }
+        ],
+        "scene.iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 20
+          }
+        ],
+        "scene.ls_iterations": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 50
+          }
+        ],
+        "scene.tolerance": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 1e-08
+          }
+        ],
+        "scene.cone": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": "elliptic"
+          }
+        ],
+        "scene.impratio": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 10.0
+          }
+        ],
+        "scene.contact.condim": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 4
+          }
+        ],
+        "scene.contact.solref": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.02,
+              1.0
+            ]
+          }
+        ],
+        "scene.contact.solimp": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": [
+              0.9,
+              0.95,
+              0.001,
+              0.5,
+              2.0
+            ]
+          }
+        ],
+        "scene.contact.margin_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.contact.gap_m": [
+          {
+            "layer": "physics_default",
+            "file": "../physics/mujoco.yaml",
+            "value": 0.0
+          }
+        ],
+        "scene.gravity_m_s2": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0,
+              -9.81
+            ]
+          }
+        ],
+        "scene.contact.friction": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              0.005,
+              0.0001
+            ]
+          }
+        ],
+        "scene.table.center_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.04883,
+              -0.02692
+            ]
+          }
+        ],
+        "scene.table.size_xy_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.06233,
+              0.82143
+            ]
+          }
+        ],
+        "scene.table.height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": null
+          },
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": -0.0002
+          }
+        ],
+        "scene.table.thickness_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.table.top_height_m": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.75
+          }
+        ],
+        "scene.floor": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.recipe": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "coacd_detailed_v1"
+          }
+        ],
+        "scene.collision.seed": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 1
+          }
+        ],
+        "scene.collision.threshold": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.02
+          }
+        ],
+        "scene.collision.max_convex_hull": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 24
+          }
+        ],
+        "scene.collision.preprocess_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "auto"
+          }
+        ],
+        "scene.collision.preprocess_resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 50
+          }
+        ],
+        "scene.collision.resolution": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 3000
+          }
+        ],
+        "scene.collision.mcts_nodes": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 40
+          }
+        ],
+        "scene.collision.mcts_iterations": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 200
+          }
+        ],
+        "scene.collision.mcts_max_depth": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 5
+          }
+        ],
+        "scene.collision.pca": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.merge": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.decimate": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": true
+          }
+        ],
+        "scene.collision.max_ch_vertex": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 64
+          }
+        ],
+        "scene.collision.extrude": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": false
+          }
+        ],
+        "scene.collision.extrude_margin": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "scene.collision.apx_mode": [
+          {
+            "layer": "scene_default",
+            "file": "scene_defaults.yaml",
+            "value": "ch"
+          }
+        ],
+        "quality.source_audit.window_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.15
+          }
+        ],
+        "quality.source_audit.mad_multiplier": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 8.0
+          }
+        ],
+        "quality.source_audit.translation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "quality.source_audit.translation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "quality.source_audit.translation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 120.0
+          }
+        ],
+        "quality.source_audit.translation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.source_audit.rotation.max_step": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "quality.source_audit.rotation.max_speed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1080.0
+          }
+        ],
+        "quality.source_audit.rotation.max_acceleration": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 50000.0
+          }
+        ],
+        "quality.source_audit.rotation.residual_floor": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "quality.source_audit.reviews": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "quality.validity.quaternion_norm_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-05
+          }
+        ],
+        "quality.validity.rotation_matrix_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0001
+          }
+        ],
+        "quality.validity.transform_bottom_row_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.validity.mano_shape_atol": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1e-06
+          }
+        ],
+        "quality.output.pose.max_position_residual_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "quality.output.pose.max_orientation_residual_rad": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.08726646259971647
+          }
+        ],
+        "quality.output.velocity.max_linear_residual_m_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.2
+          }
+        ],
+        "quality.output.velocity.max_angular_residual_rad_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 1.7453292519943295
+          }
+        ],
+        "quality.admission.require_reliable_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.require_reliable_velocity": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "quality.admission.source_warnings_block": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.truncate_sigma": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 3.0
+          }
+        ],
+        "smoothing.max_rotation_window_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 90.0
+          }
+        ],
+        "smoothing.object.translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.object.rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.wrist_translation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.global_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.hand.joint_rotation_sigma_s": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.0167
+          }
+        ],
+        "smoothing.source_guard.translation_step_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.03
+          }
+        ],
+        "smoothing.source_guard.rotation_step_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 30.0
+          }
+        ],
+        "smoothing.source_guard.split_on_derivative_warning": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "smoothing.validation.max_translation_change_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "smoothing.validation.max_rotation_change_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 5.0
+          }
+        ],
+        "smoothing.validation.changes_block_admission": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "support.detection": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "endpoints"
+          }
+        ],
+        "support.background_representation": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "fixed_source_mesh"
+          }
+        ],
+        "support.freeze_pose": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "first_detected_endpoint"
+          }
+        ],
+        "support.max_endpoint_translation_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_endpoint_rotation_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.sample_hz": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 10.0
+          }
+        ],
+        "support.max_gap_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "support.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.002
+          }
+        ],
+        "support.min_upward_normal": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.7
+          }
+        ],
+        "support.max_motion_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.005
+          }
+        ],
+        "support.max_motion_deg": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 2.0
+          }
+        ],
+        "support.decisions": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "support.rest_checks_enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "support.rest_checks": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": []
+          }
+        ],
+        "collision_check.enabled": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": false
+          }
+        ],
+        "collision_check.sampling": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "output_frames"
+          }
+        ],
+        "collision_check.group_by": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": "physical_object_id"
+          }
+        ],
+        "collision_check.exclude_same_object": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.include_fixed": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": true
+          }
+        ],
+        "collision_check.max_penetration_m": [
+          {
+            "layer": "processing_default",
+            "file": "processing_defaults.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.bodies.core.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "core"
+          }
+        ],
+        "physical.bodies.core.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.016116
+          }
+        ],
+        "physical.bodies.core.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              -0.009525
+            ]
+          }
+        ],
+        "physical.bodies.core.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                2.32327e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.14554e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.72179e-06
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.core.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.core.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.bodies.u.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "u"
+          }
+        ],
+        "physical.bodies.u.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.016776
+          }
+        ],
+        "physical.bodies.u.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.018675,
+              -0.009525
+            ]
+          }
+        ],
+        "physical.bodies.u.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                2.45758e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.39722e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.95432e-06
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.u.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.u.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.bodies.f.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "f"
+          }
+        ],
+        "physical.bodies.f.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.01111
+          }
+        ],
+        "physical.bodies.f.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -0.009525,
+              0.009525,
+              0.018675
+            ]
+          }
+        ],
+        "physical.bodies.f.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                1.62755e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.62755e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.58312e-06
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.f.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.f.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.bodies.d.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "d"
+          }
+        ],
+        "physical.bodies.d.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.016776
+          }
+        ],
+        "physical.bodies.d.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              -0.018675,
+              -0.009525
+            ]
+          }
+        ],
+        "physical.bodies.d.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                2.45758e-06,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.39722e-06,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.95432e-06
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.d.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.d.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.bodies.uf.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "uf"
+          }
+        ],
+        "physical.bodies.uf.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.005666
+          }
+        ],
+        "physical.bodies.uf.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.018675,
+              0.009525,
+              0.018675
+            ]
+          }
+        ],
+        "physical.bodies.uf.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                8.30034e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.42701e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.30034e-07
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.uf.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.uf.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.bodies.df.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "df"
+          }
+        ],
+        "physical.bodies.df.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.005666
+          }
+        ],
+        "physical.bodies.df.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -0.009525,
+              -0.018675,
+              0.018675
+            ]
+          }
+        ],
+        "physical.bodies.df.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                3.42701e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.30034e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                8.30034e-07
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.df.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.df.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.bodies.udf.source_id": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "udf"
+          }
+        ],
+        "physical.bodies.udf.mass_kg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.00289
+          }
+        ],
+        "physical.bodies.udf.com_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.018675,
+              -0.018675,
+              0.018675
+            ]
+          }
+        ],
+        "physical.bodies.udf.inertia_kg_m2": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              [
+                1.74798e-07,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.74798e-07,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.74798e-07
+              ]
+            ]
+          }
+        ],
+        "physical.bodies.udf.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.bodies.udf.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Nominal mass of the cube, shared by volume; inertia of the uniform box"
+          }
+        ],
+        "physical.roots": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              "core"
+            ]
+          }
+        ],
+        "physical.joints.turn_u.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "hinge"
+          }
+        ],
+        "physical.joints.turn_u.parent": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "core"
+          }
+        ],
+        "physical.joints.turn_u.child": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "u"
+          }
+        ],
+        "physical.joints.turn_u.axis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_u.origin_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_u.rest_pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_u.rest_quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_u.limits_rad": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -0.271,
+              1.958
+            ]
+          }
+        ],
+        "physical.joints.turn_u.friction": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.joints.turn_u.damping": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0005
+          }
+        ],
+        "physical.joints.turn_u.armature": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1e-06
+          }
+        ],
+        "physical.joints.turn_u.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.joints.turn_u.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        ],
+        "physical.joints.turn_f.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "hinge"
+          }
+        ],
+        "physical.joints.turn_f.parent": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "core"
+          }
+        ],
+        "physical.joints.turn_f.child": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "f"
+          }
+        ],
+        "physical.joints.turn_f.axis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "physical.joints.turn_f.origin_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_f.rest_pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_f.rest_quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_f.limits_rad": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -0.245,
+              1.791
+            ]
+          }
+        ],
+        "physical.joints.turn_f.friction": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.joints.turn_f.damping": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0005
+          }
+        ],
+        "physical.joints.turn_f.armature": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1e-06
+          }
+        ],
+        "physical.joints.turn_f.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.joints.turn_f.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        ],
+        "physical.joints.turn_d.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "hinge"
+          }
+        ],
+        "physical.joints.turn_d.parent": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "core"
+          }
+        ],
+        "physical.joints.turn_d.child": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "d"
+          }
+        ],
+        "physical.joints.turn_d.axis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_d.origin_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_d.rest_pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_d.rest_quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_d.limits_rad": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -6.814,
+              0.2
+            ]
+          }
+        ],
+        "physical.joints.turn_d.friction": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.joints.turn_d.damping": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0005
+          }
+        ],
+        "physical.joints.turn_d.armature": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1e-06
+          }
+        ],
+        "physical.joints.turn_d.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.joints.turn_d.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        ],
+        "physical.joints.turn_uf.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "hinge"
+          }
+        ],
+        "physical.joints.turn_uf.parent": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "u"
+          }
+        ],
+        "physical.joints.turn_uf.child": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "uf"
+          }
+        ],
+        "physical.joints.turn_uf.axis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "physical.joints.turn_uf.origin_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_uf.rest_pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_uf.rest_quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_uf.limits_rad": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -0.245,
+              1.791
+            ]
+          }
+        ],
+        "physical.joints.turn_uf.friction": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0
+          }
+        ],
+        "physical.joints.turn_uf.damping": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0
+          }
+        ],
+        "physical.joints.turn_uf.armature": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1e-06
+          }
+        ],
+        "physical.joints.turn_uf.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.joints.turn_uf.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        ],
+        "physical.joints.turn_df.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "hinge"
+          }
+        ],
+        "physical.joints.turn_df.parent": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "f"
+          }
+        ],
+        "physical.joints.turn_df.child": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "df"
+          }
+        ],
+        "physical.joints.turn_df.axis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_df.origin_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_df.rest_pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_df.rest_quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_df.limits_rad": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -6.814,
+              0.2
+            ]
+          }
+        ],
+        "physical.joints.turn_df.friction": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0
+          }
+        ],
+        "physical.joints.turn_df.damping": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0
+          }
+        ],
+        "physical.joints.turn_df.armature": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1e-06
+          }
+        ],
+        "physical.joints.turn_df.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.joints.turn_df.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        ],
+        "physical.joints.turn_udf.type": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "hinge"
+          }
+        ],
+        "physical.joints.turn_udf.parent": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "uf"
+          }
+        ],
+        "physical.joints.turn_udf.child": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "udf"
+          }
+        ],
+        "physical.joints.turn_udf.axis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_udf.origin_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_udf.rest_pos_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_udf.rest_quat_wxyz": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "physical.joints.turn_udf.limits_rad": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              -6.814,
+              0.2
+            ]
+          }
+        ],
+        "physical.joints.turn_udf.friction": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0
+          }
+        ],
+        "physical.joints.turn_udf.damping": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.0
+          }
+        ],
+        "physical.joints.turn_udf.armature": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1e-06
+          }
+        ],
+        "physical.joints.turn_udf.provenance": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "benchmark_nominal"
+          }
+        ],
+        "physical.joints.turn_udf.basis": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": "Axis of the layer; nominal friction and damping, on the three independent hinges"
+          }
+        ],
+        "physical.scoring_parts": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": [
+              "core",
+              "u",
+              "f",
+              "d",
+              "uf",
+              "df",
+              "udf"
+            ]
+          }
+        ],
+        "physical.excluded_source_ids": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": []
+          }
+        ],
+        "physical.validation.max_fk_position_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.01
+          }
+        ],
+        "physical.validation.max_fk_rotation_deg": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 1.0
+          }
+        ],
+        "physical.validation.max_table_penetration_m": [
+          {
+            "layer": "sequence",
+            "file": "clip/sequences/rubiks_cube.yaml",
+            "value": 0.01
+          }
+        ]
+      },
+      "evidence": {
+        "shared": {
+          "source": "benchmark_nominal",
+          "note": "Nominal rigid-body physics; not measured."
+        },
+        "source": "HandQuery at e078118d, examples/rubik_cube",
+        "table": "Lowest corner of the cube after it is put down",
+        "follows": {
+          "turn_uf": "turn_f",
+          "turn_df": "turn_d",
+          "turn_udf": "turn_d"
+        }
+      }
+    },
+    "processing": {
+      "quality": {
+        "source_audit": {
+          "window_s": 0.15,
+          "mad_multiplier": 8.0,
+          "translation": {
+            "max_step": 0.03,
+            "max_speed": 3.0,
+            "max_acceleration": 120.0,
+            "residual_floor": 0.01
+          },
+          "rotation": {
+            "max_step": 30.0,
+            "max_speed": 1080.0,
+            "max_acceleration": 50000.0,
+            "residual_floor": 5.0
+          },
+          "reviews": []
+        },
+        "validity": {
+          "quaternion_norm_atol": 1e-05,
+          "rotation_matrix_atol": 0.0001,
+          "transform_bottom_row_atol": 1e-06,
+          "mano_shape_atol": 1e-06
+        },
+        "output": {
+          "pose": {
+            "max_position_residual_m": 0.01,
+            "max_orientation_residual_rad": 0.08726646259971647
+          },
+          "velocity": {
+            "max_linear_residual_m_s": 0.2,
+            "max_angular_residual_rad_s": 1.7453292519943295
+          },
+          "overrides": {}
+        },
+        "admission": {
+          "require_reliable_pose": false,
+          "require_reliable_velocity": false,
+          "source_warnings_block": false
+        }
+      },
+      "smoothing": {
+        "enabled": false,
+        "truncate_sigma": 3.0,
+        "max_rotation_window_deg": 90.0,
+        "object": {
+          "translation_sigma_s": 0.0167,
+          "rotation_sigma_s": 0.0167
+        },
+        "hand": {
+          "wrist_translation_sigma_s": 0.0167,
+          "global_rotation_sigma_s": 0.0167,
+          "joint_rotation_sigma_s": 0.0167
+        },
+        "source_guard": {
+          "translation_step_m": 0.03,
+          "rotation_step_deg": 30.0,
+          "split_on_derivative_warning": false
+        },
+        "validation": {
+          "max_translation_change_m": 0.01,
+          "max_rotation_change_deg": 5.0,
+          "changes_block_admission": false
+        }
+      },
+      "support": {
+        "enabled": true,
+        "detection": "endpoints",
+        "background_representation": "fixed_source_mesh",
+        "freeze_pose": "first_detected_endpoint",
+        "max_endpoint_translation_m": 0.005,
+        "max_endpoint_rotation_deg": 2.0,
+        "fixed_objects": {},
+        "sample_hz": 10.0,
+        "max_gap_m": 0.01,
+        "max_penetration_m": 0.002,
+        "min_upward_normal": 0.7,
+        "max_motion_m": 0.005,
+        "max_motion_deg": 2.0,
+        "decisions": [],
+        "replacements": {},
+        "rest_checks_enabled": false,
+        "rest_checks": []
+      },
+      "collision_overrides": {},
+      "collision_check": {
+        "enabled": false,
+        "sampling": "output_frames",
+        "group_by": "physical_object_id",
+        "exclude_same_object": true,
+        "include_fixed": true,
+        "max_penetration_m": 0.01
+      },
+      "appearance": {}
+    },
+    "scene_offset_m": 0.7502
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:rubiks_cube/clip.json",
+      "sha256": "e6715281ebd1bb32de04626e5705d5c7c26d34cf9d3a84165a2fcdf7f69ff1ae"
+    },
+    "clip.npz": {
+      "path": "clip:rubiks_cube/clip.npz",
+      "sha256": "e5abb54495b30f82f7b0dbc6b4e64f1b046d2902d981a908189f0c1931c12f3d"
+    },
+    "mesh_core": {
+      "path": "clip:rubiks_cube/meshes/core.obj",
+      "sha256": "ecf1d7c36c26500d6d07c2cbd836f4f070a908bccc31d706c9c1d8092c2dd472"
+    },
+    "mesh_u": {
+      "path": "clip:rubiks_cube/meshes/u.obj",
+      "sha256": "e6649e75e3424d3ad8e8eefab6a55cdc25a58d696a00e6504569bea6451256da"
+    },
+    "mesh_f": {
+      "path": "clip:rubiks_cube/meshes/f.obj",
+      "sha256": "594cf8e147626c8d5204a51754da2fb2e860a6ac5b3fd90a5eb5ba19ca454007"
+    },
+    "mesh_d": {
+      "path": "clip:rubiks_cube/meshes/d.obj",
+      "sha256": "09a2d3e1f63ce2315b13d3a5a31672bd5fd9bdff26201a8f180c5587001973b6"
+    },
+    "mesh_uf": {
+      "path": "clip:rubiks_cube/meshes/uf.obj",
+      "sha256": "02f9c7e670f13bb5e55c15db47a101bfab1518b545cb4ab718470e967e9b88af"
+    },
+    "mesh_df": {
+      "path": "clip:rubiks_cube/meshes/df.obj",
+      "sha256": "87959e56680924a37d9a2b181ba15184ebe20d616e0f2b1903d5afbca3a01318"
+    },
+    "mesh_udf": {
+      "path": "clip:rubiks_cube/meshes/udf.obj",
+      "sha256": "61c65f691566f0edfb17ba9a1ec0153b35deacaf3b9b2445d1943c2f5cf0deab"
+    },
+    "mano_LEFT": {
+      "path": "mano:MANO_LEFT.pkl",
+      "sha256": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30"
+    },
+    "mano_RIGHT": {
+      "path": "mano:MANO_RIGHT.pkl",
+      "sha256": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
+    }
+  }
+}

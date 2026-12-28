@@ -1,0 +1,353 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: rubiks_cube
+sequence: rubiks_cube
+start: 0
+end: 232
+task:
+  hand_sides:
+  - left
+  - right
+physical:
+  bodies:
+    core:
+      source_id: core
+      mass_kg: 0.016116
+      com_m:
+      - 0.0
+      - 0.0
+      - -0.009525
+      inertia_kg_m2:
+      - - 2.32327e-06
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 6.14554e-06
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 4.72179e-06
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+    u:
+      source_id: u
+      mass_kg: 0.016776
+      com_m:
+      - 0.0
+      - 0.018675
+      - -0.009525
+      inertia_kg_m2:
+      - - 2.45758e-06
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 6.39722e-06
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 4.95432e-06
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+    f:
+      source_id: f
+      mass_kg: 0.01111
+      com_m:
+      - -0.009525
+      - 0.009525
+      - 0.018675
+      inertia_kg_m2:
+      - - 1.62755e-06
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.62755e-06
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 2.58312e-06
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+    d:
+      source_id: d
+      mass_kg: 0.016776
+      com_m:
+      - 0.0
+      - -0.018675
+      - -0.009525
+      inertia_kg_m2:
+      - - 2.45758e-06
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 6.39722e-06
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 4.95432e-06
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+    uf:
+      source_id: uf
+      mass_kg: 0.005666
+      com_m:
+      - 0.018675
+      - 0.009525
+      - 0.018675
+      inertia_kg_m2:
+      - - 8.30034e-07
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 3.42701e-07
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 8.30034e-07
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+    df:
+      source_id: df
+      mass_kg: 0.005666
+      com_m:
+      - -0.009525
+      - -0.018675
+      - 0.018675
+      inertia_kg_m2:
+      - - 3.42701e-07
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 8.30034e-07
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 8.30034e-07
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+    udf:
+      source_id: udf
+      mass_kg: 0.00289
+      com_m:
+      - 0.018675
+      - -0.018675
+      - 0.018675
+      inertia_kg_m2:
+      - - 1.74798e-07
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.74798e-07
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.74798e-07
+      provenance: benchmark_nominal
+      basis: Nominal mass of the cube, shared by volume; inertia of the uniform box
+  roots:
+  - core
+  joints:
+    turn_u:
+      type: hinge
+      parent: core
+      child: u
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_pos_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_quat_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      limits_rad:
+      - -0.271
+      - 1.958
+      friction: 0.01
+      damping: 0.0005
+      armature: 1.0e-06
+      provenance: benchmark_nominal
+      basis: Axis of the layer; nominal friction and damping, on the three independent hinges
+    turn_f:
+      type: hinge
+      parent: core
+      child: f
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      origin_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_pos_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_quat_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      limits_rad:
+      - -0.245
+      - 1.791
+      friction: 0.01
+      damping: 0.0005
+      armature: 1.0e-06
+      provenance: benchmark_nominal
+      basis: Axis of the layer; nominal friction and damping, on the three independent hinges
+    turn_d:
+      type: hinge
+      parent: core
+      child: d
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_pos_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_quat_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      limits_rad:
+      - -6.814
+      - 0.2
+      friction: 0.01
+      damping: 0.0005
+      armature: 1.0e-06
+      provenance: benchmark_nominal
+      basis: Axis of the layer; nominal friction and damping, on the three independent hinges
+    turn_uf:
+      type: hinge
+      parent: u
+      child: uf
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      origin_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_pos_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_quat_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      limits_rad:
+      - -0.245
+      - 1.791
+      friction: 0.0
+      damping: 0.0
+      armature: 1.0e-06
+      provenance: benchmark_nominal
+      basis: Axis of the layer; nominal friction and damping, on the three independent hinges
+    turn_df:
+      type: hinge
+      parent: f
+      child: df
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_pos_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_quat_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      limits_rad:
+      - -6.814
+      - 0.2
+      friction: 0.0
+      damping: 0.0
+      armature: 1.0e-06
+      provenance: benchmark_nominal
+      basis: Axis of the layer; nominal friction and damping, on the three independent hinges
+    turn_udf:
+      type: hinge
+      parent: uf
+      child: udf
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_pos_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rest_quat_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      limits_rad:
+      - -6.814
+      - 0.2
+      friction: 0.0
+      damping: 0.0
+      armature: 1.0e-06
+      provenance: benchmark_nominal
+      basis: Axis of the layer; nominal friction and damping, on the three independent hinges
+  scoring_parts:
+  - core
+  - u
+  - f
+  - d
+  - uf
+  - df
+  - udf
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: -0.0002
+    center_xy_m:
+    - 0.04883
+    - -0.02692
+    size_xy_m:
+    - 1.06233
+    - 0.82143
+evidence:
+  source: HandQuery at e078118d, examples/rubik_cube
+  table: Lowest corner of the cube after it is put down
+  follows:
+    turn_uf: turn_f
+    turn_df: turn_d
+    turn_udf: turn_d

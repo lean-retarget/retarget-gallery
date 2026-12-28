@@ -1,0 +1,138 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "rubiks_cube",
+  "object": "core",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    232
+  ],
+  "source_frame_count": 298,
+  "stop_exclusive": true,
+  "source_hz": 29.75,
+  "reference_hz": 29.75,
+  "speed": 1.0,
+  "duration_s": 7.764705882352941,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "left",
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "HandQuery (scripts/infer.py with handquery_vitb.pt), from the four videos"
+  },
+  "object_geometry": {
+    "part_order": [
+      "core",
+      "u",
+      "f",
+      "d",
+      "uf",
+      "df",
+      "udf"
+    ],
+    "source_ids": {
+      "core": "core",
+      "u": "u",
+      "f": "f",
+      "d": "d",
+      "uf": "uf",
+      "df": "df",
+      "udf": "udf"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:rubiks_cube/clip.json",
+      "sha256": "e6715281ebd1bb32de04626e5705d5c7c26d34cf9d3a84165a2fcdf7f69ff1ae"
+    },
+    "clip.npz": {
+      "path": "clip:rubiks_cube/clip.npz",
+      "sha256": "e5abb54495b30f82f7b0dbc6b4e64f1b046d2902d981a908189f0c1931c12f3d"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "left",
+      "right"
+    ]
+  },
+  "array_sha256": "6b9ee26a19d15bb13ea9182f667773205d81da379c858bb71cedc6e874fadde4",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

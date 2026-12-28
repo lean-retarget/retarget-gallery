@@ -1,0 +1,170 @@
+{
+  "validation": {
+    "frames_checked": 233,
+    "table_collision_check_enabled": false,
+    "max_table_penetration_m": null,
+    "worst_frame_idx": null,
+    "frame_clock": "output",
+    "worst_source_frame": null,
+    "max_fk_position_m": 0.0,
+    "max_fk_rotation_deg": 0.21121612566355694,
+    "free_step_check": {
+      "enabled": false,
+      "status": "disabled",
+      "steps": 0,
+      "finite": null
+    },
+    "passed": true,
+    "note": "Input reference frames, FK and free dynamics diagnostics; not controlled task success."
+  },
+  "raw_validation": {
+    "frames_checked": 232,
+    "table_collision_check_enabled": false,
+    "max_table_penetration_m": null,
+    "worst_frame_idx": null,
+    "frame_clock": "native",
+    "worst_source_frame": null,
+    "max_fk_position_m": 0.0,
+    "max_fk_rotation_deg": 1.0711966986629254e-13,
+    "free_step_check": {
+      "enabled": false,
+      "status": "disabled",
+      "steps": 0,
+      "finite": null
+    },
+    "passed": true,
+    "note": "Input reference frames, FK and free dynamics diagnostics; not controlled task success."
+  },
+  "source_fk": {
+    "turn_u": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 2.2263882770244617e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_f": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 3.24743822500985e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_d": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 1.0818562192185647e-13,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_uf": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 3.3053293827275145e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_df": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 5.769003673863843e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_udf": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 1.0889626574803198e-13,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    }
+  },
+  "processed_fk": {
+    "turn_u": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 2.2263882770244617e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_f": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 3.24743822500985e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_d": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 1.0818562192185647e-13,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_uf": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 3.3053293827275145e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_df": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 5.769003673863843e-14,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_udf": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 1.0889626574803198e-13,
+      "frames": 232,
+      "reference_poses": "input_poses",
+      "passed": true
+    }
+  },
+  "output_fk": {
+    "turn_u": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 0.21121612566355244,
+      "frames": 233,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_f": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 0.19123547841835165,
+      "frames": 233,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_d": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 0.0558306411208155,
+      "frames": 233,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_uf": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 0.1912354792286756,
+      "frames": 233,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_df": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 0.05583067155691334,
+      "frames": 233,
+      "reference_poses": "input_poses",
+      "passed": true
+    },
+    "turn_udf": {
+      "max_position_m": 0.0,
+      "max_rotation_deg": 0.05583067155741367,
+      "frames": 233,
+      "reference_poses": "input_poses",
+      "passed": true
+    }
+  }
+}
