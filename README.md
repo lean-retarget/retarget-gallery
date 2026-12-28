@@ -54,14 +54,14 @@ What they have in common is their role for LeanRetarget: both give it a human de
 
 ## Run a case
 
-You need [LeanRetarget](https://github.com/lean-retarget/lean-retarget#install), by default next to this repository, and `ffmpeg`:
+You need [LeanRetarget](https://github.com/lean-retarget/lean-retarget#install) 1.1.0 or later, by default next to this repository, and `ffmpeg`:
 
 ```bash
 cases/pen_spin_multi_axis/train.sh                # GPU 0; choose another one with GPU=1
 ROBOT=vw_free_wuji_hand2_2 cases/pen_spin_multi_axis/train.sh
 ```
 
-This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4` and `preview.webp`: the final controller in the training simulator, without the small disturbances of the validations. All are in `runs/<case>/<robot>`. The videos shown here are ray traced with [Blender](https://www.blender.org/download/lts/4-5/) 4.5; set `BLENDER` to its executable to get the same (about a second per frame on a GPU). Without it, the video is a quick one in plain colours. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet. The two cases of fast pen spinning (`pen_spin_fast` and `pen_spin_long`) need the settings `ignore_object_axis_rotation_error` and `initial_velocity`, which the public version does not have yet either. The same is true of `scene_physics.object_joint_couplings` for the Rubik's cube.
+This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4` and `preview.webp`: the final controller in the training simulator, without the small disturbances of the validations. All are in `runs/<case>/<robot>`. The videos shown here are ray traced with [Blender](https://www.blender.org/download/lts/4-5/) 4.5; set `BLENDER` to its executable to get the same (about a second per frame on a GPU). Without it, the video is a quick one in plain colours. `LEAN_RETARGET` names another location of LeanRetarget.
 
 ## What a case contains
 
