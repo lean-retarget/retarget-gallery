@@ -12,7 +12,7 @@ The right hand picks up a long pen from the table, spins it 34 times around and 
 
 ## About
 
-Settings: `rl_train.task.reference.symmetry_axis=[0,1,0]`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10.
+Settings: `rl_train.task.reference.ignore_object_axis_rotation_error={enabled:true,axis:[0,1,0]}`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10.
 
 Recording subject_004/16_pen_spinning. The mass (20 g) is nominal, the source does not give it.
 

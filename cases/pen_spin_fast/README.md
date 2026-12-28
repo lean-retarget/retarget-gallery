@@ -12,7 +12,7 @@ The right hand spins a long pen over its back and between the fingers, almost se
 
 ## About
 
-Settings: `start_moving=true`, because the clip begins in the middle of the motion, and `rl_train.task.reference.symmetry_axis=[0,1,0]`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10.
+Settings: `initial_velocity=demo`, because the clip begins in the middle of the motion, and `rl_train.task.reference.ignore_object_axis_rotation_error={enabled:true,axis:[0,1,0]}`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10.
 
 The sample `pen-spinning` of the project page; it is not in the published dataset. The page has the surface of an MHR hand, and a MANO hand was fitted to it. The mass (20 g) is nominal, the source does not give it.
 

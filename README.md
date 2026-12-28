@@ -45,7 +45,7 @@ cases/pen_spin_multi_axis/train.sh                # GPU 0; choose another one wi
 ROBOT=vw_free_wuji_hand2_2 cases/pen_spin_multi_axis/train.sh
 ```
 
-This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet. The two cases of fast pen spinning (`pen_spin_fast` and `pen_spin_long`) need the settings `symmetry_axis` and `start_moving`, which the public version does not have yet either.
+This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet. The two cases of fast pen spinning (`pen_spin_fast` and `pen_spin_long`) need the settings `ignore_object_axis_rotation_error` and `initial_velocity`, which the public version does not have yet either.
 
 ## What a case contains
 
