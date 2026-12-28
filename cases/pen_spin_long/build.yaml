@@ -1,0 +1,68 @@
+# @package _global_
+defaults:
+- /clip/clip_defaults@_global_
+- _self_
+profile: pen_spin_long
+sequence: pen_spin_long
+start: 0
+end: 4109
+task:
+  hand_sides:
+  - right
+physical:
+  bodies:
+    pen:
+      source_id: pen
+      mass_kg: 0.02
+      com_m:
+      - 0.0
+      - 1.30317e-05
+      - 0.0
+      inertia_kg_m2:
+      - - 0.000130914
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 5.93403e-07
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.000130914
+      provenance: benchmark_nominal
+      basis: Nominal mass of a pen for pen spinning; inertia of the uniform solid mesh
+      collision_primitive:
+        type: capsule
+        radius_m: 0.0068
+        half_length_m: 0.1187999984741211
+        pos_m:
+        - 0.0
+        - 0.0
+        - 0.0
+        quat_wxyz:
+        - 0.7071067811865476
+        - -0.7071067811865475
+        - 0.0
+        - 0.0
+        basis: Capsule with the radius of the middle part and the full length; the ends are 2 mm thicker
+  roots:
+  - pen
+  joints: {}
+  scoring_parts:
+  - pen
+  excluded_source_ids: []
+  validation:
+    max_fk_position_m: 0.01
+    max_fk_rotation_deg: 1.0
+    max_table_penetration_m: 0.01
+scene:
+  table:
+    height_m: -0.00116
+    center_xy_m:
+    - 0.2451
+    - 0.03653
+    size_xy_m:
+    - 0.57559
+    - 0.56658
+evidence:
+  source: DexHOI (revision 4bd1e189), subject_004/16_pen_spinning, 0.66-21.20 s
+  table: Lowest point of the resting object

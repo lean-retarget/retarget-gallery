@@ -9,8 +9,10 @@ Every case goes through the same recipe with the same default settings: kinemati
 | --- | --- | --- | --- | --- |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Sharpa Wave | ![Pen spinning with the Sharpa Wave](cases/pen_spin_multi_axis/preview.webp) | 5.8 min (RTX 4090)<br>AUC10 96.7 | 8.6 min (RTX 4090)<br>AUC10 97.4 |
 | [Pen spinning](cases/pen_spin_multi_axis/README.md)<br><sub>TopoRetarget (CoRL 2026)</sub> | Wuji Hand 2.2 | ![Pen spinning with the Wuji Hand 2.2](cases/pen_spin_multi_axis/preview-wuji.webp) | 6.1 min (RTX 4090)<br>AUC10 95.7 | 9.1 min (RTX 4090)<br>AUC10 96.4 |
-| [Fast pen spinning](cases/pen_spin_fast/README.md)<br><sub>DexHOI (2026)</sub> | Sharpa Wave | ![Fast pen spinning with the Sharpa Wave](cases/pen_spin_fast/preview.webp) | 7.1 min (RTX 4090)<br>AUC10 91.2 | 8.5 min (RTX 4090)<br>AUC10 92.0 |
-| [Fast pen spinning](cases/pen_spin_fast/README.md)<br><sub>DexHOI (2026)</sub> | Wuji Hand 2.2 | ![Fast pen spinning with the Wuji Hand 2.2](cases/pen_spin_fast/preview-wuji.webp) | 7.8 min (RTX 4090)<br>AUC10 91.4 | 11.1 min (RTX 4090)<br>AUC10 92.1 |
+| [Fast pen spinning](cases/pen_spin_fast/README.md)<br><sub>DexHOI (2026)</sub> | Sharpa Wave | ![Fast pen spinning with the Sharpa Wave](cases/pen_spin_fast/preview.webp) | 12.6 min (RTX 4090)<br>AUC10 84.6 | 15.4 min (RTX 4090)<br>AUC10 85.4 |
+| [Fast pen spinning](cases/pen_spin_fast/README.md)<br><sub>DexHOI (2026)</sub> | Wuji Hand 2.2 | ![Fast pen spinning with the Wuji Hand 2.2](cases/pen_spin_fast/preview-wuji.webp) | 5.6 min (RTX 4090)<br>AUC10 86.0 | 10.1 min (RTX 4090)<br>AUC10 88.5 |
+| [Pen spinning, 34 turns in a row](cases/pen_spin_long/README.md)<br><sub>DexHOI (2026)</sub> | Sharpa Wave | ![Pen spinning, 34 turns in a row with the Sharpa Wave](cases/pen_spin_long/preview.webp) | 10.3 min (RTX 4090)<br>AUC10 88.7 | 12.8 min (RTX 4090)<br>AUC10 88.9 |
+| [Pen spinning, 34 turns in a row](cases/pen_spin_long/README.md)<br><sub>DexHOI (2026)</sub> | Wuji Hand 2.2 | ![Pen spinning, 34 turns in a row with the Wuji Hand 2.2](cases/pen_spin_long/preview-wuji.webp) | 6.5 min (RTX 4090)<br>AUC10 89.4 | 11.0 min (RTX 4090)<br>AUC10 91.5 |
 | [Tossing and catching a tennis ball](cases/toss_tennis_ball/README.md)<br><sub>DexHOI (2026)</sub> | Sharpa Wave | ![Tossing and catching a tennis ball with the Sharpa Wave](cases/toss_tennis_ball/preview.webp) | 7.1 min (RTX 4090)<br>AUC10 91.5 | 9.9 min (RTX 4090)<br>AUC10 92.4 |
 | [Tossing and catching a tennis ball](cases/toss_tennis_ball/README.md)<br><sub>DexHOI (2026)</sub> | Wuji Hand 2.2 | ![Tossing and catching a tennis ball with the Wuji Hand 2.2](cases/toss_tennis_ball/preview-wuji.webp) | 18.6 min (RTX 4090)<br>AUC10 92.3 | 20.0 min (RTX 4090)<br>AUC10 92.4 |
 | [Rotating two golf balls](cases/two_golf_balls/README.md)<br><sub>DexHOI (2026)</sub> | Sharpa Wave | ![Rotating two golf balls with the Sharpa Wave](cases/two_golf_balls/preview.webp) | 11.8 min (RTX 4090)<br>AUC10 94.4 | 14.7 min (RTX 4090)<br>AUC10 94.7 |
@@ -43,7 +45,7 @@ cases/pen_spin_multi_axis/train.sh                # GPU 0; choose another one wi
 ROBOT=vw_free_wuji_hand2_2 cases/pen_spin_multi_axis/train.sh
 ```
 
-This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet.
+This trains the controller and writes the times and accuracies of the table to `results.json` and a video to `preview.mp4`: the final controller in the training simulator, without the small disturbances of the validations. Both are in `runs/<case>/<robot>`. `LEAN_RETARGET` names another location of LeanRetarget. The public LeanRetarget supports only the Sharpa hand so far, so the results of the Wuji hand cannot be reproduced with it yet. The two cases of fast pen spinning (`pen_spin_fast` and `pen_spin_long`) need the settings `symmetry_axis` and `start_moving`, which the public version does not have yet either.
 
 ## What a case contains
 

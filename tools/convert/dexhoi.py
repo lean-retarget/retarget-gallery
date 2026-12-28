@@ -1,8 +1,8 @@
 """Fast dexterous motions from DexHOI (Cui et al., 2026), recorded at 400 Hz, license CC BY-NC 4.0.
 
     hf download Leiyao-Cui/DexHOI --repo-type dataset --local-dir DexHOI \
-        --include 'subject_012/16_pen_spinning/hand_reconstruction/*' --include 'subject_012/16_pen_spinning/object_pose/*'
-    H2R_MANO_ROOT=... H2R_CLIP_ROOT=... python tools/convert/dexhoi.py DexHOI subject_012/16_pen_spinning pen_spin_fast --window 1.08 6.08
+        --include 'subject_004/16_pen_spinning/hand_reconstruction/*' --include 'subject_004/16_pen_spinning/object_pose/*'
+    H2R_MANO_ROOT=... H2R_CLIP_ROOT=... python tools/convert/dexhoi.py DexHOI subject_004/16_pen_spinning pen_spin_long
 
     subject_002/02_tossing_and_catching_tennis_ball toss_tennis_ball             # the other cases
     subject_008/05_in_hand_rotation_two_golf_balls two_golf_balls --window 2.86 9.02

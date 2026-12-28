@@ -5,7 +5,7 @@ defaults:
 profile: pen_spin_fast
 sequence: pen_spin_fast
 start: 0
-end: 1000
+end: 259
 task:
   hand_sides:
   - right
@@ -16,24 +16,24 @@ physical:
       mass_kg: 0.02
       com_m:
       - 0.0
-      - 1.30317e-05
+      - 1.55515e-05
       - 0.0
       inertia_kg_m2:
-      - - 0.000130914
+      - - 0.000130921
         - 0.0
         - 0.0
       - - 0.0
-        - 5.93403e-07
+        - 5.93572e-07
         - 0.0
       - - 0.0
         - 0.0
-        - 0.000130914
+        - 0.000130921
       provenance: benchmark_nominal
       basis: Nominal mass of a pen for pen spinning; inertia of the uniform solid mesh
       collision_primitive:
         type: capsule
         radius_m: 0.0068
-        half_length_m: 0.1187999984741211
+        half_length_m: 0.11879999525547028
         pos_m:
         - 0.0
         - 0.0
@@ -56,13 +56,17 @@ physical:
     max_table_penetration_m: 0.01
 scene:
   table:
-    height_m: -0.00098
+    height_m: -0.41858
     center_xy_m:
-    - 0.00566
-    - -0.10117
+    - 0.00053
+    - -0.00709
     size_xy_m:
-    - 0.55578
-    - 0.47859
+    - 0.80136
+    - 0.93824
 evidence:
-  source: DexHOI (revision 4bd1e189), subject_012/16_pen_spinning, 1.08-6.08 s
-  table: Lowest point of the resting object
+  source: DexHOI, sample pen-spinning of dexhoi27.github.io
+  mano_fit:
+    mean: 1.17
+    p95: 3.19
+    max: 4.68
+  table: 'The table of the source is not used: nominal floor 0.30 m below the lowest point'

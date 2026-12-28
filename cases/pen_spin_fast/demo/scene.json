@@ -3,8 +3,8 @@
     "table": {
       "body": "world",
       "pos_m": [
-        0.00566,
-        -0.10117,
+        0.00053,
+        -0.00709,
         0.74
       ],
       "quat_wxyz": [
@@ -15,8 +15,8 @@
       ],
       "shape": "box",
       "size_m": [
-        0.55578,
-        0.47859,
+        0.80136,
+        0.93824,
         0.02
       ],
       "collision_geoms": [
@@ -113,24 +113,24 @@
       "mass_kg": 0.02,
       "com_m": [
         0.0,
-        1.30317e-05,
+        1.55515e-05,
         0.0
       ],
       "inertia_kg_m2": [
         [
-          0.000130914,
+          0.000130921,
           0.0,
           0.0
         ],
         [
           0.0,
-          5.93403e-07,
+          5.93572e-07,
           0.0
         ],
         [
           0.0,
           0.0,
-          0.000130914
+          0.000130921
         ]
       ],
       "provenance": "benchmark_nominal",
@@ -138,7 +138,7 @@
       "collision_primitive": {
         "type": "capsule",
         "radius_m": 0.0068,
-        "half_length_m": 0.1187999984741211,
+        "half_length_m": 0.11879999525547028,
         "pos_m": [
           0.0,
           0.0,
@@ -168,7 +168,7 @@
       "collision_primitive": {
         "type": "capsule",
         "radius_m": 0.0068,
-        "half_length_m": 0.1187999984741211,
+        "half_length_m": 0.11879999525547028,
         "pos_m": [
           0.0,
           0.0,
@@ -248,24 +248,24 @@
         "mass_kg": 0.02,
         "com_m": [
           0.0,
-          1.30317e-05,
+          1.55515e-05,
           0.0
         ],
         "inertia_kg_m2": [
           [
-            0.000130914,
-            2.893698547445922e-20,
+            0.000130921,
+            2.893850226115546e-20,
             0.0
           ],
           [
-            2.893698547445922e-20,
-            5.93403e-07,
+            2.893850226115546e-20,
+            5.93572e-07,
             0.0
           ],
           [
             0.0,
             0.0,
-            0.000130914
+            0.000130921
           ]
         ]
       }
@@ -274,13 +274,13 @@
       "table": {
         "type": 6,
         "size": [
-          0.27789,
-          0.239295,
+          0.40068,
+          0.46912,
           0.01
         ],
         "pos": [
-          0.00566,
-          -0.10117,
+          0.00053,
+          -0.00709,
           0.74
         ],
         "quat": [
@@ -358,14 +358,14 @@
       "pen_visual": {
         "type": 7,
         "size": [
-          0.009050000458955777,
-          0.009050000458955779,
-          0.12561203472901483
+          0.009052299894392503,
+          0.009052299894392506,
+          0.1256246146799972
         ],
         "pos": [
-          1.4427193509935981e-19,
-          1.203947354438745e-05,
-          -9.400218271317663e-19
+          3.15513535505098e-20,
+          2.4619424526740285e-05,
+          3.8357431244976915e-18
         ],
         "quat": [
           0.707106781186548,
@@ -401,7 +401,7 @@
         "type": 3,
         "size": [
           0.0068,
-          0.1187999984741211,
+          0.11879999525547028,
           0.0
         ],
         "pos": [
@@ -469,24 +469,24 @@
           "mass_kg": 0.02,
           "com_m": [
             0.0,
-            1.30317e-05,
+            1.55515e-05,
             0.0
           ],
           "inertia_kg_m2": [
             [
-              0.000130914,
+              0.000130921,
               0.0,
               0.0
             ],
             [
               0.0,
-              5.93403e-07,
+              5.93572e-07,
               0.0
             ],
             [
               0.0,
               0.0,
-              0.000130914
+              0.000130921
             ]
           ],
           "provenance": "benchmark_nominal",
@@ -494,7 +494,7 @@
           "collision_primitive": {
             "type": "capsule",
             "radius_m": 0.0068,
-            "half_length_m": 0.1187999984741211,
+            "half_length_m": 0.11879999525547028,
             "pos_m": [
               0.0,
               0.0,
@@ -528,15 +528,15 @@
     "body_frames": {
       "pen": {
         "pos_m": [
-          -0.1187460944373347,
-          -0.0532971125812691,
-          0.7570185886529737
+          -0.03994876693765308,
+          0.03626489704310674,
+          1.1753927649950249
         ],
         "quat_wxyz": [
-          0.4002173984978257,
-          0.5776257542185791,
-          0.5948538062389097,
-          -0.39028639638876966
+          0.0595521620340984,
+          0.4458564352497667,
+          0.8479766655915505,
+          0.2803589730250682
         ],
         "parent": "world"
       }
@@ -748,8 +748,8 @@
           "layer": "sequence",
           "file": "clip/sequences/pen_spin_fast.yaml",
           "value": [
-            0.00566,
-            -0.10117
+            0.00053,
+            -0.00709
           ]
         }
       ],
@@ -766,8 +766,8 @@
           "layer": "sequence",
           "file": "clip/sequences/pen_spin_fast.yaml",
           "value": [
-            0.55578,
-            0.47859
+            0.80136,
+            0.93824
           ]
         }
       ],
@@ -780,7 +780,7 @@
         {
           "layer": "sequence",
           "file": "clip/sequences/pen_spin_fast.yaml",
-          "value": -0.00098
+          "value": -0.41858
         }
       ],
       "scene.table.thickness_m": [
@@ -1342,7 +1342,7 @@
           "file": "clip/sequences/pen_spin_fast.yaml",
           "value": [
             0.0,
-            1.30317e-05,
+            1.55515e-05,
             0.0
           ]
         }
@@ -1353,19 +1353,19 @@
           "file": "clip/sequences/pen_spin_fast.yaml",
           "value": [
             [
-              0.000130914,
+              0.000130921,
               0.0,
               0.0
             ],
             [
               0.0,
-              5.93403e-07,
+              5.93572e-07,
               0.0
             ],
             [
               0.0,
               0.0,
-              0.000130914
+              0.000130921
             ]
           ]
         }
@@ -1402,7 +1402,7 @@
         {
           "layer": "sequence",
           "file": "clip/sequences/pen_spin_fast.yaml",
-          "value": 0.1187999984741211
+          "value": 0.11879999525547028
         }
       ],
       "physical.bodies.pen.collision_primitive.pos_m": [
@@ -1487,8 +1487,13 @@
         "source": "benchmark_nominal",
         "note": "Nominal rigid-body physics; not measured."
       },
-      "source": "DexHOI (revision 4bd1e189), subject_012/16_pen_spinning, 1.08-6.08 s",
-      "table": "Lowest point of the resting object"
+      "source": "DexHOI, sample pen-spinning of dexhoi27.github.io",
+      "mano_fit": {
+        "mean": 1.17,
+        "p95": 3.19,
+        "max": 4.68
+      },
+      "table": "The table of the source is not used: nominal floor 0.30 m below the lowest point"
     }
   },
   "recipe": {
@@ -1502,9 +1507,9 @@
       ]
     },
     "sources": {
-      "clip.json": "a4cf0c02e67e46a252acafe524d213d83f8bed8a8482b231597d9dd4cdf775f2",
-      "clip.npz": "c04d2ab6a19cd598fa08e2307415f85a46a38e4a9e7c88275939af94df21ccb9",
-      "mesh_pen": "c01c4a7bbc8a54c50cecfec768b9cda6ae242b9260dc4f8b9334e2f9b5985e1e",
+      "clip.json": "bdaa76930568f6bb1361527adc042710efb185d32f62c6e73b7171b81a50c67a",
+      "clip.npz": "795c9980353ea9a90290be28a4bf0785d96b1cf4a81da8b8dbce0a5a6986269b",
+      "mesh_pen": "bcb95f0047e7861000a73102067807dbb514968d8b55503a78bbd56d7ae2488a",
       "mano_LEFT": "c4022f7083f2ca7c78b2b3d595abbab52debd32b09d372b16923a801f0ea6a30",
       "mano_RIGHT": "45d60aa3b27ef9107a7afd4e00808f307fd91111e1cfa35afd5c4a62de264767"
     },
@@ -1517,24 +1522,24 @@
             "mass_kg": 0.02,
             "com_m": [
               0.0,
-              1.30317e-05,
+              1.55515e-05,
               0.0
             ],
             "inertia_kg_m2": [
               [
-                0.000130914,
+                0.000130921,
                 0.0,
                 0.0
               ],
               [
                 0.0,
-                5.93403e-07,
+                5.93572e-07,
                 0.0
               ],
               [
                 0.0,
                 0.0,
-                0.000130914
+                0.000130921
               ]
             ],
             "provenance": "benchmark_nominal",
@@ -1542,7 +1547,7 @@
             "collision_primitive": {
               "type": "capsule",
               "radius_m": 0.0068,
-              "half_length_m": 0.1187999984741211,
+              "half_length_m": 0.11879999525547028,
               "pos_m": [
                 0.0,
                 0.0,
@@ -1613,12 +1618,12 @@
       ],
       "table": {
         "center_xy_m": [
-          0.00566,
-          -0.10117
+          0.00053,
+          -0.00709
         ],
         "size_xy_m": [
-          0.55578,
-          0.47859
+          0.80136,
+          0.93824
         ],
         "height_m": 0.75,
         "thickness_m": 0.02,
@@ -1654,7 +1659,7 @@
     },
     "source_frame_range": [
       0,
-      1000
+      259
     ],
     "history": {
       "fields": {
@@ -1832,8 +1837,8 @@
             "layer": "sequence",
             "file": "clip/sequences/pen_spin_fast.yaml",
             "value": [
-              0.00566,
-              -0.10117
+              0.00053,
+              -0.00709
             ]
           }
         ],
@@ -1850,8 +1855,8 @@
             "layer": "sequence",
             "file": "clip/sequences/pen_spin_fast.yaml",
             "value": [
-              0.55578,
-              0.47859
+              0.80136,
+              0.93824
             ]
           }
         ],
@@ -1864,7 +1869,7 @@
           {
             "layer": "sequence",
             "file": "clip/sequences/pen_spin_fast.yaml",
-            "value": -0.00098
+            "value": -0.41858
           }
         ],
         "scene.table.thickness_m": [
@@ -2426,7 +2431,7 @@
             "file": "clip/sequences/pen_spin_fast.yaml",
             "value": [
               0.0,
-              1.30317e-05,
+              1.55515e-05,
               0.0
             ]
           }
@@ -2437,19 +2442,19 @@
             "file": "clip/sequences/pen_spin_fast.yaml",
             "value": [
               [
-                0.000130914,
+                0.000130921,
                 0.0,
                 0.0
               ],
               [
                 0.0,
-                5.93403e-07,
+                5.93572e-07,
                 0.0
               ],
               [
                 0.0,
                 0.0,
-                0.000130914
+                0.000130921
               ]
             ]
           }
@@ -2486,7 +2491,7 @@
           {
             "layer": "sequence",
             "file": "clip/sequences/pen_spin_fast.yaml",
-            "value": 0.1187999984741211
+            "value": 0.11879999525547028
           }
         ],
         "physical.bodies.pen.collision_primitive.pos_m": [
@@ -2571,8 +2576,13 @@
           "source": "benchmark_nominal",
           "note": "Nominal rigid-body physics; not measured."
         },
-        "source": "DexHOI (revision 4bd1e189), subject_012/16_pen_spinning, 1.08-6.08 s",
-        "table": "Lowest point of the resting object"
+        "source": "DexHOI, sample pen-spinning of dexhoi27.github.io",
+        "mano_fit": {
+          "mean": 1.17,
+          "p95": 3.19,
+          "max": 4.68
+        },
+        "table": "The table of the source is not used: nominal floor 0.30 m below the lowest point"
       }
     },
     "processing": {
@@ -2671,20 +2681,20 @@
       },
       "appearance": {}
     },
-    "scene_offset_m": 0.75098
+    "scene_offset_m": 1.16858
   },
   "inputs": {
     "clip.json": {
       "path": "clip:pen_spin_fast/clip.json",
-      "sha256": "a4cf0c02e67e46a252acafe524d213d83f8bed8a8482b231597d9dd4cdf775f2"
+      "sha256": "bdaa76930568f6bb1361527adc042710efb185d32f62c6e73b7171b81a50c67a"
     },
     "clip.npz": {
       "path": "clip:pen_spin_fast/clip.npz",
-      "sha256": "c04d2ab6a19cd598fa08e2307415f85a46a38e4a9e7c88275939af94df21ccb9"
+      "sha256": "795c9980353ea9a90290be28a4bf0785d96b1cf4a81da8b8dbce0a5a6986269b"
     },
     "mesh_pen": {
       "path": "clip:pen_spin_fast/meshes/pen.obj",
-      "sha256": "c01c4a7bbc8a54c50cecfec768b9cda6ae242b9260dc4f8b9334e2f9b5985e1e"
+      "sha256": "bcb95f0047e7861000a73102067807dbb514968d8b55503a78bbd56d7ae2488a"
     },
     "mano_LEFT": {
       "path": "mano:MANO_LEFT.pkl",

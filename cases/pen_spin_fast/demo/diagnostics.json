@@ -1,6 +1,6 @@
 {
   "validation": {
-    "frames_checked": 150,
+    "frames_checked": 78,
     "table_collision_check_enabled": false,
     "max_table_penetration_m": null,
     "worst_frame_idx": null,
@@ -18,7 +18,7 @@
     "note": "Input reference frames, FK and free dynamics diagnostics; not controlled task success."
   },
   "raw_validation": {
-    "frames_checked": 1000,
+    "frames_checked": 259,
     "table_collision_check_enabled": false,
     "max_table_penetration_m": null,
     "worst_frame_idx": null,

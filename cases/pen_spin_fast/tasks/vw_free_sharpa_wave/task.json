@@ -3,13 +3,13 @@
   "revision": 1,
   "demo": {
     "path": "demo",
-    "demo_id": "c1e33ec4909644add8289a99ad51dcaf0913b95bacbecee9c9c25fb7d9a2cda7"
+    "demo_id": "b1026fbca268f6f30a7eb9cc30c18503250ed162a7b64f0d92eddcc19d0d4383"
   },
   "robot": {
     "path": "robot",
     "robot_id": "8e55d968678c16dee79bd0d04c734101f6c1aca20438e417a4f334cd31659a36"
   },
-  "scene_sha256": "8ba47ff29629c59971195af8eb4f262d59f3fb183e13fcd34741fee89704fd82",
-  "compiled_sha256": "c35ca73411d29ec19d424a382a78d1ac6567c3a66dafc2e4b1e4c92bd0764e8c",
-  "task_id": "4a7d6947f727affa0d88b78a166667438f46a77fc32446507098af99aff52754"
+  "scene_sha256": "f51a4df3630ef5684f082b445f5d32e83516f98ae8fc904bb73c04ee53ff156a",
+  "compiled_sha256": "ba932b60c9e0771665f260a76fa5d029b05203b9589bd7b35164d4b785197aa3",
+  "task_id": "e18a1e5ef9ed23ce2d49d37ecaae50408a5075c4a881bb99f02a7a86a7461dca"
 }

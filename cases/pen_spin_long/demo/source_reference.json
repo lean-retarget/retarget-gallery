@@ -1,0 +1,124 @@
+{
+  "format": "retarget-gallery-clip-v1",
+  "dataset": "clip",
+  "dataset_revision": null,
+  "subject": null,
+  "sequence": "pen_spin_long",
+  "object": "pen",
+  "status": "reference_only",
+  "source_frame_range": [
+    0,
+    4109
+  ],
+  "source_frame_count": 4109,
+  "stop_exclusive": true,
+  "source_hz": 200.0,
+  "reference_hz": 200.0,
+  "speed": 1.0,
+  "duration_s": 20.54,
+  "frame_convention": {
+    "source": "zero-based frames of the clip",
+    "clock_basis": "uniform, clip.json hz"
+  },
+  "coordinates": {
+    "units": "metres",
+    "quaternion": "wxyz",
+    "source_up": "+z",
+    "benchmark_up": "+z",
+    "source_to_benchmark": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "benchmark_to_source": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mano": {
+    "convention": "h2r-mano-v1",
+    "sides": [
+      "right"
+    ],
+    "tip_vertex_ids": [
+      744,
+      320,
+      443,
+      554,
+      671
+    ],
+    "left_shapedirs_x_mirrored": false,
+    "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
+    "source": "MANO parameters of the source, moved to the frame of h2r-bench"
+  },
+  "object_geometry": {
+    "part_order": [
+      "pen"
+    ],
+    "source_ids": {
+      "pen": "pen"
+    },
+    "mesh_unit_to_m": 1.0
+  },
+  "inputs": {
+    "clip.json": {
+      "path": "clip:pen_spin_long/clip.json",
+      "sha256": "82226d13fd91ac2f290ac86b83f96f4bbac47d22378ee9bb9c63d4c0caec4775"
+    },
+    "clip.npz": {
+      "path": "clip:pen_spin_long/clip.npz",
+      "sha256": "efec735d75d3059b1b86c30437c21cf2e3027830a908690419e0abfa93bf21cb"
+    }
+  },
+  "evaluation": null,
+  "task": {
+    "hand_sides": [
+      "right"
+    ]
+  },
+  "array_sha256": "ca045f7c5e501f839162a84f53939f3acc1f4aa13938e1c2f491043ad9ba92cb",
+  "scope": "unfiltered native parameters; coordinates as declared in this file"
+}

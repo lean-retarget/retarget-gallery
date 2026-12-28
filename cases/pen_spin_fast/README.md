@@ -1,6 +1,6 @@
 # Fast pen spinning
 
-The right hand picks up a long pen from the table and spins it around the thumb and between the fingers, about three and a half turns in five seconds.
+The right hand spins a long pen over its back and between the fingers, almost seven turns in 2.6 seconds. This is the clip on the project page of DexHOI.
 
 ## Sharpa Wave
 
@@ -12,8 +12,8 @@ The right hand picks up a long pen from the table and spins it around the thumb 
 
 ## About
 
-Settings: the defaults of LeanRetarget.
+Settings: `start_moving=true`, because the clip begins in the middle of the motion, and `rl_train.task.reference.symmetry_axis=[0,1,0]`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10.
 
-Seconds 1.08 to 6.08 of the recording subject_012/16_pen_spinning; the recording goes on for 12 seconds. The pen turns up to 38 degrees from one control step to the next. It looks the same from every side, so the source does not know how it rolls about its own axis; the reference has no roll. The mass (20 g) is nominal, the source does not give it. The time that the Wuji hand needs varies a lot from training to training; its result is the fastest of four trainings, with `seed=1`.
+The sample `pen-spinning` of the project page; it is not in the published dataset. The page has the surface of an MHR hand, and a MANO hand was fitted to it. The mass (20 g) is nominal, the source does not give it.
 
-Source: [DexHOI (2026)](https://dexhoi27.github.io), license CC BY-NC 4.0. `demo/` holds the converted demonstration; to build it from the source data, see `tools/convert/dexhoi.py` and `build.yaml`.
+Source: [DexHOI (2026)](https://dexhoi27.github.io), license CC BY-NC 4.0. `demo/` holds the converted demonstration; to build it from the source data, see `tools/convert/dexhoi_sample.py` and `build.yaml`.

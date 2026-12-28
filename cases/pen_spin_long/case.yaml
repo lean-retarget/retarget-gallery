@@ -1,0 +1,15 @@
+title: Pen spinning, 34 turns in a row
+motion: The right hand picks up a long pen from the table, spins it 34 times around and between the fingers without a break, and puts it back, in 20 seconds.
+order: 1.15
+share: true
+camera: --azimuth 0 --elevation -25 --zoom 1.15 --colors pen=C8102E
+settings: "`rl_train.task.reference.symmetry_axis=[0,1,0]`, because the pen looks the same from all sides: its rotation about its own axis does not count, neither in the training nor in AUC10"
+results:  # results.json of the training in the video
+  preview.webp: {gpu: RTX 4090, first_success: {minutes: 10.3, auc10: 88.7}, converged: {minutes: 12.8, auc10: 88.9}}
+  preview-wuji.webp: {gpu: RTX 4090, first_success: {minutes: 6.5, auc10: 89.4}, converged: {minutes: 11.0, auc10: 91.5}}
+source:
+  name: DexHOI (2026)
+  url: https://dexhoi27.github.io
+  license: CC BY-NC 4.0
+  converter: tools/convert/dexhoi.py
+notes: "Recording subject_004/16_pen_spinning. The mass (20 g) is nominal, the source does not give it."

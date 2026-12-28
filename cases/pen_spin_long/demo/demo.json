@@ -1,0 +1,24 @@
+{
+  "format": "h2r-demo-v2",
+  "input_key": "5a6f1d25a93efee944785f39988d5f5ca5f0babe098bf262349017c15ee7c7bd",
+  "files": {
+    "collisions.json": "a8e5c7b519c9e65c7641100fd27288433aacdd639fc4ab0412839dbaf9a90aca",
+    "collisions.npz": "8e6710544f51b4757021e1b11a3cadf5ae6b0620ca2a73981e901f178eed6215",
+    "diagnostics.json": "db04b4b2e022b4e4e42bac9b8c5f4c39c215d14a96fcd81de8f48cdacdfec704",
+    "meshes/pen_visual.appearance.json": "4d2fc500205d1d3644a34c5eaa686ce7b4edbc3ac541dfef1ecee98f211d6fcf",
+    "meshes/pen_visual.obj": "d99cd86cd3212de538f3e8a53d2d35363b754dff764ffc3afb240f255c997163",
+    "quality.json": "a10d07299e6499f86d93f6c7084f7d441a8ab4448e452d576404ec46629e2c8e",
+    "quality.npz": "c2aef914113337c44c5fbf977beb4da25e788ac616dcc499393022f544f24488",
+    "readiness.json": "ce496c40a01733ea2ee4fffcfce937beadf5233c2f79169636bec801e7f28ace",
+    "reference.json": "dbe00a7c813a50c374a3e986cdd96bbc95348979199abdb1c03525db79c94691",
+    "reference.npz": "42b7aa32ce598e9abe0524d2e50bb6fce532b36b3cb5c04223555dc01773910f",
+    "resolved_config.yaml": "0c4cd1360049137ebeaac9f8d62c159ef3620c34da6cce5302c84e80b520e2d9",
+    "sampling.npz": "f0eb200b0c9e92a1b047cdbf9d9249ef9de94f64287cbe9ec7eebd55495720a2",
+    "scene.json": "115fa61e9f205d84b35d9b469c06f7346a596a0941d850717b3a55ed0a19d425",
+    "scene.xml": "1d831fbbb8ccf4818467aa2f44775b5106970d7afc637b7160a016e080d503fe",
+    "source_reference.json": "1cd818d0b386fa19aa719c74600e0f3faa98c07f39c55112fa8d108d4286a664",
+    "source_reference.npz": "ca045f7c5e501f839162a84f53939f3acc1f4aa13938e1c2f491043ad9ba92cb",
+    "support.json": "aea772a041b769c4ac0411f346b1ad2ca7001bffb9d94464547230755f804e65"
+  },
+  "demo_id": "6fb87d4306e66416e395384246a3954394d31ae13732153c0cff03b692cd82ab"
+}

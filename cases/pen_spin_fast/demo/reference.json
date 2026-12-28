@@ -7,7 +7,7 @@
     ]
   },
   "reference_hz": 30.0,
-  "duration_s": 4.966666666666667,
+  "duration_s": 2.566666666666667,
   "coordinates": {
     "units": "metres",
     "quaternion": "wxyz",
@@ -54,7 +54,7 @@
     ],
     "left_shapedirs_x_mirrored": false,
     "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
-    "source": "MANO parameters of the source, moved to the frame of h2r-bench",
+    "source": "Fitted to 21 landmarks of the MHR hand of the source (tools/convert/dexhoi_sample.py)",
     "assets": [
       {
         "name": "MANO_LEFT.pkl",
@@ -78,9 +78,9 @@
     "endpoint_policy": "floor_uniform_v1",
     "interpolation": "linear_and_so3",
     "source_start_time_s": 0.0,
-    "source_duration_s": 4.995,
-    "output_duration_s": 4.966666666666667,
-    "omitted_tail_s": 0.02833333333333332
+    "source_duration_s": 2.58,
+    "output_duration_s": 2.566666666666667,
+    "omitted_tail_s": 0.013333333333333197
   },
   "processing": {
     "version": "h2r-processing-v1",
@@ -93,10 +93,10 @@
     "object": "pen",
     "source_frame_range": [
       0,
-      1000
+      259
     ],
-    "source_frame_count": 1000,
-    "source_hz": 200.0,
+    "source_frame_count": 259,
+    "source_hz": 100.0,
     "frame_convention": {
       "source": "zero-based frames of the clip",
       "clock_basis": "uniform, clip.json hz"

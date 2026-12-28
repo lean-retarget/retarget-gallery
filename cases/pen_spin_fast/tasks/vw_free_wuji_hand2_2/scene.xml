@@ -216,10 +216,10 @@
   </asset>
 
   <worldbody>
-    <geom name="table" size="0.27789 0.239295 0.01" pos="0.00566 -0.10117 0.74" type="box" group="3" rgba="0.55 0.48 0.4 1" />
+    <geom name="table" size="0.40068 0.46912 0.01" pos="0.00053 -0.00709 0.74" type="box" group="3" rgba="0.55 0.48 0.4 1" />
     <geom name="floor" size="0 0 1" type="plane" group="3" rgba="0.62 0.62 0.6 1" />
-    <body name="object_pen" pos="-0.118746 -0.0532971 0.757019" quat="0.400217 0.577626 0.594854 -0.390286">
-      <inertial pos="0 1.3031699999999999e-05 0" mass="0.02" quat="0.70710678118654757 0 0 -0.70710678118654746" diaginertia="5.9340299999999998e-07 0.00013091399999999999 0.00013091399999999999" />
+    <body name="object_pen" pos="-0.0399488 0.0362649 1.17539" quat="0.0595522 0.445856 0.847977 0.280359">
+      <inertial pos="0 1.5551499999999998e-05 0" mass="0.02" quat="0.70710678118654757 0 0 -0.70710678118654746" diaginertia="5.9357199999999999e-07 0.00013092099999999999 0.00013092099999999999" />
       <joint name="object_pen_free" type="free" />
       <geom name="pen_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.8 0.45 0.18 1" mesh="pen_visual" />
       <geom name="pen_collision_0" size="0.0068 0.1188" quat="0.707107 -0.707107 0 0" type="capsule" group="3" rgba="0.8 0.45 0.18 1" />

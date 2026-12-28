@@ -8,14 +8,14 @@
   "status": "reference_only",
   "source_frame_range": [
     0,
-    1000
+    259
   ],
-  "source_frame_count": 1000,
+  "source_frame_count": 259,
   "stop_exclusive": true,
-  "source_hz": 200.0,
-  "reference_hz": 200.0,
+  "source_hz": 100.0,
+  "reference_hz": 100.0,
   "speed": 1.0,
-  "duration_s": 4.995,
+  "duration_s": 2.58,
   "frame_convention": {
     "source": "zero-based frames of the clip",
     "clock_basis": "uniform, clip.json hz"
@@ -92,7 +92,7 @@
     ],
     "left_shapedirs_x_mirrored": false,
     "joint_order": "MANO 16 + thumb/index/middle/ring/little tips",
-    "source": "MANO parameters of the source, moved to the frame of h2r-bench"
+    "source": "Fitted to 21 landmarks of the MHR hand of the source (tools/convert/dexhoi_sample.py)"
   },
   "object_geometry": {
     "part_order": [
@@ -106,11 +106,11 @@
   "inputs": {
     "clip.json": {
       "path": "clip:pen_spin_fast/clip.json",
-      "sha256": "a4cf0c02e67e46a252acafe524d213d83f8bed8a8482b231597d9dd4cdf775f2"
+      "sha256": "bdaa76930568f6bb1361527adc042710efb185d32f62c6e73b7171b81a50c67a"
     },
     "clip.npz": {
       "path": "clip:pen_spin_fast/clip.npz",
-      "sha256": "c04d2ab6a19cd598fa08e2307415f85a46a38e4a9e7c88275939af94df21ccb9"
+      "sha256": "795c9980353ea9a90290be28a4bf0785d96b1cf4a81da8b8dbce0a5a6986269b"
     }
   },
   "evaluation": null,
@@ -119,6 +119,6 @@
       "right"
     ]
   },
-  "array_sha256": "f9adeb8b5325d125b54db88eedcc9c852a1d6375c33cc5193ec03d3472edc72f",
+  "array_sha256": "f4844cde24df3343bc3eb4dee8d1b594c36b8e4d57503a9437cd314da62ac340",
   "scope": "unfiltered native parameters; coordinates as declared in this file"
 }
